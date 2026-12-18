@@ -81,62 +81,67 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
   <div class="toolbar">
     <div class="filters" id="filterBar">
-      <button class="pill active" data-cat="all" type="button">全部文档 (7)</button>
-      <button class="pill" data-cat="model" type="button">模型与前沿范式 (3)</button>
+      <button class="pill active" data-cat="all" type="button">全部文档 (8)</button>
+      <button class="pill" data-cat="model" type="button">模型与前沿范式 (4)</button>
       <button class="pill" data-cat="infra" type="button">集群网络与存储底座 (2)</button>
       <button class="pill" data-cat="serve" type="button">全链路推理与平台交付 (2)</button>
     </div>
     <div class="search-box">
-      <input id="searchInput" type="search" placeholder="搜索关键词（如 MoE、RoCEv2、HBM、SGLang、KV）...">
+      <input id="searchInput" type="search" placeholder="搜索关键词（如 Qwen4、GDN、MoE、RoCEv2、HBM、SGLang）...">
     </div>
   </div>
 
   <div class="map-card">
     <h2>AI 全栈技术知识图谱（点击任意节点直达对应白皮书）</h2>
-    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 210">
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 210">
       <defs><marker id="mArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
       <!-- Top Layer: Serving & App -->
       <a href="./大模型Web请求到Token全链路综合技术文档.html">
-        <rect class="box" x="110" y="18" width="330" height="46" rx="8"/>
-        <text class="t-bold" x="275" y="38" text-anchor="middle">大模型 Web 请求到 Token 全链路</text>
-        <text class="t-sm" x="275" y="55" text-anchor="middle">57 步因果链 · Continuous Batching · SSE</text>
+        <rect class="box" x="120" y="18" width="340" height="46" rx="8"/>
+        <text class="t-bold" x="290" y="38" text-anchor="middle">大模型 Web 请求到 Token 全链路</text>
+        <text class="t-sm" x="290" y="55" text-anchor="middle">57 步因果链 · Continuous Batching · SSE</text>
       </a>
       <a href="./私有化模型服务平台技术文档.html">
-        <rect class="box" x="520" y="18" width="330" height="46" rx="8"/>
-        <text class="t-bold" x="685" y="38" text-anchor="middle">本地私有化模型服务平台</text>
-        <text class="t-sm" x="685" y="55" text-anchor="middle">零信任网关 · 多租户配额 · SGLang / MUSA</text>
+        <rect class="box" x="540" y="18" width="340" height="46" rx="8"/>
+        <text class="t-bold" x="710" y="38" text-anchor="middle">本地私有化模型服务平台</text>
+        <text class="t-sm" x="710" y="55" text-anchor="middle">零信任网关 · 多租户配额 · SGLang / MUSA</text>
       </a>
       <!-- Middle Layer: Models -->
       <a href="./前沿开源模型Transformer架构汇总.html">
-        <rect class="purple" x="40" y="86" width="275" height="48" rx="8"/>
-        <text class="t-bold" x="177" y="106" text-anchor="middle">前沿开源 Transformer 架构</text>
-        <text class="t-sm" x="177" y="124" text-anchor="middle">Qwen3.8 · DeepSeek-V4 · Kimi · GLM</text>
+        <rect class="purple" x="20" y="86" width="228" height="48" rx="8"/>
+        <text class="t-bold" x="134" y="106" text-anchor="middle">前沿开源 Transformer 架构</text>
+        <text class="t-sm" x="134" y="124" text-anchor="middle">Qwen3.8 · DeepSeek-V4 · Kimi · GLM</text>
+      </a>
+      <a href="./qwen系列模型架构技术文档.html">
+        <rect class="purple" x="264" y="86" width="228" height="48" rx="8"/>
+        <text class="t-bold" x="378" y="106" text-anchor="middle">Qwen 全栈技术解析百科</text>
+        <text class="t-sm" x="378" y="124" text-anchor="middle">Qwen2.5–4 · GDN/QSA · FlashQLA</text>
       </a>
       <a href="./多模态大模型深度技术白皮书.html">
-        <rect class="purple" x="342" y="86" width="275" height="48" rx="8"/>
-        <text class="t-bold" x="479" y="106" text-anchor="middle">多模态大模型深度白皮书</text>
-        <text class="t-sm" x="479" y="124" text-anchor="middle">6 大 I/O 范式 · AnyRes · 幻觉抑制</text>
+        <rect class="purple" x="508" y="86" width="228" height="48" rx="8"/>
+        <text class="t-bold" x="622" y="106" text-anchor="middle">多模态大模型深度白皮书</text>
+        <text class="t-sm" x="622" y="124" text-anchor="middle">6 大 I/O 范式 · AnyRes · 幻觉抑制</text>
       </a>
       <a href="./世界模型技术白皮书.html">
-        <rect class="purple" x="644" y="86" width="275" height="48" rx="8"/>
-        <text class="t-bold" x="781" y="106" text-anchor="middle">世界模型技术白皮书</text>
-        <text class="t-sm" x="781" y="124" text-anchor="middle">物理仿真 · 隐空间预测 · 具身决策</text>
+        <rect class="purple" x="752" y="86" width="228" height="48" rx="8"/>
+        <text class="t-bold" x="866" y="106" text-anchor="middle">世界模型技术白皮书</text>
+        <text class="t-sm" x="866" y="124" text-anchor="middle">物理仿真 · 隐空间预测 · 具身决策</text>
       </a>
       <!-- Bottom Layer: Infra -->
       <a href="./AI集群建设与网络设计技术说明.html">
-        <rect class="state" x="110" y="152" width="330" height="46" rx="8"/>
-        <text class="t-bold" x="275" y="172" text-anchor="middle">AI 集群建设与网络设计</text>
-        <text class="t-sm" x="275" y="189" text-anchor="middle">Rail-Optimized Fat-Tree · RoCEv2 · 光模块</text>
+        <rect class="state" x="120" y="152" width="340" height="46" rx="8"/>
+        <text class="t-bold" x="290" y="172" text-anchor="middle">AI 集群建设与网络设计</text>
+        <text class="t-sm" x="290" y="189" text-anchor="middle">Rail-Optimized Fat-Tree · RoCEv2 · 光模块</text>
       </a>
       <a href="./从芯片到集群的存储技术全景.html">
-        <rect class="state" x="520" y="152" width="330" height="46" rx="8"/>
-        <text class="t-bold" x="685" y="172" text-anchor="middle">从芯片到集群：存储技术全景</text>
-        <text class="t-sm" x="685" y="189" text-anchor="middle">SRAM · HBM3e · CXL · GDS · 3FS/Lustre</text>
+        <rect class="state" x="540" y="152" width="340" height="46" rx="8"/>
+        <text class="t-bold" x="710" y="172" text-anchor="middle">从芯片到集群：存储技术全景</text>
+        <text class="t-sm" x="710" y="189" text-anchor="middle">SRAM · HBM3e · CXL · GDS · 3FS/Lustre</text>
       </a>
-      <path class="edge" d="M275 152V134" marker-end="url(#mArr)"/>
-      <path class="edge" d="M685 152V134" marker-end="url(#mArr)"/>
-      <path class="edge" d="M275 86V68" marker-end="url(#mArr)"/>
-      <path class="edge" d="M685 86V68" marker-end="url(#mArr)"/>
+      <path class="edge" d="M290 152V134" marker-end="url(#mArr)"/>
+      <path class="edge" d="M710 152V134" marker-end="url(#mArr)"/>
+      <path class="edge" d="M290 86V68" marker-end="url(#mArr)"/>
+      <path class="edge" d="M710 86V68" marker-end="url(#mArr)"/>
     </svg>
   </div>
 
@@ -149,6 +154,16 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
         <div class="tags"><span class="tag">MLA / GQA</span><span class="tag">Hybrid Linear</span><span class="tag">MoE 路由</span><span class="tag">14 张架构图</span></div>
       </div>
       <div class="card-foot"><span>23 章节 · 深度架构</span><a class="read-link" href="./前沿开源模型Transformer架构汇总.html">阅读全文 →</a></div>
+    </article>
+
+    <article class="card" data-cat="model" data-kw="qwen 通义千问 qwen2.5 qwen3 qwen3.5 qwen3.8 qwen4 gdn qsa ple muon flashqla tilelang omni m-rope vllm sglang mtp 架构">
+      <div>
+        <span class="card-cat cat-model">模型与前沿范式</span>
+        <h3><a href="./qwen系列模型架构技术文档.html">Qwen（通义千问）全栈技术深度解析百科</a></h3>
+        <p>贯通 Qwen2.5 → 3.5 → 3.8 → Qwen4 全代际演进，深度解析 GDN+QSA 混合稀疏注意力、PLE 外挂记忆、FlashQLA 算子内核、多模态 Omni 与显存 Roofline / 部署命令生成。</p>
+        <div class="tags"><span class="tag">Qwen2.5–Qwen4</span><span class="tag">GDN &amp; QSA</span><span class="tag">FlashQLA / Muon</span><span class="tag">显存测算 &amp; 部署器</span></div>
+      </div>
+      <div class="card-foot"><span>9 章节 · 7 张架构图</span><a class="read-link" href="./qwen系列模型架构技术文档.html">阅读全文 →</a></div>
     </article>
 
     <article class="card" data-cat="model" data-kw="multimodal vlm vit anyres mrope ocr sft dpo 幻觉 多模态">
