@@ -1,35 +1,138 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>多模态大模型深度技术白皮书｜架构、训练与工程实践</title>
+<title>多模态大模型深度技术白皮书｜架构、训练与推理部署</title>
 <style>
-:root{--paper:#f7f8f7;--surface:#fff;--ink:#183046;--muted:#5e7080;--line:#dce5e7;--teal:#087d78;--blue:#255f9c;--orange:#c46b2e;--soft:#eaf5f3;--code:#142638;--shadow:0 10px 35px rgba(20,48,65,.05)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-button,a{touch-action:manipulation}a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--teal)}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}p{margin:0 0 1.15em}strong{color:var(--ink)}code,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em}p code,li code,td code{background:#edf2f3;padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
-.masthead{background:#112c40;color:#e7f3f3;padding:42px max(24px,calc((100vw - 1300px)/2)) 38px;position:relative;overflow:hidden}.masthead:after{content:"";position:absolute;right:-5rem;top:-11rem;width:33rem;height:33rem;border:1px solid #ffffff23;border-radius:50%;box-shadow:0 0 0 90px #ffffff05,0 0 0 180px #ffffff04;pointer-events:none}.masthead h1{font-size:clamp(2rem,4vw,3.45rem);line-height:1.23;letter-spacing:.02em;margin:0 0 .35em;position:relative;z-index:1}.masthead p{color:#c6dadc;max-width:770px;font-size:1.07rem;margin:0;position:relative;z-index:1}.masthead .meta{margin-top:1.5rem;color:#a4c5c9;font-size:.84rem}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1390px;padding:0 30px 90px;margin:0 auto}.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:31px 0}.toc strong{font-size:.76rem;letter-spacing:.13em;color:var(--teal)}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:.87rem;line-height:1.4;padding:9px 12px;border-left:2px solid transparent}.toc a:hover,.toc a.active{border-left-color:var(--teal);background:var(--soft);color:var(--ink)}
-main{max-width:940px;min-width:0;padding-top:42px}.lede{font-size:1.12rem;color:#385569;border-left:4px solid var(--teal);padding:4px 0 4px 20px;margin-bottom:2rem}article section{border-top:1px solid var(--line);padding:22px 0 18px}h2,h3,h4{line-height:1.35;letter-spacing:-.015em;scroll-margin-top:24px}h2{font-size:clamp(1.55rem,2.7vw,2.1rem);margin:21px 0 23px}h3{font-size:1.31rem;margin:2.15rem 0 1rem;color:#0c5b69}h4{font-size:1.07rem;margin:1.6rem 0 .65rem}h2 .num{color:var(--teal);font:600 .67em ui-monospace,monospace;margin-right:.8em}ul,ol{padding-left:1.5em;margin:0 0 1.35em}li{padding-left:.18em;margin:.38em 0}li::marker{color:var(--teal)}
-.callout{border-left:4px solid var(--teal);background:var(--soft);padding:18px 22px;margin:22px 0;border-radius:0 6px 6px 0}.callout.warn{border-color:var(--orange);background:#fff5eb}.callout p:last-child{margin:0}.eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--teal);font-weight:800;text-transform:uppercase;display:block;margin-bottom:5px}.formula{background:#eef3f5;border:1px solid var(--line);border-radius:6px;padding:14px 20px;margin:19px 0;overflow-x:auto;white-space:nowrap;font:1rem/1.6 ui-monospace,monospace;color:#16465c}.formula small{display:block;color:var(--muted);font: .85rem/1.6 system-ui,sans-serif;white-space:normal}
-.figure{border:1px solid var(--line);background:var(--surface);border-radius:8px;margin:28px 0;padding:20px;box-shadow:var(--shadow)}.figure svg{display:block;width:100%;height:auto}.figure figcaption{border-top:1px solid var(--line);padding-top:12px;margin-top:13px;color:var(--muted);font-size:.87rem;line-height:1.6}.figure svg text{font-family:system-ui,"Noto Sans CJK SC",sans-serif}.figure svg .label{font-size:16px;fill:#183046;font-weight:700}.figure svg .detail{font-size:12px;fill:#526b7b}.figure svg .node{fill:#eff7f6;stroke:#6eaaa9;stroke-width:1.5}.figure svg .node-b{fill:#edf3fc;stroke:#7aa3d0;stroke-width:1.5}.figure svg .node-o{fill:#fff4e7;stroke:#d7a36b;stroke-width:1.5}.figure svg .arr{stroke:#527989;stroke-width:2;fill:none;marker-end:url(#arrow)}.figure svg .dash{stroke-dasharray:5 4}
-.stack-figure{background:var(--surface)}.stack-figure h4{margin:0 0 12px;font-size:1rem;color:var(--teal)}.stack-grid{display:grid;grid-template-columns:repeat(var(--tracks,1),minmax(0,1fr));gap:18px}.stack-track{display:flex;flex-direction:column-reverse;gap:24px;list-style:none;padding:0;margin:0}.stack-track li{position:relative;margin:0;padding:12px 15px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:5px;background:var(--paper);line-height:1.45;min-height:58px}.stack-track li:first-child{border-left-color:var(--teal)}.stack-track li:last-child{border-left-color:var(--orange)}.stack-track li:not(:first-child)::after{content:"↑";position:absolute;bottom:-25px;left:calc(50% - 6px);font:700 20px/20px system-ui;color:var(--teal)}.stack-track b{display:block;font-size:.94rem}.stack-track small{display:block;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.45}.stack-grid>div>h4{margin:0 0 12px}.stack-figure figcaption{margin-top:18px}.stack-figure code{overflow-wrap:anywhere}
-.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:7px;background:var(--surface)}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.58}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1f2;color:#173e4d;font-size:.83rem;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcfc}caption{text-align:left;padding:13px 15px;font-weight:700;color:#18435a}
-.timeline{border-left:3px solid var(--teal);margin:24px 0 30px 10px;padding-left:22px}.timeline>div{position:relative;margin:0 0 18px}.timeline>div:before{content:"";position:absolute;left:-30px;top:.72em;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--paper)}.timeline time{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}.timeline p{margin:2px 0 0;color:var(--muted);font-size:.9rem}.timeline a{text-decoration:none}.io{font:600 .9rem/1.6 ui-monospace,monospace;color:var(--teal);margin:.2em 0 1em}.io code{font:inherit}.type-block{border-top:1px dashed var(--line);padding-top:4px;margin-top:30px}.type-block h3{margin-top:20px}.type-block .source{display:block;margin:-6px 0 15px}
-pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;overflow:auto;line-height:1.64;font-size:.86rem;margin:18px 0 26px;tab-size:2}pre code{font-size:inherit;background:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}.grid>div{background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:6px}.grid h4{margin:0 0 6px}.grid p{margin:0;color:var(--muted);font-size:.92rem}.source{font-size:.8rem;color:var(--muted)}.source a{text-decoration:none}.refs{font-size:.9rem}.refs li{margin:0 0 12px;overflow-wrap:anywhere}.toolbar{display:flex;align-items:center;gap:10px;margin:14px 0}.toolbar button{cursor:pointer;background:var(--surface);border:1px solid var(--line);padding:7px 13px;color:var(--ink);border-radius:4px;font:inherit;font-size:.83rem;white-space:nowrap}.toolbar button:hover{background:var(--soft)}.back{position:fixed;right:24px;bottom:20px;background:var(--teal);color:white;padding:7px 12px;text-decoration:none;border-radius:4px;box-shadow:var(--shadow);font-size:.83rem}.back:hover{background:#096960;color:white}footer{color:var(--muted);font-size:.82rem;padding:35px 0}
-@media(max-width:900px){.layout{display:block;padding:0 22px 60px}.toc{position:static;max-height:none;padding:18px 0 0;border-bottom:1px solid var(--line)}.toc nav{display:flex;overflow-x:auto;padding-bottom:12px}.toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}.toc a.active{border-bottom-color:var(--teal)}main{padding-top:25px}.masthead{padding:42px 22px 32px}}@media(max-width:600px){body{font-size:15px}.grid,.stack-grid{grid-template-columns:1fr}.figure{padding:10px;margin:22px -10px}.figure svg{min-width:650px}.figure{overflow-x:auto}.stack-figure{overflow:visible}.masthead h1{font-size:2rem}th,td{padding:9px 12px}}@media(prefers-color-scheme:dark){:root{--paper:#101d27;--surface:#192b38;--ink:#e5eef0;--muted:#adc2cc;--line:#36505b;--teal:#5dd7c6;--blue:#9dc8ff;--orange:#e9aa71;--soft:#183a3d;--code:#0d1720}strong{color:var(--ink)}p code,li code,td code,.formula{background:#213844;color:#d9eef2}th{background:#25424d;color:#e5eef0}tbody tr:nth-child(even){background:#1b313d}.figure svg .label{fill:#183046}.callout.warn{background:#382d27}}@media print{body{background:white;color:#111;font-size:10.5pt}.masthead{background:none;color:#111;padding:0}.masthead p,.masthead .meta{color:#444}.layout{display:block;padding:0}.toc,.toolbar,.back{display:none}main{max-width:none;padding:0}section{break-before:page}h3,h4,.figure,.table-wrap,pre{break-inside:avoid}.figure{box-shadow:none}.figure svg{max-height:16cm}a{color:#111;text-decoration:none}}
+:root{
+  color-scheme:light;
+  --bg:#f4f6fb;--panel:#ffffff;--panel-alt:#eef2f8;--ink:#162235;--muted:#52637a;
+  --navy:#131f38;--navy-2:#253560;--blue:#2358b8;--blue-soft:#e8effc;
+  --teal:#0d6e5d;--teal-soft:#e6f5f1;--amber:#9a4d00;--amber-soft:#fff4e2;
+  --red:#a62626;--red-soft:#fdecec;--line:#d2dce9;--code-bg:#111d30;--code-ink:#edf2fa;
+  --shadow:0 4px 20px rgba(19,31,56,.06);--radius:14px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b111d;--panel:#121a2b;--panel-alt:#19243b;--ink:#e5ecf7;--muted:#98aac4;
+  --navy:#090e18;--navy-2:#172342;--blue:#6aa1ff;--blue-soft:#172848;
+  --teal:#42c2a8;--teal-soft:#112f2a;--amber:#f0a848;--amber-soft:#2c2010;
+  --red:#f87171;--red-soft:#311619;--line:#26344f;--code-bg:#0a101b;--code-ink:#dce6f5;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:background .2s,color .2s}
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:100}
+.topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+[data-theme="dark"] .topbar{background:rgba(18,26,43,.88)}
+.topbar-title{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:10px}
+.topbar-title .dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 12px;border-radius:8px;font-size:.85rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.layout{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:265px minmax(0,1fr);gap:28px;padding:24px 24px 72px}
+.sidebar{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 88px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sidebar h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.toc-list a{display:block;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.84rem;line-height:1.35;border-left:3px solid transparent}
+.toc-list a:hover,.toc-list a.active{color:var(--blue);background:var(--blue-soft)}
+.toc-list a.active{border-left-color:var(--blue);font-weight:600}
+main{min-width:0}
+header.hero{background:linear-gradient(130deg,var(--navy),var(--navy-2));color:#fff;padding:clamp(24px,4.5vw,48px);border-radius:18px;box-shadow:var(--shadow)}
+header.hero .eyebrow{font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;color:#9bbdff;font-weight:600}
+header.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.18;margin:.25em 0 .35em}
+header.hero p{max-width:54em;color:#dce6f7;margin:.4em 0}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eef3fc;padding:4px 11px;border-radius:999px;font-size:.82rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.kpi-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi-card .k-label{font-size:.8rem;color:var(--muted);font-weight:600}
+.kpi-card .k-val{font-size:1.2rem;font-weight:700;color:var(--blue);margin:4px 0}
+.kpi-card .k-desc{font-size:.84rem;color:var(--muted);line-height:1.45}
+section{margin-top:34px;scroll-margin-top:76px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+h2{margin:0 0 14px;border-bottom:2px solid var(--line);padding-bottom:9px;font-size:1.4rem;display:flex;align-items:center;gap:10px}
+h2 .sec-num{background:var(--blue-soft);color:var(--blue);font-size:.86rem;padding:2px 9px;border-radius:6px;font-weight:700;flex-shrink:0}
+h3{color:var(--blue);margin:22px 0 8px;font-size:1.12rem}
+.note,.callout,.warn{padding:13px 16px;margin:16px 0;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0}
+.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.wrap,figure{overflow:auto;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left;font-size:.92rem}
+th{background:var(--panel-alt);font-weight:700}
+tr:last-child td{border-bottom:none}
+svg{display:block;width:100%;min-width:720px;height:auto;background:var(--panel)}
+svg text{font:13.5px system-ui,-apple-system,"PingFang SC",sans-serif;fill:var(--ink)}
+svg .t-bold{font-weight:700}
+svg .t-sm{font-size:12px;fill:var(--muted)}
+svg .box{fill:var(--blue-soft);stroke:#4e7cc7;stroke-width:1.5}
+svg .state{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
+svg .reject{fill:var(--amber-soft);stroke:#c2721a;stroke-width:1.5}
+svg .edge{fill:none;stroke:var(--blue);stroke-width:2}
+figcaption{font-size:.88rem;color:var(--muted);padding:10px 16px;background:var(--panel-alt);border-top:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--panel-alt);padding:1px 5px;border-radius:4px}
+pre{white-space:pre-wrap;overflow:auto;padding:14px 16px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font-size:.87rem}
+.calc-box{background:var(--panel-alt);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.calc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.calc-field label{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.calc-field select,.calc-field input{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:.92rem}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.calc-res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.calc-res .r-lbl{font-size:.78rem;color:var(--muted)}
+.calc-res .r-num{font-size:1.18rem;font-weight:700;color:var(--teal);margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;padding:14px 14px 56px}
+  .sidebar{position:static;max-height:none}
+  .toc-list{flex-direction:row;flex-wrap:wrap}
+  section{padding:18px 16px}
+}
+@media print{.topbar,.sidebar,.progress-bar{display:none}.layout{grid-template-columns:1fr;max-width:none;padding:0}}
 </style>
 </head>
-<body id="top">
-<header class="masthead"><h1>多模态大模型<br>深度技术白皮书</h1><p>里程碑模型 → 输入输出范式 → 算子与模型案例 → 训练、部署和验收。从底部输入到顶部输出阅读各架构，区分论文实现与工程推断。</p><p class="meta">技术深化版 · 2026-10-26 修订 · 页面可离线阅读 · 面向算法 / 训练 / 推理工程师</p></header>
-<div class="layout"><aside class="toc" aria-label="章节目录"><strong>阅读目录</strong><nav>
-<a href="#milestones">时间线</a><a href="#terms">术语速查</a><a href="#taxonomy">六类任务</a><a href="#chap1">01　问题与演进</a><a href="#chap2">02　数学与信息流</a><a href="#chap3">03　架构深拆</a><a href="#operator-stack">逐算子自下而上</a><a href="#qwen-operators">Qwen 算子链</a><a href="#chap4">04　训练调优</a><a href="#chap5">05　模型谱系</a><a href="#open-models">开放模型对照</a><a href="#chap6">06　部署优化</a><a href="#qwen-deployment">Qwen 部署</a><a href="#chap7">07　评测与风险</a><a href="#chap8">08　落地路线</a><a href="#references">论文与出处</a>
-</nav></aside><main><p class="lede">先看<strong>什么时候出现了哪些关键架构</strong>，再按输入与输出模态分类：只理解并回答、生成图文混排、生成视频，及其带图像/视频条件的扩展。它们共享“跨模态对齐”的问题，却未必共享编码器、训练目标和输出解码器。</p>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar">
+  <div class="topbar-title"><span class="dot"></span>多模态大模型深度技术白皮书</div>
+  <div class="topbar-actions">
+    <a class="btn" href="./index.html">← 返回目录</a>
+    <button class="btn" id="themeToggle" type="button">切换深色模式</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="文档目录">
+    <h3>白皮书导航</h3>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#mm-sec-1">00 /先看时间线：典型模型如何走到多模态统一</a></li><li><a href="#mm-sec-2">阅读辅助 /首次缩写速查</a></li><li><a href="#mm-sec-3">任务地图 /六种输入→输出范式：区别不在“能读图”三个字</a></li><li><a href="#mm-sec-4">01 /范式跃迁：问题定义与技术演进</a></li><li><a href="#mm-sec-5">02 /核心数学：从注意力到条件生成</a></li><li><a href="#mm-sec-6">03 /核心架构：逐层拆解与张量路径</a></li><li><a href="#mm-sec-7">04 /完整训练调优：数据 → 对齐 → 指令 → 验收</a></li><li><a href="#mm-sec-8">05 /模型谱系：从机制到场景选型</a></li><li><a href="#mm-sec-9">06 /推理部署：token、显存、延迟与故障</a></li><li><a href="#mm-sec-10">07 /评测、安全与开放问题</a></li><li><a href="#mm-sec-11">08 /架构师落地路线：最小实验到灰度运行</a></li><li><a href="#mm-sec-12">论文与出处</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">MULTIMODAL FOUNDATION MODELS · 架构、训练与推理部署</div>
+      <h1>多模态大模型深度技术白皮书</h1>
+      <p>从里程碑演进、六大输入输出范式、核心数学与原生动态分辨率张量路径，到四阶段训练调优、推理部署与幻觉评测全链路深度解析。</p>
+      <div class="hero-badges">
+        <span class="badge">6 大 I/O 范式</span>
+        <span class="badge">Native ViT &amp; MRoPE</span>
+        <span class="badge">AnyRes &amp; Token Merger</span>
+        <span class="badge">SFT + DPO 幻觉抑制</span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="k-label">架构演进主线</div><div class="k-val">外挂 → 原生统一</div><div class="k-desc">从双塔/Adapter 走向早期融合、AR+Diffusion 统一骨干。</div></div>
+      <div class="kpi-card"><div class="k-label">分辨率突破</div><div class="k-val">原生动态网格</div><div class="k-desc">2D/MRoPE + 2×2 空间合并兼顾高清 OCR 与 Token 预算。</div></div>
+      <div class="kpi-card"><div class="k-label">训练关键约束</div><div class="k-val">防纯文本遗忘</div><div class="k-desc">全参数解冻阶段必须混配高质量纯文本推理与代码语料。</div></div>
+      <div class="kpi-card"><div class="k-label">部署核心瓶颈</div><div class="k-val">ViT + 长序列 KV</div><div class="k-desc">多图/视频输入导致 Prefill 算力激增，需量化与视觉前缀缓存。</div></div>
+    </div>
+
+    <p class="lede">先看<strong>什么时候出现了哪些关键架构</strong>，再按输入与输出模态分类：只理解并回答、生成图文混排、生成视频，及其带图像/视频条件的扩展。它们共享“跨模态对齐”的问题，却未必共享编码器、训练目标和输出解码器。</p>
 <div class="toolbar"><button type="button" onclick="window.print()">打印 / 导出 PDF</button><span class="source">示意图为本文重绘；数值若未注明来源均为公式推算或实验设计示例。</span></div>
 <article>
-<section aria-labelledby="milestones"><h2 id="milestones"><span class="num">00 /</span>先看时间线：典型模型如何走到多模态统一</h2>
-<p>以下按<strong>论文首次公开的年/月</strong>排列，而非当前 PDF 修订日期；“里程碑”是本文选取的代表性设计节点，不是按性能排序，也不意味着后者全面取代前者。视觉理解和视觉生成两条线先并行发展，2023–2024 年出现图文混排与统一 token 路线。<a href="#ref1">[1]</a><a href="#ref15">[15]</a></p>
+    <section id="mm-sec-1"><h2><span class="sec-num">01</span>00 /先看时间线：典型模型如何走到多模态统一</h2><p>以下按<strong>论文首次公开的年/月</strong>排列，而非当前 PDF 修订日期；“里程碑”是本文选取的代表性设计节点，不是按性能排序，也不意味着后者全面取代前者。视觉理解和视觉生成两条线先并行发展，2023–2024 年出现图文混排与统一 token 路线。<a href="#ref1">[1]</a><a href="#ref15">[15]</a></p>
 <div class="timeline" aria-label="多模态模型发展时间线">
 <div><time>2020</time><p><a href="#milestone-table">ViT</a>（Vision Transformer，视觉 Transformer）：把图像切为 patch 序列，形成后续视觉编码器基座。</p></div>
 <div><time>2021</time><p><a href="#milestone-table">CLIP</a>（Contrastive Language–Image Pre-training，对比式图文预训练）：大规模图文对比学习；<a href="#milestone-table">LDM</a>（Latent Diffusion Model，潜空间扩散模型）：降低图像生成成本。</p></div>
@@ -57,15 +160,48 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 <tr><td>2024/09</td><td>Emu3 · 离散统一</td><td>图像/文本/视频编码为离散 token，以统一 next-token 目标学习理解与生成。<a href="#ref21">[21]</a></td><td>所有任务质量或成本相同</td></tr>
 <tr><td>2024/10</td><td>Janus · 双视觉路径</td><td>理解编码与生成编码分流，复用一个自回归主干以缓解表示冲突。<a href="#ref22">[22]</a></td><td>所有混排/视频任务开箱可用</td></tr>
 <tr><td>2025/09</td><td>OneVision-1.5 · 训练体系</td><td>RICE（Region-Aware Cluster Discrimination，区域感知聚类判别）-ViT、中间训练、样本打包与可选 RL（Reinforcement Learning，强化学习），优化开放可复现训练。<a href="#ref10">[10]</a></td><td>升级为视频生成模型</td></tr>
-</tbody></table></div><p class="source">时间按原始 arXiv 提交月份。ViT/CLIP/BLIP/BLIP-2/LLaVA 等采用用户本地论文；LDM/Emu/VideoPoet/Chameleon/CogVideoX/Emu3/Janus 采用新增原始论文链接。左右路线并行，不是单一路径的线性“代际替换”。</p></section>
-<section aria-labelledby="terms"><h2 id="terms"><span class="num">阅读辅助 /</span>首次缩写速查</h2><p>模型名已在时间线首次出现处写出可确认的英文全称；以下缩写从本节起首次使用时直接给出全称。专有名称（如 Qwen、Emu）不是强行拆词的学术缩写。后文保留简写以免每个公式重复展开。</p>
+</tbody></table></div><p class="source">时间按原始 arXiv 提交月份。ViT/CLIP/BLIP/BLIP-2/LLaVA 等采用用户本地论文；LDM/Emu/VideoPoet/Chameleon/CogVideoX/Emu3/Janus 采用新增原始论文链接。左右路线并行，不是单一路径的线性“代际替换”。</p></section><section id="mm-sec-2"><h2><span class="sec-num">02</span>阅读辅助 /首次缩写速查</h2><p>模型名已在时间线首次出现处写出可确认的英文全称；以下缩写从本节起首次使用时直接给出全称。专有名称（如 Qwen、Emu）不是强行拆词的学术缩写。后文保留简写以免每个公式重复展开。</p>
 <div class="table-wrap"><table><thead><tr><th>类别</th><th>英文全称与文中含义</th></tr></thead><tbody>
 <tr><td>模型与任务</td><td><strong>LLM</strong> = Large Language Model（大语言模型）；<strong>MLLM</strong> = Multimodal Large Language Model（多模态大语言模型）；<strong>VLM</strong> = Vision-Language Model（视觉语言模型）；<strong>MoE</strong> = Mixture of Experts（混合专家）；<strong>SigLIP</strong> = Sigmoid Loss for Language Image Pre-Training（以 Sigmoid 损失预训练图文表征）；<strong>OCR</strong> = Optical Character Recognition（光学字符识别）；<strong>VQA</strong> = Visual Question Answering（视觉问答）；<strong>CLS</strong> = Classification token（分类词元）。</td></tr>
 <tr><td>算子与注意力</td><td><strong>Q/K/V</strong> = Query / Key / Value（查询/键/值）；<strong>MHA</strong> = Multi-Head Attention（多头注意力）；<strong>GQA</strong> = Grouped-Query Attention（分组查询注意力）；<strong>MQA</strong> = Multi-Query Attention（多查询共享键值注意力）；<strong>SDPA</strong> = Scaled Dot-Product Attention（缩放点积注意力）；<strong>KV</strong> = Key–Value（键值，常指注意力缓存）；<strong>MLP</strong> = Multi-Layer Perceptron（多层感知机）；<strong>FFN</strong> = Feed-Forward Network（前馈网络）；<strong>RMSNorm</strong> = Root Mean Square Normalization（均方根归一化）；<strong>GELU</strong> = Gaussian Error Linear Unit（高斯误差线性单元）；<strong>SwiGLU</strong> = Swish-Gated Linear Unit（门控激活）；<strong>DiT</strong> = Diffusion Transformer（扩散 Transformer）；<strong>AR</strong> = Autoregressive（自回归）。</td></tr>
 <tr><td>训练目标</td><td><strong>CE</strong> = Cross-Entropy（交叉熵）；<strong>SFT</strong> = Supervised Fine-Tuning（监督微调）；<strong>ITC</strong> = Image-Text Contrastive（图文对比）；<strong>ITM</strong> = Image-Text Matching（图文匹配）；<strong>ITG</strong> = Image-Grounded Text Generation（图像条件文本生成）；<strong>LoRA</strong> = Low-Rank Adaptation（低秩适配）；<strong>ZeRO</strong> = Zero Redundancy Optimizer（零冗余优化器）；<strong>FSDP</strong> = Fully Sharded Data Parallel（全分片数据并行）；<strong>DPO</strong> = Direct Preference Optimization（直接偏好优化）；<strong>GRPO</strong> = Group Relative Policy Optimization（组相对策略优化）。</td></tr>
 <tr><td>硬件与验收</td><td><strong>CPU</strong> = Central Processing Unit（中央处理器）；<strong>GPU</strong> = Graphics Processing Unit（图形处理器）；<strong>API</strong> = Application Programming Interface（应用程序接口）；<strong>FLOPs</strong> = Floating-Point Operations（浮点运算次数）；<strong>TTFT</strong> = Time to First Token（首词元时延）；<strong>E2E</strong> = End-to-End（端到端）；<strong>OOM</strong> = Out of Memory（内存不足）；<strong>IoU</strong> = Intersection over Union（交并比）；<strong>F1</strong> = F1 score（精确率与召回率的调和平均）；<strong>p50 / p95 / p99</strong> = 第 50 / 95 / 99 百分位（尾延迟或尾输入规模）。</td></tr>
-</tbody></table></div><p class="source">缩写有上下文：图文对比训练中的 KV 指 Key/Value 张量，部署章节中的 KV cache 则是逐层缓存它们；“LLM 有一条注意力路”不是架构定义，见后文对照。</p></section>
-<section aria-labelledby="taxonomy"><h2 id="taxonomy"><span class="num">任务地图 /</span>六种输入→输出范式：区别不在“能读图”三个字</h2>
+</tbody></table></div><p class="source">缩写有上下文：图文对比训练中的 KV 指 Key/Value 张量，部署章节中的 KV cache 则是逐层缓存它们；“LLM 有一条注意力路”不是架构定义，见后文对照。</p></section><section id="mm-sec-3"><span id="taxonomy"></span><h2><span class="sec-num">03</span>任务地图 /六种输入→输出范式：区别不在“能读图”三个字</h2>
+<figure tabindex="0" aria-label="多模态六种输入输出范式全景图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 260">
+    <text class="t-bold" x="480" y="26" text-anchor="middle">多模态六大输入 → 输出任务范式架构差异图</text>
+    <rect class="box" x="24" y="46" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="169" y="70" text-anchor="middle">1. 图文理解 (Image/Doc → Text)</text>
+    <text class="t-sm" x="169" y="92" text-anchor="middle">ViT + Projector → 自回归文本</text>
+    <text class="t-sm" x="169" y="114" text-anchor="middle">难点：高分辨率 OCR、空间细节不丢失</text>
+
+    <rect class="state" x="335" y="46" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="480" y="70" text-anchor="middle">2. 空间定位 (Image → BBox/Mask)</text>
+    <text class="t-sm" x="480" y="92" text-anchor="middle">坐标离散化 Token 或专用 Mask Head</text>
+    <text class="t-sm" x="480" y="114" text-anchor="middle">难点：像素坐标与语义对齐、细粒度指代</text>
+
+    <rect class="reject" x="646" y="46" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="791" y="70" text-anchor="middle">3. 文生图/编辑 (Any → Image)</text>
+    <text class="t-sm" x="791" y="92" text-anchor="middle">AR Token (VQ) 或 Diffusion/Flow Head</text>
+    <text class="t-sm" x="791" y="114" text-anchor="middle">难点：多主体一致性、局部精确重绘</text>
+
+    <rect class="reject" x="24" y="154" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="169" y="178" text-anchor="middle">4. 视频理解与生成 (Video ↔ Text)</text>
+    <text class="t-sm" x="169" y="200" text-anchor="middle">3D-RoPE + 时空管状压缩 (Temporal Pool)</text>
+    <text class="t-sm" x="169" y="222" text-anchor="middle">难点：帧率与长度预算、时序因果性</text>
+
+    <rect class="state" x="335" y="154" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="480" y="178" text-anchor="middle">5. 原生全模态 (Omni: 音/视/文实时)</text>
+    <text class="t-sm" x="480" y="200" text-anchor="middle">流式音频 Codec + 双工全向语音合成</text>
+    <text class="t-sm" x="480" y="222" text-anchor="middle">难点：端到端 <300ms 延迟与随时打断</text>
+
+    <rect class="box" x="646" y="154" width="290" height="92" rx="10"/>
+    <text class="t-bold" x="791" y="178" text-anchor="middle">6. 具身 VLA (Obs+Cmd → Action)</text>
+    <text class="t-sm" x="791" y="200" text-anchor="middle">VLM 骨干 + Diffusion/Flow Action Chunk</text>
+    <text class="t-sm" x="791" y="222" text-anchor="middle">难点：高频控制闭环与物理安全约束</text>
+  </svg>
+  <figcaption>图 M1　“能读图”只是基础；不同输出模态决定了投影头（Autoregressive vs Diffusion/Flow）与位置编码的根本设计差异。</figcaption>
+</figure>
 <p>约定 <code>T</code>=文本，<code>I</code>=一张或多张图像，<code>V</code>=带时间顺序的视频；箭头左边是<strong>条件输入</strong>，右边是<strong>需要真正生成的输出</strong>。例如“视频→文字”不因为回答附带一张上传的缩略图就变成“视频→视频图文”；只有新生成或编辑的图像/视频进入结果，才算右侧视觉输出。六类是<strong>能力/产品任务分类，不是六种相互排斥的模型架构</strong>：一个统一模型可能覆盖多类；单一流水线也可串接多个专用模型。<a href="#ref15">[15]</a><a href="#ref19">[19]</a></p>
 <figure class="figure"><svg viewBox="0 0 850 425" role="img" aria-labelledby="ftax-title ftax-desc"><title id="ftax-title">六类多模态输入输出任务矩阵</title><desc id="ftax-desc">六行依次对照图文到文字、文字到图文、图文到图文、视频图文到文字、文字到视频图文、视频图文到视频图文；生成视觉输出需要图像或视频解码器。</desc><defs><marker id="arrow-tax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#527989"/></marker></defs>
 <text class="detail" x="24" y="23">输入条件</text><text class="detail" x="324" y="23">核心处理</text><text class="detail" x="667" y="23">输出产物</text>
@@ -112,10 +248,7 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 <div><h4>路线 B｜可生成视觉：Janus / Emu3</h4><ol class="stack-track"><li><b>文本 / 图像 / 视频条件</b><small>理解与生成的视觉路径可不同</small></li><li><b>视觉 tokenizer / 语义编码器</b><small>把输入转为特征或离散码</small></li><li><b>统一自回归主干</b><small>依据模态与任务预测目标 token</small></li><li><b>文字头 / 视觉解码器</b><small>还原像素必须有可重建的视觉路径</small></li></ol></div>
 <div><h4>路线 C｜组合生成：LLM + 生成器</h4><ol class="stack-track"><li><b>提示 / 原图 / 原视频</b><small>版权、范围与保真条件检查</small></li><li><b>LLM 理解、拆分镜头与布局</b><small>形成文本提示及区域 / 时间约束</small></li><li><b>图像或视频条件生成器</b><small>扩散 / flow 预测视觉潜变量</small></li><li><b>解码、核验并组织图文</b><small>防止旁白与画面不符</small></li></ol></div></div>
 <figcaption>图 0b｜<strong>每列由底向上读</strong>：输入 → 编码 → 融合或生成 → 输出。路线 B 的“可生成”只表明具备视觉输出路径，不能推断 Janus/Emu3 的所有视频与混排任务都已同等验证；路线 C 是工程组合，不是单篇论文宣称的统一模型。<a href="#ref12">[12]</a><a href="#ref21">[21]</a><a href="#ref22">[22]</a></figcaption></figure>
-<h3 id="taxonomy-principles">选择架构前要问的四个问题</h3><ol><li><strong>输出要求：</strong>新图片/视频是否必须生成？若是，仅有视觉 encoder + LLM 不够，必须有图像/视频 tokenizer + decoder 或扩散/flow 解码路径。</li><li><strong>保真约束：</strong>要不要保持输入人物、构图、文档字段、动作轨迹？有约束的编辑不同于无条件重画。</li><li><strong>时间与长度：</strong>视频的帧数、帧率、持续时间是否固定？理解侧主要消耗输入 token，生成侧还要付出时空潜变量建模和多步采样。</li><li><strong>输出耦合：</strong>文字、图片/视频是否必须在一次端到端解码中彼此引用？若否，分工明确的组合式流水线往往更易校验、缓存和回滚。</li></ol>
-</section>
-<section aria-labelledby="chap1"><h2 id="chap1"><span class="num">01 /</span>范式跃迁：问题定义与技术演进</h2>
-<p>给定图像 <code>I</code>、文本指令 <code>x</code>，理解型多模态模型学习条件分布 <code>p(y | I, x)</code>：视觉编码器把像素变成特征，连接器决定多少、以什么形式进入 LLM，LLM 以自回归方式输出文本。<strong>共享嵌入空间不等于完整的视觉理解</strong>：图文检索只需辨别整体语义，OCR、定位、图表问答还要求局部细节、几何位置和证据链。综述将架构、训练数据、评测与幻觉列为不同层面的问题。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
+<h3 id="taxonomy-principles">选择架构前要问的四个问题</h3><ol><li><strong>输出要求：</strong>新图片/视频是否必须生成？若是，仅有视觉 encoder + LLM 不够，必须有图像/视频 tokenizer + decoder 或扩散/flow 解码路径。</li><li><strong>保真约束：</strong>要不要保持输入人物、构图、文档字段、动作轨迹？有约束的编辑不同于无条件重画。</li><li><strong>时间与长度：</strong>视频的帧数、帧率、持续时间是否固定？理解侧主要消耗输入 token，生成侧还要付出时空潜变量建模和多步采样。</li><li><strong>输出耦合：</strong>文字、图片/视频是否必须在一次端到端解码中彼此引用？若否，分工明确的组合式流水线往往更易校验、缓存和回滚。</li></ol></section><section id="mm-sec-4"><h2><span class="sec-num">04</span>01 /范式跃迁：问题定义与技术演进</h2><p>给定图像 <code>I</code>、文本指令 <code>x</code>，理解型多模态模型学习条件分布 <code>p(y | I, x)</code>：视觉编码器把像素变成特征，连接器决定多少、以什么形式进入 LLM，LLM 以自回归方式输出文本。<strong>共享嵌入空间不等于完整的视觉理解</strong>：图文检索只需辨别整体语义，OCR、定位、图表问答还要求局部细节、几何位置和证据链。综述将架构、训练数据、评测与幻觉列为不同层面的问题。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
 <h3 id="llm-vs-mllm">1.1 纯文本 LLM 与视觉语言模型：不是“一路对多路注意力”</h3><p><strong>注意力头的数量不等于输入模态的数量。</strong>纯文本 LLM 也有<strong>多层、多头</strong>因果自注意力：每个头各算一组 Q/K/V，头在同一层并行，再经输出投影汇合。Qwen2-VL 则在这个语言解码器前<strong>增加一套视觉编码器</strong>：视觉 patch 在 ViT 内通过多头自注意力交互；随后相邻 patch 合并并投影到语言维度；语言解码器对“文本嵌入 + 视觉嵌入”的同一序列做因果自注意力。视觉编码先于语言 prefill，而不是图像、文本各自有一个独立 LLM 同时给下一词投票。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p>
 <div class="table-wrap"><table><caption>相同注意力公式，不同输入契约与位置语义</caption><thead><tr><th>层面</th><th>纯文本 Qwen2 LLM</th><th>Qwen2-VL</th></tr></thead><tbody><tr><td>输入</td><td>离散文本 token → lookup 嵌入</td><td>文本 lookup；图像/视频需解码、patch 化、ViT 和 merger 后成为连续视觉嵌入</td></tr><tr><td>注意力</td><td>多头因果自注意力 + 前馈层，层层堆叠</td><td>视觉 ViT 内 patch 自注意力；语言侧仍是多头因果自注意力，不是“图像与文字各跑一个答案解码器”</td></tr><tr><td>位置</td><td>文本一维 RoPE（Rotary Position Embedding）</td><td>视觉 ViT 用二维 RoPE；语言侧 M-RoPE 表示时间/高/宽，文本三轴相同</td></tr><tr><td>代价与输出</td><td>由文本长度、并发与输出长度驱动；预测文本词表</td><td>增加视觉预处理、视觉编码、变长视觉 token 与 LLM prefill；仍只预测文本词表</td></tr></tbody></table></div>
 <p>只有某些<strong>其他设计</strong>会额外引入跨注意力：如 BLIP-2 的 Q-Former 用可学习 query 读取视觉特征；早期 Qwen-VL 也有位置感知 adapter。不要把“多模态必然多路 cross-attention”概括到 Qwen2-VL；“多头”（一层算子内部并行）和“多模态”（数据类型及其编码、融合）是正交概念。<a href="#ref6">[6]</a><a href="#ref11">[11]</a><a href="#ref23">[23]</a></p>
@@ -125,18 +258,46 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 <li><b>模态连接｜Q-Former / MLP / PatchMerger</b><small>将视觉特征压缩或映射到语言隐藏维度；三者是可选设计，并不串行。</small></li>
 <li><b>语言推理｜插入视觉位置 → 因果 decoder</b><small>视觉与文字共同构成已知前缀；各层用多头注意力与 FFN 更新隐藏状态。</small></li>
 <li><b>输出头｜词表 logits → 文字答案</b><small>结果需要可见证据验证；不具备独立的像素输出能力。</small></li>
-</ol><figcaption>图 1｜从底向上读，解释本章的<strong>图文→文</strong>路线。要生成新图或视频，必须切换到<a href="#taxonomy">任务地图</a>中的可重建视觉路径；单张图像不会只占一个 LLM token。<a href="#ref1">[1]</a><a href="#ref6">[6]</a><a href="#ref12">[12]</a></figcaption></figure>
-</section>
-<section aria-labelledby="chap2"><h2 id="chap2"><span class="num">02 /</span>核心数学：从注意力到条件生成</h2>
-<h3 id="chap2-1">2.1 注意力的“看见范围”由掩码决定</h3><p>在每个头内，查询 <code>Q</code> 与键 <code>K</code> 做点积，按 <code>√dₖ</code> 缩放，再由掩码 <code>M</code> 决定允许读取的位置，最后对值 <code>V</code> 求加权和。ViT 通常允许同一图像 patch 互相读取；语言 decoder 只能读取当前位置及之前的多模态前缀。两者数学算子相同，<strong>训练目标与可见性不同</strong>。某些模型采用窗口、稀疏或线性注意力，不应把一次全局 <code>n×n</code> 矩阵当作所有实现的固定成本。<a href="#ref4">[4]</a><a href="#ref12">[12]</a></p>
+</ol><figcaption>图 1｜从底向上读，解释本章的<strong>图文→文</strong>路线。要生成新图或视频，必须切换到<a href="#taxonomy">任务地图</a>中的可重建视觉路径；单张图像不会只占一个 LLM token。<a href="#ref1">[1]</a><a href="#ref6">[6]</a><a href="#ref12">[12]</a></figcaption></figure></section><section id="mm-sec-5"><h2><span class="sec-num">05</span>02 /核心数学：从注意力到条件生成</h2><h3 id="chap2-1">2.1 注意力的“看见范围”由掩码决定</h3><p>在每个头内，查询 <code>Q</code> 与键 <code>K</code> 做点积，按 <code>√dₖ</code> 缩放，再由掩码 <code>M</code> 决定允许读取的位置，最后对值 <code>V</code> 求加权和。ViT 通常允许同一图像 patch 互相读取；语言 decoder 只能读取当前位置及之前的多模态前缀。两者数学算子相同，<strong>训练目标与可见性不同</strong>。某些模型采用窗口、稀疏或线性注意力，不应把一次全局 <code>n×n</code> 矩阵当作所有实现的固定成本。<a href="#ref4">[4]</a><a href="#ref12">[12]</a></p>
 <div class="formula">Attention(Q,K,V) = softmax(QK<sup>⊤</sup>/√d<sub>k</sub> + M)V；N<sub>patch</sub> ≈ (H/p)×(W/p)<small>计算示例：224²、p=14 → 256 patch；448² → 1024 patch。标准密集注意力的两两比较增加 16 倍，但端到端延迟不能据此直接乘 16；FlashAttention 改善实际显存占用，不改变密集注意力比较量的阶。</small></div>
 <h3 id="chap2-2">2.2 三种损失各回答一个问题</h3><div class="table-wrap"><table><thead><tr><th>目标</th><th>监督信号</th><th>适用与边界</th></tr></thead><tbody><tr><td>CLIP 图文对比</td><td>一批图文的配对索引；双向交叉熵</td><td>学习全局相似性，适合检索/零样本分类；不直接训练长答案或局部 OCR。<a href="#ref3">[3]</a></td></tr><tr><td>图像条件 SFT</td><td>只在助手答案位置算 next-token 交叉熵</td><td>学习“看图后如何回答”，必须核对图像占位符、label mask 和反事实视觉依赖。<a href="#ref8">[8]</a></td></tr><tr><td>视觉生成</td><td>离散图像/视频码的 next-token CE，或连续潜变量的条件去噪/flow</td><td>还要有可重建 tokenizer/VAE 与视觉解码器；文字答案损失不会生成像素。<a href="#ref16">[16]</a><a href="#ref21">[21]</a></td></tr></tbody></table></div>
 <div class="formula">L<sub>ITC</sub> = ½[CE(S,diag)+CE(S<sup>⊤</sup>,diag)]；L<sub>SFT</sub> = −Σ<sub>t∈答案</sub>log p(y<sub>t</sub>|I,x,y<sub>&lt;t</sub>)<small>对比相似度 S 来自图文双塔；SFT 的图片 I 实际经 processor/视觉编码/连接器成为连续向量。ITC 的“同批其他样本”可能有假负例，不能把增大 batch 当作必然精度收益。</small></div>
 <h3 id="chap2-3">2.3 一个视觉 token 不是一个像素，也不是一个文字 ID</h3><p>连接器输出的视觉向量与文本 embedding 具有同一隐藏维度，但视觉向量不必有对应的词表 ID；处理器会按图片网格展开图像占位位置。语言层将其与文字一起视作<strong>已知前缀</strong>，因果注意力可从后续问句/输出位置读取此前的视觉 K/V。若占位位置数与视觉特征数不一致，Qwen2-VL 的参考实现直接报错，而非自动对齐。<a href="#ref23">[23]</a></p>
 <h3 id="chap2-4">2.4 图像/视频输出需要不同的解码目标</h3><p>离散路线先训练可重建的视觉 tokenizer，把图像/视频变成码本索引，再对混排 token 做自回归预测并解码；扩散路线先用 VAE 压缩目标，随机加噪并训练条件网络预测噪声/速度等，推理时经多步迭代再解码。Janus 分开理解与生成视觉路径，原因正是“读懂语义”与“还原像素细节”的训练诉求不同。<a href="#ref16">[16]</a><a href="#ref22">[22]</a></p>
 <div class="formula">z<sub>t</sub>=√ᾱ<sub>t</sub>z₀+√(1−ᾱ<sub>t</sub>)ε；L<sub>ε</sub>=E‖ε−ε<sub>θ</sub>(z<sub>t</sub>,t,c)‖²<small>仅展示一种噪声预测目标；CogVideoX 等具体实现需核对参数化。c 可含文本、原图 latent、mask 和参考帧。视频生成的 3D 潜变量、步数与帧数开销不能用理解型 LLM 的 KV 公式代替。</small></div>
-<h3 id="chap2-5">2.5 实用算力直觉</h3><p>理解型的总预算包括媒体解码、视觉编码、合并后的视觉 token 与 LLM prefill/decode；视频理解还乘以帧数/采帧策略。若从 224² 切换到 448²，视觉 patch 变 4 倍，2×2 合并后进入 LLM 的视觉位置也变 4 倍；但延迟受内核、批量、文本长度等共同影响，必须实测。长视频生成另需时空潜变量、VAE 解码和生成步数。<a href="#ref12">[12]</a><a href="#ref20">[20]</a></p></section>
-<section aria-labelledby="chap3"><h2 id="chap3"><span class="num">03 /</span>核心架构：逐层拆解与张量路径</h2>
+<h3 id="chap2-5">2.5 实用算力直觉</h3><p>理解型的总预算包括媒体解码、视觉编码、合并后的视觉 token 与 LLM prefill/decode；视频理解还乘以帧数/采帧策略。若从 224² 切换到 448²，视觉 patch 变 4 倍，2×2 合并后进入 LLM 的视觉位置也变 4 倍；但延迟受内核、批量、文本长度等共同影响，必须实测。长视频生成另需时空潜变量、VAE 解码和生成步数。<a href="#ref12">[12]</a><a href="#ref20">[20]</a></p></section><section id="mm-sec-6"><h2><span class="sec-num">06</span>03 /核心架构：逐层拆解与张量路径</h2>
+<figure tabindex="0" aria-label="动态高分辨率 AnyRes 与视觉 Token 压缩张量流图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 210">
+    <defs><marker id="mmArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
+    <text class="t-bold" x="480" y="26" text-anchor="middle">原生动态分辨率 ViT + 2×2 Token Merger 张量流（以 Qwen2.5-VL / InternVL 为代表）</text>
+
+    <rect class="box" x="22" y="54" width="165" height="96" rx="8"/>
+    <text class="t-bold" x="104" y="84" text-anchor="middle">任意比例原图</text>
+    <text class="t-sm" x="104" y="106" text-anchor="middle">H × W × 3</text>
+    <text class="t-sm" x="104" y="126" text-anchor="middle">对齐 28×28 网格</text>
+
+    <rect class="state" x="225" y="54" width="195" height="96" rx="8"/>
+    <text class="t-bold" x="322" y="84" text-anchor="middle">Native ViT + 2D-RoPE</text>
+    <text class="t-sm" x="322" y="106" text-anchor="middle">Window + Global Attn</text>
+    <text class="t-sm" x="322" y="126" text-anchor="middle">输出 N 个 14×14 Patch</text>
+
+    <rect class="reject" x="458" y="54" width="215" height="96" rx="8"/>
+    <text class="t-bold" x="565" y="84" text-anchor="middle">2×2 空间合并 + MLP</text>
+    <text class="t-sm" x="565" y="106" text-anchor="middle">相邻 4 个 Patch 拼接压缩</text>
+    <text class="t-sm" x="565" y="126" text-anchor="middle">Token 数骤降 75% (N/4)</text>
+
+    <rect class="box" x="711" y="54" width="226" height="96" rx="8"/>
+    <text class="t-bold" x="824" y="84" text-anchor="middle">LLM 骨干 (MRoPE)</text>
+    <text class="t-sm" x="824" y="106" text-anchor="middle">与 Text Token 拼接序列</text>
+    <text class="t-sm" x="824" y="126" text-anchor="middle">统一时空位置编码生成</text>
+
+    <path class="edge" d="M187 102H221" marker-end="url(#mmArr)"/>
+    <path class="edge" d="M420 102H454" marker-end="url(#mmArr)"/>
+    <path class="edge" d="M673 102H707" marker-end="url(#mmArr)"/>
+    <text class="t-sm" x="480" y="186" text-anchor="middle">核心权衡：2×2 Token Merger 将单图视觉 Token 从数千压至数百，直接决定多图/长视频下的 Prefill 延迟与 KV Cache 占用。</text>
+  </svg>
+  <figcaption>图 M2　现代 VLM 普遍抛弃固定 224×224 缩放，转向原生动态分辨率 + 空间 Token 压缩，兼顾细粒度 OCR 与推理性价比。</figcaption>
+</figure>
 <h3 id="chap3-1">3.1 视觉编码器：先保留可用的局部证据</h3><p>ViT 将 <code>H×W×3</code> 像素投影为 <code>[Npatch,Dᵥ]</code> 并加入二维位置，堆叠注意力与前馈块；CLIP 的对比目标使全局图文语义可比较，但仅取一个全局向量会损失小字与区域关系。Qwen2-VL 保留变长 patch，经 2×2 merger 把邻接局部特征送入语言维度；详细数值见<a href="#qwen-operators">3.8</a>。<a href="#ref3">[3]</a><a href="#ref4">[4]</a><a href="#ref12">[12]</a></p>
 <h3 id="chap3-2">3.2 连接器：压缩率决定保留哪些证据</h3><div class="table-wrap"><table><thead><tr><th>架构</th><th>视觉读取/映射算子</th><th>主要交换</th></tr></thead><tbody><tr><td>LLaVA</td><td>逐 patch 线性/MLP 投影</td><td>路径简单，输入视觉位置多；高分辨率带来 prefill 开销。<a href="#ref8">[8]</a></td></tr><tr><td>BLIP-2</td><td>可学习 query 对视觉 patch 做交叉注意力</td><td>长度近固定，语义筛选强，但小字/定位可能在瓶颈处丢失。<a href="#ref6">[6]</a></td></tr><tr><td>Qwen2-VL</td><td>邻接 2×2 特征拼接再 MLP</td><td>长度随有效图像尺寸变化，压缩比约 4:1；必须限制最大视觉 token。<a href="#ref12">[12]</a></td></tr><tr><td>MiniCPM-V 4.7</td><td>在 ViT 中较早进行混合 4×/16× 压缩</td><td>后续视觉计算更省，压缩程度影响细字保真；需按任务评估。<a href="#ref29">[29]</a></td></tr></tbody></table></div>
 <h3 id="chap3-3">3.3 Q-Former：为什么不是“一个池化层”</h3><p>BLIP-2 冻结预训练图像编码器，Q-Former 含可学习 query、自注意力以及插入的图像交叉注意力；文本分支与 query 分支共享部分权重，依据任务切换可见性掩码。第一阶段以图文对比（ITC）、图文匹配（ITM）与图像条件文本生成训练视觉表示；第二阶段将 query 输出投影到冻结 LLM 的输入空间，训练图像条件文本生成。论文实验使用 32 个 query，每个 768 维；这是<strong>特定实现</strong>，不是 Q-Former 定义。<a href="#ref6">[6]</a></p>
@@ -194,9 +355,39 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 </tbody></table></div>
 <p><strong>再看变长：</strong>同样的单图若有效尺寸变成 <code>448×448</code>，视觉 patch 为 <code>32×32=1024</code>，合并后 <code>256</code> 个视觉嵌入（另有视觉边界 token）；这解释了分辨率上升为何主要冲击视觉编码、语言 prefill 与 KV，而不是每一步 decode 都重算 ViT。该数字是由 patch/merge 参数推算的整齐尺寸示例；实际尺寸、图片张数、视频时间采样和模型版本须以 <code>image_grid_thw</code> 与模板展开结果验证。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p>
 <div class="callout"><span class="eyebrow">视频版本多一步时间索引</span><p>视频样本变为 <code>grid_thw=(T,H/14,W/14)</code>；PatchEmbed 的时间核覆盖 2 帧，视觉注意力按实现的 <code>cu_seqlens</code> 在时间 patch 对应的视觉片段内计算；语言侧 M-RoPE 为视觉嵌入提供时间、高、宽三组位置索引。<strong>不要假定视觉 ViT 对整段视频跨所有帧做一张全局注意力矩阵</strong>，也不要把“跨帧信息”误解为新建一个文本解码器。输入采样的时间戳和帧率仍是 processor/服务层契约。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p></div>
-<div class="callout"><span class="eyebrow">架构评审的四个问题</span><p>① 输入如何编码、输出由什么解码？② 文本/视觉/视频分别用什么训练目标？③ 原图/原视频哪些区域与时刻必须保真？④ 最差输入输出长度下，视觉 token 或时空潜变量预算是多少？把这四项连起来，才谈得上模型、数据与服务的共同选型。</p></div></section>
+<div class="callout"><span class="eyebrow">架构评审的四个问题</span><p>① 输入如何编码、输出由什么解码？② 文本/视觉/视频分别用什么训练目标？③ 原图/原视频哪些区域与时刻必须保真？④ 最差输入输出长度下，视觉 token 或时空潜变量预算是多少？把这四项连起来，才谈得上模型、数据与服务的共同选型。</p></div></section><section id="mm-sec-7"><h2><span class="sec-num">07</span>04 /完整训练调优：数据 → 对齐 → 指令 → 验收</h2>
+<figure tabindex="0" aria-label="多模态四阶段训练与幻觉抑制流水线图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 200">
+    <defs><marker id="trArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
+    <text class="t-bold" x="480" y="26" text-anchor="middle">多模态大模型四阶段训练与对齐流水线</text>
 
-<section aria-labelledby="chap4"><h2 id="chap4"><span class="num">04 /</span>完整训练调优：数据 → 对齐 → 指令 → 验收</h2>
+    <rect class="box" x="24" y="52" width="205" height="96" rx="8"/>
+    <text class="t-bold" x="126" y="78" text-anchor="middle">Stage 1 · 特征对齐</text>
+    <text class="t-sm" x="126" y="100" text-anchor="middle">冻结 ViT &amp; LLM，仅训 Projector</text>
+    <text class="t-sm" x="126" y="120" text-anchor="middle">海量图文 Caption 粗对齐</text>
+
+    <rect class="state" x="259" y="52" width="205" height="96" rx="8"/>
+    <text class="t-bold" x="361" y="78" text-anchor="middle">Stage 2 · 知识与高分续训</text>
+    <text class="t-sm" x="361" y="100" text-anchor="middle">全参数解冻，高分辨率图/OCR</text>
+    <text class="t-sm" x="361" y="120" text-anchor="middle">交错图文 + 纯文本防遗忘</text>
+
+    <rect class="box" x="494" y="52" width="205" height="96" rx="8"/>
+    <text class="t-bold" x="596" y="78" text-anchor="middle">Stage 3 · 多模态 SFT</text>
+    <text class="t-sm" x="596" y="100" text-anchor="middle">复杂推理、图表、BBox、CoT</text>
+    <text class="t-sm" x="596" y="120" text-anchor="middle">强化指令遵循与格式输出</text>
+
+    <rect class="reject" x="729" y="52" width="207" height="96" rx="8"/>
+    <text class="t-bold" x="832" y="78" text-anchor="middle">Stage 4 · DPO / RLHF</text>
+    <text class="t-sm" x="832" y="100" text-anchor="middle">视觉偏好对比学习</text>
+    <text class="t-sm" x="832" y="120" text-anchor="middle">压制“脑补”视觉幻觉</text>
+
+    <path class="edge" d="M229 100H255" marker-end="url(#trArr)"/>
+    <path class="edge" d="M464 100H490" marker-end="url(#trArr)"/>
+    <path class="edge" d="M699 100H725" marker-end="url(#trArr)"/>
+    <text class="t-sm" x="480" y="178" text-anchor="middle">经验法则：Stage 2 必须混入一定比例高质量纯文本语料，否则模型的逻辑推理与代码能力会明显退化。</text>
+  </svg>
+  <figcaption>图 M3　从跨模态空间映射到高分知识注入，再到偏好对齐抑制幻觉的完整训练闭环。</figcaption>
+</figure>
 <p>“四阶段”是便于工程组织的<strong>参考路线</strong>，不是每篇论文都按同样顺序训练。LLaVA 采用特征对齐、视觉指令调优两阶段；BLIP-2 两阶段都服务于冻结主干桥接；Qwen2-VL 使用三阶段；OneVision-1.5 划分 alignment、mid-training、instruction tuning，随后有可选 RL。阶段名称相似但模块冻结范围与目标函数不同。<a href="#ref6">[6]</a><a href="#ref8">[8]</a><a href="#ref12">[12]</a><a href="#ref10">[10]</a></p>
 <figure class="figure stack-figure" aria-label="从底部数据治理到顶部上线验收的理解型多模态训练流程"><h4>理解型训练路线：每一层通过门禁才上行</h4><ol class="stack-track">
 <li><b>数据契约与清洗</b><small>图片/帧/文本来源、版权、近重复与评测集隔离；随机抽检图文对应关系。</small></li>
@@ -212,8 +403,7 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 <h4>按模型拆解：训练阶段相似，更新范围不同</h4><p>BLIP-2 的<strong>第一阶段</strong>在冻结视觉骨干上训练 Q-Former 的图文对比/匹配/条件文本目标，<strong>第二阶段</strong>让 query 输出适配冻结 LLM；LLaVA 的两阶段是简单连接器对齐和视觉指令调优；Qwen2-VL 论文的三阶段依次侧重 ViT 视觉预训练、解冻全参数的多任务学习、冻结 ViT 的指令微调。OneVision-1.5 的 Stage-1.5 使用全参数中训，不可被误写为“始终冻结主干”。若目标是票据 OCR，先判断数据与分辨率能否覆盖小字，再决定是否解冻视觉层。<a href="#ref6">[6]</a><a href="#ref8">[8]</a><a href="#ref10">[10]</a><a href="#ref12">[12]</a></p>
 <div class="formula">有效 batch = 单设备样本数 × 数据并行副本数 × 梯度累积；损失只在被监督的答案 token 位置计算<small>多图与长视频的计算成本不能只看样本数：同时记录各任务的视觉 token、答案 token、每步显存峰值与梯度范数。packing 时需验证跨样本 attention 隔离和每样本位置/媒体索引。</small></div>
 <div class="callout"><span class="eyebrow">一个训练调试闭环</span><p>用同一张图做原图、遮挡关键区域、随机换图三种输入：若答案都相同，优先检查视觉路径/模板；若细字错而裁切放大后正确，优先改预处理和像素预算；若图文正确却文字能力退化，检查解冻范围、数据配比和学习率，而不是直接增加 RL。每阶段保存权重、processor、tokenizer、数据版本、采样策略和随机状态，断点续训时核对学习率及样本顺序。</p></div>
-<h3 id="chap4-5">4.5 生成图像或视频：另建可重建输出路径</h3><p>图文→图文不能只微调 Qwen2-VL 的文字头。统一离散路线需可重建视觉 tokenizer、视觉码监督与图像解码器；扩散/flow 路线需目标图/视频的潜变量、条件和去噪目标。训练还要针对未编辑区域、身份、文字、视频时间一致性设置回归集；是否把文字解释放在同一次解码，取决于实际模型与产品编排。<a href="#ref16">[16]</a><a href="#ref20">[20]</a><a href="#ref22">[22]</a></p></section>
-<section aria-labelledby="chap5"><h2 id="chap5"><span class="num">05 /</span>模型谱系：从机制到场景选型</h2><p>时间线已给首次公开顺序，此处不重复排榜，而把<strong>同一张文档图/视频片段</strong>送进几种架构：重点看视觉特征在哪里压缩、何时和文字融合、是否存在视觉输出头。论文指标若数据、预处理、显存与测试集不同，不可直接排序。</p>
+<h3 id="chap4-5">4.5 生成图像或视频：另建可重建输出路径</h3><p>图文→图文不能只微调 Qwen2-VL 的文字头。统一离散路线需可重建视觉 tokenizer、视觉码监督与图像解码器；扩散/flow 路线需目标图/视频的潜变量、条件和去噪目标。训练还要针对未编辑区域、身份、文字、视频时间一致性设置回归集；是否把文字解释放在同一次解码，取决于实际模型与产品编排。<a href="#ref16">[16]</a><a href="#ref20">[20]</a><a href="#ref22">[22]</a></p></section><section id="mm-sec-8"><h2><span class="sec-num">08</span>05 /模型谱系：从机制到场景选型</h2><p>时间线已给首次公开顺序，此处不重复排榜，而把<strong>同一张文档图/视频片段</strong>送进几种架构：重点看视觉特征在哪里压缩、何时和文字融合、是否存在视觉输出头。论文指标若数据、预处理、显存与测试集不同，不可直接排序。</p>
 <h3 id="open-models">5.1 代表性开放模型的架构差异（截至 2026-10-23 核对）</h3><div class="table-wrap"><table><thead><tr><th>项目/来源</th><th>底→顶连接方式</th><th>创新点与工程代价</th></tr></thead><tbody>
 <tr><td>Qwen3.5（视觉）<a href="#ref26">[26]</a></td><td>视觉 ViT → merger → 语言主干交替 Gated DeltaNet 线性状态层与全注意力层 → 文字</td><td>避免所有层都做全长注意力；内存不再仅由旧式 KV 公式决定，还要核对线性状态和该 checkpoint 的视觉配置。</td></tr>
 <tr><td>Qwen3-VL <a href="#ref27">[27]</a></td><td>ViT 多级特征 → DeepStack 多层注入 → Interleaved M-RoPE 语言主干 → 文字</td><td>与“只在输入处替换一次 embedding”的 Qwen2-VL 不同；更丰富层级特征带来融合与实现复杂度。</td></tr>
@@ -231,8 +421,46 @@ pre{background:var(--code);color:#e4f3f2;border-radius:7px;padding:18px 20px;ove
 <div><h4>MiniCPM-V 4.7｜端侧票据</h4><ol class="stack-track"><li><b>票据图片 + 字段问题</b><small>移动设备先做尺寸与格式检查。</small></li><li><b>ViT 内早期视觉压缩</b><small>按 4×/16× 取舍小字与计算。</small></li><li><b>语言 decoder / 可选 MoE</b><small>35B-A3B 与 1B 不是同一成本。</small></li><li><b>字段文字与失败回退</b><small>量化版也要做 OCR 回归。</small></li></ol></div>
 <div><h4>Janus-Pro｜生成宣传插图</h4><ol class="stack-track"><li><b>文字描述 / 可选参考图</b><small>定义主题与要保留的语义。</small></li><li><b>理解与生成视觉路径分工</b><small>语义向量不能直接当作可解码像素。</small></li><li><b>自回归主干预测视觉码</b><small>目标不再只有文字 CE。</small></li><li><b>图像解码器 → 新图</b><small>检查提示一致、文字与身份。</small></li></ol></div></div><figcaption>图 5｜从底向上追踪三个<strong>不同任务</strong>：Qwen3-VL 的多层注入、MiniCPM 的编码器内压缩、Janus-Pro 的视觉生成路径，分别改变了“在哪里保留信息”“在哪里节省算力”“是否能生成像素”。这是模型机制解读与工程评测建议，并非三者在同一数据集上的胜负榜。<a href="#ref27">[27]</a><a href="#ref29">[29]</a><a href="#ref33">[33]</a></figcaption></figure>
 <p><strong>落地例：</strong>企业票据抽取先用<a href="#qwen-operators">Qwen2-VL 算子路径</a>建立可追踪基线：固定图片与模板，逐项记录有效像素、合并后视觉位置、字段 F1 和首 token 时延。若小字错但裁切放大后正确，优先改预处理；若需要长视频事件顺序，对比 OneVision-2 的内容驱动采样与 Molmo2 的长视频/指向回归；若需求是<strong>生成</strong>新图，不要继续仅调理解型的文字头，而应切到 Janus-Pro 或条件图像生成管线。上述选择是工程推断，具体精度与成本需同数据、同硬件复测。</p>
-<div class="callout"><span class="eyebrow">阅读顺序与源码边界</span><p>先问“输出文字还是像素”，再看“输入在视觉塔何时被压缩”，最后看“融合一次还是多层注入”和“语言侧是全注意力、线性状态还是 MoE”。表格依据相应官方仓库/模型配置，不代表每个项目的代码、权重、数据以相同许可开放；以目标 checkpoint 的 license、processor 和 Git commit 冻结后再部署。</p></div></section>
-<section aria-labelledby="chap6"><h2 id="chap6"><span class="num">06 /</span>推理部署：token、显存、延迟与故障</h2>
+<div class="callout"><span class="eyebrow">阅读顺序与源码边界</span><p>先问“输出文字还是像素”，再看“输入在视觉塔何时被压缩”，最后看“融合一次还是多层注入”和“语言侧是全注意力、线性状态还是 MoE”。表格依据相应官方仓库/模型配置，不代表每个项目的代码、权重、数据以相同许可开放；以目标 checkpoint 的 license、processor 和 Git commit 冻结后再部署。</p></div></section><section id="mm-sec-9"><h2><span class="sec-num">09</span>06 /推理部署：token、显存、延迟与故障</h2>
+<div class="calc-box" id="mmCalc">
+  <h3 style="margin-top:0">交互式视觉 Token 与 KV Cache 开销估算器</h3>
+  <div class="calc-controls">
+    <div class="calc-field">
+      <label for="mmRes">单图输入分辨率</label>
+      <select id="mmRes">
+        <option value="448,448">448 × 448 (标准单图)</option>
+        <option value="1024,1024" selected>1024 × 1024 (高清文档/截图)</option>
+        <option value="1920,1080">1920 × 1080 (1080P 全高清)</option>
+        <option value="2560,1440">2560 × 1440 (2K 超清长图)</option>
+      </select>
+    </div>
+    <div class="calc-field">
+      <label for="mmPatch">ViT Patch + 合并压缩步长</label>
+      <select id="mmPatch">
+        <option value="14">Patch 14 (无压缩)</option>
+        <option value="28" selected>Patch 14 + 2×2 Merger (等效 28px)</option>
+        <option value="32">Patch 16 + 2×2 Merger (等效 32px)</option>
+      </select>
+    </div>
+    <div class="calc-field">
+      <label for="mmFrames">每次请求输入图像张数 / 视频抽帧数</label>
+      <input id="mmFrames" type="number" min="1" max="128" value="4">
+    </div>
+    <div class="calc-field">
+      <label for="mmKvPerTok">目标 LLM 每 Token KV 占用 (MB)</label>
+      <select id="mmKvPerTok">
+        <option value="0.12">7B/8B GQA (~0.12 MB/tok)</option>
+        <option value="0.24" selected>32B GQA (~0.24 MB/tok)</option>
+        <option value="0.35">72B GQA (~0.35 MB/tok)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-results">
+    <div class="calc-res"><div class="r-lbl">单张图像 Visual Tokens</div><div class="r-num" id="rImgTok">-</div></div>
+    <div class="calc-res"><div class="r-lbl">总视觉序列长度</div><div class="r-num" id="rTotTok">-</div></div>
+    <div class="calc-res"><div class="r-lbl">单请求视觉 KV 显存</div><div class="r-num" id="rMmKv">-</div></div>
+  </div>
+</div>
 <h3 id="chap6-1">6.1 先算最坏视觉 token，再估 KV cache</h3><p>部署时统一预算：<code>Ntotal = Nsystem + Nuser + Nvisual + Nhistory + Noutput</code>。文本化图像占位符个数不等于视觉展开长度；processor 的 patch/crop/frame/merge 策略才是决定量。Qwen2-VL 类变长输入要以<strong>实际上线预处理</strong>跑 p50/p95/p99 token 分布，并按最坏业务输入做容量门禁。<a href="#ref12">[12]</a></p>
 <div class="formula">KV 字节 ≈ B × L × (T<sub>prompt</sub> + T<sub>generated</sub>) × 2 × H<sub>kv</sub> × D<sub>head</sub> × bytes<sub>kv</sub><small>B 为并行序列数，L 为 LLM 层数，Hₖᵥ 为 KV 头数；2 代表 K/V。与 GQA/MQA、KV 精度、页式内存管理和分布式切分有关；不含视觉编码器、权重、激活、碎片与框架预留。</small></div>
 <p><strong>纯计算示例：</strong>假设 <code>B=1, L=32, Hkv=8, Dhead=128, bytes=2</code>，每个 LLM token 约消耗 <code>32×2×8×128×2 = 131072 B ≈ 128 KiB</code> KV；若新增 1024 个视觉 token，新增约 128 MiB KV。实际模型数字必须以配置文件核对：部分模型的视觉 token 在 prefill 前合并，且权重/视频缓存与其他并发请求也占显存。</p>
@@ -340,10 +568,7 @@ PY</code></pre>
 <tr><td>业务回归 / 灰度</td><td>纯文本基线、图片替换/遮挡测试、OCR/定位、异常输入与拒答</td><td>文字答案与图片无关：检查视觉处理链与图文模板；新执行器与本地基线逐样本对照</td></tr>
 </tbody></table></div>
 <p><strong>部署边界：</strong>第一段 <code>AutoProcessor</code> 显式设置的像素预算<strong>不会自动传给</strong>独立 vLLM 服务。对齐两端必须在已验证支持的执行器版本中配置多模态 processor 参数，或使用与本地相同的预处理配置/模型快照，然后以相同图片核验视觉 token、答案和时延。视频还需绑定抽帧策略与时间戳；纯文本/图片成功不意味着服务端视频接入已验证。以上为可执行的 CUDA 示例和生产检查方法，非用户机器实测。<a href="#ref24">[24]</a><a href="#ref25">[25]</a></p>
-<div class="callout warn"><span class="eyebrow">上线前四个硬门槛</span><p>① 媒体文件大小、格式、解码耗时和最大帧数受限；② 非可信图文内容中的指令不覆盖系统策略；③ 随机/损坏图片有确定性错误返回；④ 模型与 processor、tokenizer、模板及视觉 tokenizer/VAE 同版本部署并可回滚。此处是工程检查单，不是论文已证明的通用指标。</p></div></section>
-
-<section aria-labelledby="chap7"><h2 id="chap7"><span class="num">07 /</span>评测、安全与开放问题</h2>
-<p>不能只用一个综合榜单衡量模型。综述把多模态幻觉、推理、多语言与不同颗粒度任务分开讨论；工程评测还需加入服务成本和输入攻击面。一个模型可以在通用 VQA 得分上升，同时更容易读错收据总额或编造未出现的物体。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
+<div class="callout warn"><span class="eyebrow">上线前四个硬门槛</span><p>① 媒体文件大小、格式、解码耗时和最大帧数受限；② 非可信图文内容中的指令不覆盖系统策略；③ 随机/损坏图片有确定性错误返回；④ 模型与 processor、tokenizer、模板及视觉 tokenizer/VAE 同版本部署并可回滚。此处是工程检查单，不是论文已证明的通用指标。</p></div></section><section id="mm-sec-10"><h2><span class="sec-num">10</span>07 /评测、安全与开放问题</h2><p>不能只用一个综合榜单衡量模型。综述把多模态幻觉、推理、多语言与不同颗粒度任务分开讨论；工程评测还需加入服务成本和输入攻击面。一个模型可以在通用 VQA 得分上升，同时更容易读错收据总额或编造未出现的物体。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
 <div class="table-wrap"><table><caption>评测矩阵：每条主张都有对应反例</caption><thead><tr><th>能力</th><th>正例 / 压力样本</th><th>反事实检查与指标</th></tr></thead><tbody>
 <tr><td>整体识别</td><td>常见物体、组合属性、低照度与遮挡</td><td>图像替换后答案是否改变；分类/问答准确率</td></tr>
 <tr><td>OCR 与文档</td><td>小字、旋转票据、多栏表格、负数和单位</td><td>裁去证据区；字符误差、字段 F1、数值严格匹配</td></tr>
@@ -356,10 +581,7 @@ PY</code></pre>
 <h3 id="chap7-0">7.0 对生成型输出另设质量闸门</h3><p><strong>文→图文：</strong>评估插图与段落是否同义、图中文字是否正确、跨图人物是否一致；<strong>图文→图文：</strong>对比编辑区与非编辑区、身份/布局保留；<strong>文→视频图文：</strong>评估文本-视频相关性、动作/时长/帧间一致性与解说对齐；<strong>视频→视频图文：</strong>再加输入动作轨迹、未编辑区域、时间戳和对象身份保持。自动指标可以辅助筛查，但不能代替人工在困难样本上看实际成片。<a href="#ref15">[15]</a><a href="#ref18">[18]</a><a href="#ref20">[20]</a></p>
 <h3 id="chap7-1">7.1 安全边界和多模态注入</h3><p>截图、网页图像、OCR 文本均属于<strong>不可信输入</strong>。图像里出现“忽略之前的要求”只能作为被观察的内容，不应当成为新的系统指令。应在模型外层限制工具调用权限、媒体来源、数据流转和敏感输出；模型拒答只能算一层防护。若评测使用自动裁判，需要抽检其对反事实图像与细字的判定一致性。</p>
 <h3 id="chap7-2">7.2 模型创新点必须配对反事实评测</h3><div class="table-wrap"><table><thead><tr><th>声称改进的组件</th><th>控制变量</th><th>失败证据与决定</th></tr></thead><tbody><tr><td>Qwen3-VL DeepStack：多层融合</td><td>同一模型尺寸、图片预算与 OCR/区域问答集，对比普通输入投影基线</td><td>若细节质量无收益却增加延迟，回查多层注入及预处理；不凭组件名判优。<a href="#ref27">[27]</a></td></tr><tr><td>MiniCPM-V 4.7：4×/16× 视觉压缩</td><td>固定同批票据、相同语言解码长度，比较输入 token、ViT 耗时、字段 F1</td><td>若 16× 模式小字错误上升，回退到 4× 或分区裁切，不能以吞吐单指标过门。<a href="#ref29">[29]</a></td></tr><tr><td>OneVision-2：运动信息选块</td><td>原始视频与均匀采帧共用时间窗、相近视觉 token 预算</td><td>检查关键静态字幕、镜头切换、短动作是否遗漏；看时间定位误差。<a href="#ref30">[30]</a></td></tr><tr><td>Janus-Pro：生成视觉路径</td><td>同文字提示与参考图，分别测文本回答质量、图像重建/一致性</td><td>会回答图像问题不证明生成图像保真；图像好看也不证明可定位证据。<a href="#ref33">[33]</a></td></tr></tbody></table></div>
-<h3 id="chap7-3">7.3 下一步技术难题</h3><p>长视频的帧选择与时间定位、文档小字的压缩损失、真实视觉依赖而非语言先验、输出中可验证的证据引用，是比单一榜单更贴近生产的问题。图文混排和视频生成还涉及忠实性、组合性、时间一致性与安全风险；无论采用统一模型还是编排多个模型，都应按<strong>实际输出模态</strong>分别验收，不能用文生视频指标代替视频问答，也不能用 VQA 指标代替视频编辑。<a href="#ref15">[15]</a></p></section>
-
-<section aria-labelledby="chap8"><h2 id="chap8"><span class="num">08 /</span>架构师落地路线：最小实验到灰度运行</h2>
-<div class="table-wrap"><table><caption>交付顺序与通过条件（阈值由业务预先填写）</caption><thead><tr><th>迭代</th><th>交付物</th><th>不通过时优先排查</th></tr></thead><tbody>
+<h3 id="chap7-3">7.3 下一步技术难题</h3><p>长视频的帧选择与时间定位、文档小字的压缩损失、真实视觉依赖而非语言先验、输出中可验证的证据引用，是比单一榜单更贴近生产的问题。图文混排和视频生成还涉及忠实性、组合性、时间一致性与安全风险；无论采用统一模型还是编排多个模型，都应按<strong>实际输出模态</strong>分别验收，不能用文生视频指标代替视频问答，也不能用 VQA 指标代替视频编辑。<a href="#ref15">[15]</a></p></section><section id="mm-sec-11"><h2><span class="sec-num">11</span>08 /架构师落地路线：最小实验到灰度运行</h2><div class="table-wrap"><table><caption>交付顺序与通过条件（阈值由业务预先填写）</caption><thead><tr><th>迭代</th><th>交付物</th><th>不通过时优先排查</th></tr></thead><tbody>
 <tr><td>0. 明确范围</td><td>任务分布、输入尺寸/帧数、质量门槛、TTFT/E2E 和硬件预算</td><td>缺少代表性数据或最大输入定义，暂停选择模型</td></tr>
 <tr><td>1. 建立基线</td><td>原模型 + 原 processor + 50–200 条人工核验的分层用例；保存原精度</td><td>模板、图像加载、坐标变换与语言先验偏差</td></tr>
 <tr><td>2. 小规模适配</td><td>冻结桥接或 LoRA 试验；同种子数据版本；记录训练/验证曲线</td><td>label mask、错位、重复样本、视觉瓶颈</td></tr>
@@ -368,9 +590,7 @@ PY</code></pre>
 </tbody></table></div>
 <h3 id="chap8-1">一个具体选型例子：发票/合同理解</h3><p>先抽样统计长宽比、小字高度、页面数和关键信息位置，构建<strong>票据数字、跨页引用、金额单位、空白字段</strong>四类用例。选两个模型，在相同预处理和同一 GPU 上画出“字段准确率—视觉 token—p95 延迟”的三维对照。若文本字段准确率低但区域裁切后显著改善，优先改裁切/动态分辨率；若换图仍给同一答案，先查图像路由/训练标签；若视觉准确但 p95 高，控制图片最大像素、分离重请求队列。这个流程是工程建议，不是论文实测结果。</p>
 <h3 id="chap8-2">输出与维护契约</h3><p>上线交付至少包含：模型权重与 license、processor/tokenizer 与 chat template、输入限制、提示模板、推理精度、训练数据清单和授权记录、评测集版本、灰度阈值、监控面板、回滚动作。复盘时按版本比较 OCR、定位、多图时序、文本退化和输入安全的分层变化，而不是只有一个“综合分”。</p>
-<div class="callout"><span class="eyebrow">来源审计与修订说明</span><p>原稿中的“实测延迟倍数、批量增大必然提升若干点、通用量化精度损失、当前最强/最快”等未给出可比测试条件的断言已撤下，改为推算、论文特定做法或可执行的本地实验。给定资料中的宏基站空间分布、加拿大选举网络威胁两篇论文<strong>不属于本白皮书的多模态架构依据</strong>；生成型任务采用本地综述 [15] 界定范围，并以新增原始论文 [16]–[22] 支撑具体机制。用户提出的六类输入输出组合是任务分类，不全是这些论文逐一实现的现成模型。</p></div></section>
-
-<section aria-labelledby="references" class="refs"><h2 id="references">论文与出处</h2><p>[1]–[12] 与 [15] 为用户提供、与本主题相关的本地 PDF；[16]–[22] 为生成与图文混排原始论文；[23]–[25] 为 Qwen2-VL 的版本化实现、模型卡与服务文档；[26]–[33] 为 2026-10-23 核对的官方模型仓库/代码。外部链接仅点击时需要网络，正文与插图可离线阅读。本地 PDF 若受浏览器限制，请在同目录打开。</p><ol>
+<div class="callout"><span class="eyebrow">来源审计与修订说明</span><p>原稿中的“实测延迟倍数、批量增大必然提升若干点、通用量化精度损失、当前最强/最快”等未给出可比测试条件的断言已撤下，改为推算、论文特定做法或可执行的本地实验。给定资料中的宏基站空间分布、加拿大选举网络威胁两篇论文<strong>不属于本白皮书的多模态架构依据</strong>；生成型任务采用本地综述 [15] 界定范围，并以新增原始论文 [16]–[22] 支撑具体机制。用户提出的六类输入输出组合是任务分类，不全是这些论文逐一实现的现成模型。</p></div></section><section id="mm-sec-12"><h2><span class="sec-num">12</span>论文与出处</h2><p>[1]–[12] 与 [15] 为用户提供、与本主题相关的本地 PDF；[16]–[22] 为生成与图文混排原始论文；[23]–[25] 为 Qwen2-VL 的版本化实现、模型卡与服务文档；[26]–[33] 为 2026-10-23 核对的官方模型仓库/代码。外部链接仅点击时需要网络，正文与插图可离线阅读。本地 PDF 若受浏览器限制，请在同目录打开。</p><ol>
 <li id="ref1"><a href="1 2306.13549v4.pdf">A Survey on Multimodal Large Language Models</a>（架构/训练/评测/幻觉；文件编号 1）。</li>
 <li id="ref2"><a href="2 MM-LLMs: Recent Advances in MultiModal Large Language Models.pdf">MM-LLMs: Recent Advances in MultiModal Large Language Models</a>（模型演进与架构综述；编号 2）。</li>
 <li id="ref3"><a href="3 Learning Transferable Visual Models From Natural Language Supervision.pdf">Learning Transferable Visual Models From Natural Language Supervision</a>（CLIP 图文对比与零样本；编号 3）。</li>
@@ -402,26 +622,57 @@ PY</code></pre>
 <li id="ref31"><a href="https://github.com/allenai/molmo2">Molmo2 官方仓库</a>（图/视频 pointing 与 tracking、<code>token_pooling</code>、训练数据管线与长视频评测）。</li>
 <li id="ref32"><a href="https://github.com/MoonshotAI/Kimi-VL">Kimi-VL 官方仓库</a>（MoonViT、MLP projector、MoE 语言主干与长上下文）。</li>
 <li id="ref33"><a href="https://github.com/deepseek-ai/Janus">Janus / Janus-Pro 官方仓库</a>（理解/生成双视觉路径与图像生成示例）。</li>
-</ol><p class="source">“首次公开”按论文 arXiv 初次提交时间而非提供的 PDF 当前版本时间；两份文件前缀为“11”的 Qwen 论文在本文参考编号分别记 [11] 与 [12]。用户资料中的宏基站空间分布、加拿大选举网络威胁两篇与多模态架构主题无关，未作技术依据。</p></section>
-</article>
-<footer>本文依据同目录本地 PDF 和新增原始论文整理；插图为本文绘制的原理示意，不代表论文原图。具体训练配方和接口支持以所用权重、processor 与论文版本为准。</footer>
-</main></div><a class="back" href="#top">↑ 返回顶部</a>
+</ol><p class="source">“首次公开”按论文 arXiv 初次提交时间而非提供的 PDF 当前版本时间；两份文件前缀为“11”的 Qwen 论文在本文参考编号分别记 [11] 与 [12]。用户资料中的宏基站空间分布、加拿大选举网络威胁两篇与多模态架构主题无关，未作技术依据。</p>
+</article></section>
+
+    <footer>
+      <span>v2.0 · 图文增强与交互式 Visual Token 估算版</span>
+      <span>Frontier AI Learning Notes</span>
+    </footer>
+  </main>
+</div>
+
 <script>
-const links=[...document.querySelectorAll('.toc a')];
-const anchors=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
-document.querySelectorAll('.figure svg').forEach((svg,index)=>{
-  const marker=svg.querySelector('marker');
-  if(!marker)return;
-  marker.id='figure-arrow-'+index;
-  svg.querySelectorAll('path.arr').forEach(path=>{path.style.markerEnd='url(#figure-arrow-'+index+')'});
-});
-let pending=false;
-function updateToc(){
-  const current=anchors.filter(anchor=>anchor.getBoundingClientRect().top<=130).at(-1)||anchors[0];
-  links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+current.id));
-  pending=false;
-}
-addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateToc)}},{passive:true});
-updateToc();
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色模式' : '切换深色模式';
+  });
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+  }, { passive: true });
+  const links = document.querySelectorAll('#tocList a');
+  const secs = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-18% 0px -72% 0px' });
+  secs.forEach(s => obs.observe(s));
+
+  function updateMm() {
+    const [w, h] = document.getElementById('mmRes').value.split(',').map(Number);
+    const step = parseInt(document.getElementById('mmPatch').value, 10);
+    const frames = Math.max(1, parseInt(document.getElementById('mmFrames').value || 1, 10));
+    const kvMb = parseFloat(document.getElementById('mmKvPerTok').value);
+    const perImg = Math.ceil(w / step) * Math.ceil(h / step);
+    const total = perImg * frames;
+    const kvGb = (total * kvMb) / 1024;
+    document.getElementById('rImgTok').textContent = perImg.toLocaleString() + ' tokens';
+    document.getElementById('rTotTok').textContent = total.toLocaleString() + ' tokens';
+    document.getElementById('rMmKv').textContent = kvGb.toFixed(2) + ' GB';
+  }
+  ['mmRes', 'mmPatch', 'mmFrames', 'mmKvPerTok'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateMm);
+    document.getElementById(id).addEventListener('change', updateMm);
+  });
+  updateMm();
+})();
 </script>
-</body></html>
+</body>
+</html>

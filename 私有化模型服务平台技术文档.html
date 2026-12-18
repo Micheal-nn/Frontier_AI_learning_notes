@@ -1,102 +1,922 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>本地私有化模型服务平台｜技术文档</title>
+<title>本地私有化模型服务平台｜工程架构与交付白皮书</title>
 <style>
-:root{color-scheme:light;--ink:#15263a;--muted:#485a6c;--navy:#11283e;--blue:#135bbb;--teal:#006858;--line:#cbd9e5;--panel:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1100px;margin:auto;padding:24px 24px 60px}header{background:var(--navy);color:white;padding:clamp(22px,5vw,54px);border-radius:18px}header p{max-width:46em;color:#e1ecf6}h1{font-size:clamp(28px,5vw,54px);line-height:1.15;margin:.25em 0}h2{line-height:1.3;border-bottom:1px solid var(--line);padding-bottom:10px;margin-top:0}h3{line-height:1.4;color:#19406b}section{margin-top:38px;scroll-margin-top:20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{background:#e5eef8;padding:5px 10px;border-radius:6px}a{color:var(--blue)}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #135bbb;outline-offset:2px}.lede{font-size:1.12rem}.note{border-left:4px solid var(--teal);background:#e5f4ef;padding:10px 14px}.warn{border-color:#a45100;background:#fff2e1}.wrap,figure{overflow:auto;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:630px}caption{text-align:left;padding:9px 12px;font-weight:bold}th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf1f8}pre{background:#13283d;color:#f2f6fa;padding:16px;overflow:auto;border-radius:8px}code{font-family:ui-monospace,Consolas,monospace}p,li{overflow-wrap:anywhere}svg{display:block;width:100%;min-width:680px;height:auto}svg text{font:16px system-ui,sans-serif;fill:var(--ink)}svg .box{fill:#e8f1fb;stroke:#6c91bb}svg .state{fill:#e5f4ef;stroke:#3d8d7c}svg .reject{fill:#fff2e1;stroke:#a45100}svg .edge{fill:none;stroke:#135bbb;stroke-width:2}svg .side{stroke:#42756e;stroke-dasharray:6 4}figcaption{padding:8px 14px;color:var(--muted);font-size:.9rem}.small,footer{color:var(--muted);font-size:.9rem}.lanes{list-style:none;padding:0}.lanes li{margin:8px 0;padding:10px 14px;background:white;border-left:4px solid var(--blue)}.lanes b{color:#19406b}@media(max-width:620px){main{padding:12px}p,li{line-height:1.65}}@media print{body{background:white}main{max-width:none;padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header p{color:var(--ink)}nav{display:none}figure{break-inside:avoid}svg,table{min-width:0}pre{white-space:pre-wrap}}
+:root{
+  color-scheme:light;
+  --bg:#f4f7fb;--panel:#ffffff;--panel-alt:#eef3f9;--ink:#132336;--muted:#516478;
+  --navy:#0f2338;--navy-2:#16324f;--blue:#135bbb;--blue-soft:#e7f0fc;
+  --teal:#006858;--teal-soft:#e6f5f1;--amber:#9a4d00;--amber-soft:#fff4e5;
+  --red:#a62626;--red-soft:#fdecec;--line:#d1dde9;--code-bg:#112233;--code-ink:#edf3f8;
+  --shadow:0 4px 20px rgba(15,35,56,.06);--radius:14px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1420;--panel:#111d2e;--panel-alt:#17273d;--ink:#e4edf7;--muted:#9ab0c7;
+  --navy:#08101a;--navy-2:#12253c;--blue:#58a6ff;--blue-soft:#152b47;
+  --teal:#3fb998;--teal-soft:#112e2a;--amber:#f0a854;--amber-soft:#2d2010;
+  --red:#f87171;--red-soft:#311619;--line:#253850;--code-bg:#0a121c;--code-ink:#dce8f5;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:background .2s,color .2s}
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:100;transition:width .1s linear}
+.topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+[data-theme="dark"] .topbar{background:rgba(17,29,46,.88)}
+.topbar-title{font-weight:700;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.topbar-title .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);display:inline-block}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 12px;border-radius:8px;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.layout{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:24px 24px 72px}
+.sidebar{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 88px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sidebar h3{margin:0 0 10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.toc-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.88rem;line-height:1.35;border-left:3px solid transparent;transition:all .15s}
+.toc-list a:hover{color:var(--blue);background:var(--blue-soft)}
+.toc-list a.active{color:var(--blue);background:var(--blue-soft);border-left-color:var(--blue);font-weight:600}
+main{min-width:0}
+header.hero{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:clamp(24px,4.5vw,48px);border-radius:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header.hero .eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#8cc4ff;font-weight:600}
+header.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.18;margin:.25em 0 .35em}
+header.hero p{max-width:52em;color:#dce9f6;margin:.4em 0}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#eef5fc;padding:4px 11px;border-radius:999px;font-size:.82rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.kpi-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi-card .k-label{font-size:.8rem;color:var(--muted);font-weight:600}
+.kpi-card .k-val{font-size:1.22rem;font-weight:700;color:var(--blue);margin:4px 0}
+.kpi-card .k-desc{font-size:.84rem;color:var(--muted);line-height:1.45}
+h2{line-height:1.3;border-bottom:2px solid var(--line);padding-bottom:10px;margin-top:0;color:var(--ink);font-size:1.45rem;display:flex;align-items:center;gap:10px}
+h2 .sec-num{background:var(--blue-soft);color:var(--blue);font-size:.9rem;padding:2px 9px;border-radius:6px;font-weight:700}
+h3{line-height:1.4;color:var(--blue);margin-top:24px;font-size:1.12rem}
+section{margin-top:42px;scroll-margin-top:76px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+a{color:var(--blue)}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lede{font-size:1.06rem;color:var(--ink)}
+.note{border-left:4px solid var(--teal);background:var(--teal-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.danger{border-left-color:var(--red);background:var(--red-soft)}
+.wrap,figure{overflow:auto;margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+caption{text-align:left;padding:10px 14px;font-weight:700;background:var(--panel-alt);border-bottom:1px solid var(--line)}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.92rem}
+th{background:var(--panel-alt);font-weight:700;color:var(--ink)}
+tr:last-child td{border-bottom:none}
+pre{background:var(--code-bg);color:var(--code-ink);padding:16px 18px;overflow:auto;border-radius:10px;font-size:.87rem;line-height:1.55;border:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel-alt);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+p,li{overflow-wrap:anywhere}
+svg{display:block;width:100%;min-width:720px;height:auto}
+svg text{font:14px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+svg .t-bold{font-weight:700}
+svg .t-sm{font-size:12px;fill:var(--muted)}
+svg .box{fill:var(--blue-soft);stroke:#5b8ac7;stroke-width:1.5}
+svg .state{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
+svg .reject{fill:var(--amber-soft);stroke:#c2721a;stroke-width:1.5}
+svg .danger-box{fill:var(--red-soft);stroke:#c94a4a;stroke-width:1.5}
+svg .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+svg .edge{fill:none;stroke:var(--blue);stroke-width:2}
+svg .side{stroke:var(--teal);stroke-dasharray:5 4;stroke-width:1.8}
+svg .warn-edge{fill:none;stroke:var(--amber);stroke-width:1.8}
+figcaption{padding:10px 16px;color:var(--muted);font-size:.88rem;background:var(--panel-alt);border-top:1px solid var(--line)}
+.small,footer{color:var(--muted);font-size:.88rem}
+.lanes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.lanes li{margin:0;padding:12px 15px;background:var(--panel-alt);border-left:4px solid var(--blue);border-radius:0 10px 10px 0}
+.lanes b{color:var(--blue);display:block;margin-bottom:4px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel-alt);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{margin:0 0 8px;color:var(--ink);font-size:1rem}
+details{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.calc-box{background:var(--panel-alt);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.calc-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.calc-field label{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.calc-field select,.calc-field input{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:.92rem}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.calc-res{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.calc-res .r-lbl{font-size:.78rem;color:var(--muted)}
+.calc-res .r-num{font-size:1.25rem;font-weight:700;color:var(--teal);margin-top:2px}
+footer{margin-top:32px;padding:18px 4px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;padding:14px 14px 56px}
+  .sidebar{position:static;max-height:none}
+  .toc-list{flex-direction:row;flex-wrap:wrap}
+  section{padding:18px 16px}
+}
+@media print{
+  .topbar,.sidebar,.progress-bar{display:none}
+  .layout{grid-template-columns:1fr;max-width:none;padding:0}
+  section{box-shadow:none;break-inside:avoid}
+  figure{break-inside:avoid}
+  svg,table{min-width:0}
+}
 </style>
 </head>
-<body><main>
-<header><div>平台建设 / 推理交付 / 工程指南</div><h1>本地私有化模型服务平台</h1><p class="lede">从 GPU 上能跑，到员工和业务系统能安全、稳定地用。</p><p>适用对象：平台架构师、运维、应用开发、业务与安全负责人。以企业内网文本模型为首期，覆盖 MUSA / SGLang 适配及可选的知识库、Agent 和多副本演进。不假定具体服务器、模型版本、用户规模或客户 SLO。</p></header>
-<nav aria-label="目录"><a href="#arch">01 总体架构</a><a href="#stack">02 技术选型</a><a href="#data">03 数据流和隔离</a><a href="#run">04 执行与接口</a><a href="#engine">05 推理组件</a><a href="#departments">06 部门业务</a><a href="#deploy">07 部署上线</a><a href="#accept">08 容量和验收</a><a href="#ops">09 运维与故障</a><a href="#refs">10 资料</a></nav>
-<section id="arch"><h2>01　总体架构：用户访问服务名，不访问 GPU 节点</h2>
-<p class="lede">推荐从 <strong>内网 DNS/TLS → 统一网关 → 一个已验证的推理引擎 → GPU</strong> 起步。员工用网页，系统用 API，发布和运维使用独立管理入口。Web、API 共用同一模型授权和配额口径。</p>
-<figure tabindex="0" aria-label="总体架构（窄屏可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title1 desc1" viewBox="0 0 960 236"><title id="title1">总体架构</title><desc id="desc1">部门用户和业务应用经网关与路由层访问内网推理实例；身份及发布支持网关，监控从各层采集。</desc><defs><marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker></defs><rect class="box" x="22" y="34" width="180" height="75" rx="10"/><text x="112" y="65" text-anchor="middle">员工 / 应用</text><text x="112" y="88" text-anchor="middle">Web · SDK · Agent</text><rect class="box" x="246" y="34" width="180" height="75" rx="10"/><text x="336" y="65" text-anchor="middle">内网 API 网关</text><text x="336" y="88" text-anchor="middle">TLS · 身份 · 入口限流</text><rect class="box" x="470" y="34" width="180" height="75" rx="10"/><text x="560" y="65" text-anchor="middle">模型路由</text><text x="560" y="88" text-anchor="middle">授权 · 准入 · 别名</text><rect class="box" x="694" y="34" width="244" height="75" rx="10"/><text x="816" y="65" text-anchor="middle">SGLang / vLLM</text><text x="816" y="88" text-anchor="middle">GPU 副本池 · MUSA 等</text><path class="edge" d="M202 71.5H242" marker-end="url(#arrow1)"/><path class="edge" d="M426 71.5H466" marker-end="url(#arrow1)"/><path class="edge" d="M650 71.5H690" marker-end="url(#arrow1)"/><rect class="state" x="246" y="161" width="180" height="51" rx="10"/><text x="336" y="191.5" text-anchor="middle">企业身份与凭证</text><rect class="state" x="470" y="161" width="180" height="51" rx="10"/><text x="560" y="191.5" text-anchor="middle">目录与发布配置</text><rect class="state" x="694" y="161" width="244" height="51" rx="10"/><text x="816" y="191.5" text-anchor="middle">指标 · 日志 · 告警</text><path class="edge side" d="M336 161V113" marker-end="url(#arrow1)"/><path class="edge side" d="M560 161V113" marker-end="url(#arrow1)"/><path class="edge side" d="M816 109V157" marker-end="url(#arrow1)"/></svg><figcaption>图 1　蓝色实线标在线请求方向；虚线表示配置、认证或遥测依赖，网关/路由层也各自输出遥测。</figcaption></figure>
-<p>在线数据面处理鉴权、准入、路由和流式响应；控制面管理模型目录、配额策略、发布清单和回滚。网关和路由可同进程部署，策略复杂时再拆分；业务编排只有在访问知识库或调用工具时才需要。Kubernetes 不负责判断一个人能否调用某个模型，推理框架也不承担部门权限管理。</p>
-<div class="note"><b>部署边界：</b>客户端只访问企业内网服务域名；推理 HTTP、指标端口、网关管理口和 Kubernetes API 不向业务网段直接开放。完全离线时，镜像、权重、Tokenizer、证书链、DNS/NTP、身份服务和依赖包都要有内网来源或离线导入流程。</div>
-</section>
-<section id="stack"><h2>02　技术栈：每层承担什么，何时引入</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="平台技术栈表"><table><caption>组件是备选方案，非采购清单</caption><thead><tr><th scope="col">层</th><th scope="col">技术选项</th><th scope="col">职责和选型边界</th><th scope="col">引入条件</th></tr></thead><tbody>
-<tr><td>入口与接入协议</td><td>企业门户、服务端代理（BFF）、HTTP/JSON、SSE、OpenAI-compatible SDK</td><td>门户用企业会话调用 BFF；应用经网关调用公开 API。浏览器不持有共享上游密钥。</td><td>API 首期；有员工用户时加 Web</td></tr>
-<tr><td>网络与反向代理</td><td>内网 DNS、企业 CA、负载均衡/VIP、Nginx；APISIX 或 Kong</td><td>HTTPS、路由、请求大小限制、流式超时及代理缓冲。Nginx 可承担基础代理；身份、租户模型授权与全局 Token 额度需要另外实现或验证插件。</td><td>首期必需；复用现有网关优先</td></tr>
-<tr><td>身份与策略</td><td>企业 IAM/OIDC、Keycloak、AD/LDAP 对接；RBAC/属性策略</td><td>员工可用 OIDC 授权码流程；机器用服务身份或按应用发 Key。目录、调用、管理分别授权；组到租户由服务端映射。</td><td>试点至少独立凭证及模型白名单</td></tr>
-<tr><td>模型路由与治理</td><td>网关内规则或独立路由；PostgreSQL 配置/计量；Redis 分布式计数（按需）</td><td>逻辑别名映射版本和实例池；发布状态、排队、并发和 Token 预算。Redis 不是必需数据库，持久计量应先定义一致性与去重。</td><td>多网关或多模型时扩展</td></tr>
-<tr><td>在线推理</td><td>SGLang 或 vLLM，按模型与芯片选适配发行版</td><td>加载权重、Chat Template、Tokenizer、连续批处理、KV 管理、生成与流式返回。分别验证工具调用、结构化输出、多模态、量化和长上下文。</td><td>必需，先选一个后端</td></tr>
-<tr><td>运行与通信</td><td>Linux、容器运行时；MUSA 驱动/SDK、算子库、MCCL；其他芯片对应运行栈</td><td>管理设备、算子和集合通信。锁定 GPU 型号、驱动、镜像 digest、框架适配版本与网络拓扑；跨节点关注通信带宽及故障域。</td><td>必需，按目标硬件适配</td></tr>
-<tr><td>容器编排</td><td>Docker + systemd/Compose；或 Kubernetes + 厂商 Device Plugin + Helm</td><td>进程恢复、设备分配、部署、探针、摘流与滚动发布。多机多卡需完整分配模型副本所需设备，不能把 Pod 数等同于可用副本数。</td><td>先复用现有平台；多租户、多副本再考虑引入 K8s</td></tr>
-<tr><td>制品与密钥</td><td>内网镜像仓库、对象存储/NFS、本地 NVMe 暂存、企业 KMS/Vault</td><td>镜像、配置、模型与检查和；密钥分发与轮换。权重启动时加载，不经过网关逐请求拉取。</td><td>首期有可控来源；生产明确回滚和备份</td></tr>
-<tr><td>业务编排</td><td>Embedding、Reranker、PG/向量检索服务、工具代理、异步队列</td><td>按权限检索，拼装上下文；工具受身份和批准策略约束。在线与批处理容量可独立治理。</td><td>有知识库、Agent 或大批量才引入</td></tr>
-<tr><td>观测</td><td>Prometheus、Grafana、Alertmanager；OpenTelemetry、日志平台</td><td>网关/引擎/GPU 指标、请求关联和告警。不把 request_id、用户 ID 放进高基数指标标签。</td><td>首期最少服务和 GPU 指标、可关联日志</td></tr>
-</tbody></table></div>
-<p><b>如何选引擎：</b>先看目标模型与精度、卡型与运行时是否有适配证据；再测接口与流式兼容、推理质量、业务负载分位数及运维可回滚性。引擎替换可以保留 API 地址，但不保证模板、Token 计数、输出生成行为自动一致。</p>
-</section>
-<section id="data"><h2>03　数据流：会话正文、模型权重、日志各走各的路</h2>
-<figure tabindex="0" aria-label="请求正文、权重与审计分流（窄屏可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title2 desc2" viewBox="0 0 960 250"><title id="title2">请求正文、权重与审计分流</title><desc id="desc2">业务正文经网关和可选编排进入引擎，RAG 片段在授权后进入编排，模型权重由引擎加载，网关仅向审计端写元数据。</desc><defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker></defs><rect class="box" x="22" y="30" width="154" height="76" rx="10"/><text x="99" y="61.5" text-anchor="middle">用户正文</text><text x="99" y="84.5" text-anchor="middle">消息 / 附件引用</text><rect class="box" x="220" y="30" width="172" height="76" rx="10"/><text x="306" y="61.5" text-anchor="middle">网关</text><text x="306" y="84.5" text-anchor="middle">校验 · 准入</text><rect class="state" x="450" y="30" width="182" height="76" rx="10"/><text x="541" y="61.5" text-anchor="middle">可选业务编排</text><text x="541" y="84.5" text-anchor="middle">补充授权上下文</text><rect class="box" x="688" y="30" width="250" height="76" rx="10"/><text x="813" y="61.5" text-anchor="middle">引擎生成</text><text x="813" y="84.5" text-anchor="middle">SSE 原路返回客户端</text><path class="edge" d="M176 68H216" marker-end="url(#arrow2)"/><path class="edge" d="M392 68H446" marker-end="url(#arrow2)"/><path class="edge" d="M632 68H684" marker-end="url(#arrow2)"/><rect class="state" x="220" y="175" width="172" height="48" rx="10"/><text x="306" y="204" text-anchor="middle">审计元数据</text><rect class="state" x="450" y="175" width="182" height="48" rx="10"/><text x="541" y="204" text-anchor="middle">按 ACL 检索的片段</text><rect class="state" x="688" y="175" width="250" height="48" rx="10"/><text x="813" y="204" text-anchor="middle">模型仓库：权重 / 模板</text><path class="edge side" d="M306 106V171" marker-end="url(#arrow2)"/><path class="edge side" d="M541 175V110" marker-end="url(#arrow2)"/><path class="edge side" d="M813 175V110" marker-end="url(#arrow2)"/><text x="754" y="146" text-anchor="middle">启动时加载</text></svg><figcaption>图 2　请求正文、授权片段、发布制品和审计记录有不同权限与生命周期；权重不随每个请求传输。</figcaption></figure>
-<ul><li><b>正文：</b>业务输入和返回文本只经必要组件；默认不进日志与指标。历史会话若需持久化，由应用域存储并做租户隔离、访问审计、保留和删除。多模态上传应限制类型、尺寸与像素；若支持链接输入，使用可信内部资产引用或限定抓取目标。</li><li><b>RAG：</b>先用用户/服务身份和 ACL 过滤可检索资料，再重排并拼接片段。回答带来源；未授权结果不得进入模型上下文。授权变更要同步到索引和业务缓存，检索失败不默认降级到全库。</li><li><b>观测：</b>记录 request_id、租户/应用标识、逻辑模型及版本、状态、输入/输出 Token 和阶段耗时；不记录密钥、Authorization 或会话正文。分位数从汇总后的样本或直方图计算，不随每条请求写入。</li><li><b>缓存：</b>引擎 KV Cache 是生成状态，不等于会话库；前缀缓存、应用答案缓存和向量索引各有不同生命周期。跨租户复用必须评估隔离和侧信道；不满足要求时关闭跨租户复用或使用独立实例池。</li></ul>
-</section>
-<section id="run"><h2>04　执行流程：先授权和准入，再分配推理资源</h2>
-<figure tabindex="0" aria-label="请求执行及拒绝分支（窄屏可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title3 desc3" viewBox="0 0 960 252"><title id="title3">请求执行及拒绝分支</title><desc id="desc3">校验与配额通过后选择健康副本并流式输出；身份失败、过载、流开始后失败分别处理。</desc><defs><marker id="arrow3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker></defs><rect class="box" x="22" y="36" width="146" height="72" rx="10"/><text x="95" y="65.5" text-anchor="middle">入口收到请求</text><text x="95" y="88.5" text-anchor="middle">生成 request_id</text><rect class="state" x="205" y="36" width="160" height="72" rx="10"/><text x="285" y="65.5" text-anchor="middle">模型授权</text><text x="285" y="88.5" text-anchor="middle">参数与配额</text><rect class="box" x="402" y="36" width="165" height="72" rx="10"/><text x="484.5" y="65.5" text-anchor="middle">选健康副本</text><text x="484.5" y="88.5" text-anchor="middle">有界排队</text><rect class="box" x="604" y="36" width="155" height="72" rx="10"/><text x="681.5" y="65.5" text-anchor="middle">推理与 SSE</text><text x="681.5" y="88.5" text-anchor="middle">发出响应头</text><rect class="box" x="796" y="36" width="142" height="72" rx="10"/><text x="867" y="65.5" text-anchor="middle">结束 / 取消</text><text x="867" y="88.5" text-anchor="middle">结算与释放</text><path class="edge" d="M168 72H201" marker-end="url(#arrow3)"/><path class="edge" d="M365 72H398" marker-end="url(#arrow3)"/><path class="edge" d="M567 72H600" marker-end="url(#arrow3)"/><path class="edge" d="M759 72H792" marker-end="url(#arrow3)"/><rect class="reject" x="205" y="174" width="160" height="54" rx="10"/><text x="285" y="206" text-anchor="middle">400 / 401 / 403</text><rect class="reject" x="402" y="174" width="165" height="54" rx="10"/><text x="484.5" y="206" text-anchor="middle">429 / 503</text><rect class="reject" x="604" y="174" width="155" height="54" rx="10"/><text x="681.5" y="206" text-anchor="middle">流错误 / 断开</text><path class="edge" d="M285 108V170" marker-end="url(#arrow3)"/><path class="edge" d="M484.5 108V170" marker-end="url(#arrow3)"/><path class="edge" d="M681.5 108V170" marker-end="url(#arrow3)"/><text x="275" y="148" text-anchor="end">校验不通过</text><text x="474" y="148" text-anchor="end">无法准入</text><text x="671" y="148" text-anchor="end">流中故障</text></svg><figcaption>图 3　这是单次请求状态图。过载既可能发生在配额校验，也可能发生在实例准入；流中断也必须进入资源回收。</figcaption></figure>
-<h3>对应用交付的 API 契约</h3>
-<ul><li><code>GET /v1/models</code>：只返回调用方可见、已发布的逻辑模型。目录服务另登记版本、模态、上下文、允许字段、每应用配额和负责人。</li><li><code>POST /v1/chat/completions</code>：以 <code>model</code>、<code>messages</code> 和可选 <code>stream</code> 为核心。限制输入和最大输出，超限明示拒绝。网关示例采用 Bearer；若用 APISIX key-auth，需显式对齐插件配置、实际凭证头和 SDK，不能假定默认即兼容。</li><li><code>POST /v1/embeddings</code>：部署了向量模型才开放，固定维度和归一化口径；更换向量模型通常需要重建或迁移索引。图像、语音、工具调用不是所有后端都兼容。</li></ul>
-<pre aria-label="流式调用示例"><code>curl -sS -N https://llm.intra.example/v1/chat/completions -H "Authorization: Bearer ${LLM_API_KEY}" -H "Content-Type: application/json" -d '{"model":"chat-standard","messages":[{"role":"user","content":"请用两句话说明如何提交工单。"}],"stream":true}'</code></pre>
-<p class="small">示例：域名、证书和模型别名须替换为项目值，客户端须信任企业 CA；在受控环境注入真实凭证，不写入文档、脚本或共享终端记录。未连接目标服务验证。</p>
-<details><summary>查看模型目录及路由记录示例（平台内部，不等同于 /v1/models 响应）</summary>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar">
+  <div class="topbar-title"><span class="dot"></span>本地私有化模型服务平台 · 工程架构与交付白皮书</div>
+  <div class="topbar-actions">
+    <a class="btn" href="./index.html">← 返回目录</a>
+    <button class="btn" id="themeToggle" type="button">切换深色模式</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="文档目录">
+    <h3>章节导航</h3>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#arch">01 总体架构与信任域</a></li>
+      <li><a href="#stack">02 技术栈与引擎选型</a></li>
+      <li><a href="#data">03 数据流与隔离</a></li>
+      <li><a href="#run">04 执行流程与网关配置</a></li>
+      <li><a href="#engine">05 推理组件与显存预算</a></li>
+      <li><a href="#departments">06 部门业务泳道</a></li>
+      <li><a href="#deploy">07 部署上线与探针</a></li>
+      <li><a href="#accept">08 容量估算与验收</a></li>
+      <li><a href="#ops">09 运维与故障决策树</a></li>
+      <li><a href="#refs">10 官方资料与维护</a></li>
+      <li><a href="#implementation-detail">附录 A 实现细化</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">平台建设 / 推理交付 / 企业级工程指南</div>
+      <h1>本地私有化模型服务平台</h1>
+      <p class="lede">从 GPU 上“能跑起来”，到员工和业务系统能“安全、稳定、可审计、可扩容地用”。</p>
+      <p>适用对象：平台架构师、SRE/运维、应用开发、业务与安全负责人。以企业内网文本大模型为首期，覆盖 MUSA / CUDA / SGLang / vLLM 适配，以及知识库（RAG）、Agent 工具调用和多副本高可用演进。</p>
+      <div class="hero-badges">
+        <span class="badge">零信任内网边界</span>
+        <span class="badge">OpenAI 兼容契约</span>
+        <span class="badge">SGLang / vLLM / MUSA</span>
+        <span class="badge">PagedAttention &amp; 准入控制</span>
+        <span class="badge">多租户配额与灰度</span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="k-label">入口原则</div>
+        <div class="k-val">统一服务域名</div>
+        <div class="k-desc">员工与业务系统只访问内网 DNS/TLS 入口，严禁直连 GPU 推理端口。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">核心隔离</div>
+        <div class="k-val">三面解耦</div>
+        <div class="k-desc">在线数据面（低延迟）、发布控制面（配置/权限）、观测审计面各自独立。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">准入防线</div>
+        <div class="k-val">Token + KV 预算</div>
+        <div class="k-desc">按租户限 RPM/并发/Token 预算，引擎侧按 KV 余量准入防长尾 OOM。</div>
+      </div>
+      <div class="kpi-card">
+        <div class="k-label">验收口径</div>
+        <div class="k-val">Goodput 有效负载</div>
+        <div class="k-desc">仅统计同时满足 TTFT、TPOT 与错误率 SLO 的连续稳态请求吞吐。</div>
+      </div>
+    </div>
+
+    <section id="arch">
+      <h2><span class="sec-num">01</span>总体架构：用户访问服务名，不访问 GPU 节点</h2>
+      <p class="lede">推荐从 <strong>内网 DNS/TLS → 统一网关 → 模型路由与准入 → 已验证的推理引擎 → GPU</strong> 起步。员工用网页，系统用 API，发布和运维使用独立管理入口。Web、API 共用同一模型授权和配额口径。</p>
+
+      <figure tabindex="0" aria-label="总体架构图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 250">
+          <defs>
+            <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+            <marker id="arrow1t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#006858"/></marker>
+          </defs>
+          <rect class="box" x="22" y="34" width="180" height="76" rx="10"/>
+          <text class="t-bold" x="112" y="65" text-anchor="middle">员工 / 业务应用</text>
+          <text class="t-sm" x="112" y="88" text-anchor="middle">Web 门户 · SDK · Agent</text>
+
+          <rect class="box" x="246" y="34" width="180" height="76" rx="10"/>
+          <text class="t-bold" x="336" y="65" text-anchor="middle">内网 API 网关</text>
+          <text class="t-sm" x="336" y="88" text-anchor="middle">TLS 终结 · 身份 · 入口限流</text>
+
+          <rect class="box" x="470" y="34" width="180" height="76" rx="10"/>
+          <text class="t-bold" x="560" y="65" text-anchor="middle">模型路由与治理</text>
+          <text class="t-sm" x="560" y="88" text-anchor="middle">授权 · 配额 · 别名灰度</text>
+
+          <rect class="box" x="694" y="34" width="244" height="76" rx="10"/>
+          <text class="t-bold" x="816" y="65" text-anchor="middle">SGLang / vLLM 引擎池</text>
+          <text class="t-sm" x="816" y="88" text-anchor="middle">GPU 副本池 · CUDA / MUSA</text>
+
+          <path class="edge" d="M202 72H242" marker-end="url(#arrow1)"/>
+          <path class="edge" d="M426 72H466" marker-end="url(#arrow1)"/>
+          <path class="edge" d="M650 72H690" marker-end="url(#arrow1)"/>
+
+          <rect class="state" x="246" y="164" width="180" height="56" rx="10"/>
+          <text class="t-bold" x="336" y="189" text-anchor="middle">企业身份与凭证</text>
+          <text class="t-sm" x="336" y="208" text-anchor="middle">OIDC / LDAP / KMS</text>
+
+          <rect class="state" x="470" y="164" width="180" height="56" rx="10"/>
+          <text class="t-bold" x="560" y="189" text-anchor="middle">目录与发布配置</text>
+          <text class="t-sm" x="560" y="208" text-anchor="middle">PostgreSQL / GitOps</text>
+
+          <rect class="state" x="694" y="164" width="244" height="56" rx="10"/>
+          <text class="t-bold" x="816" y="189" text-anchor="middle">可观测与审计面</text>
+          <text class="t-sm" x="816" y="208" text-anchor="middle">Prometheus · OTel · 审计日志</text>
+
+          <path class="edge side" d="M336 164V114" marker-end="url(#arrow1t)"/>
+          <path class="edge side" d="M560 164V114" marker-end="url(#arrow1t)"/>
+          <path class="edge side" d="M816 110V160" marker-end="url(#arrow1t)"/>
+          <path class="edge side" d="M336 110L740 164" marker-end="url(#arrow1t)"/>
+          <path class="edge side" d="M560 110L780 164" marker-end="url(#arrow1t)"/>
+        </svg>
+        <figcaption>图 1a　蓝色实线标示在线推理请求方向；绿色虚线表示身份/配置依赖及三层共同向可观测平台输出的遥测与审计事件。</figcaption>
+      </figure>
+
+      <h3>控制面、数据面与管理面职责切分</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>在线数据面（低延迟、高并发）</h4>
+          <p>处理 TLS 终结、Token 校验、租户限流、别名映射、健康副本选择、SSE 流式透传与客户端断开取消传播。网关和路由初期可同进程部署，策略复杂后拆分。</p>
+        </div>
+        <div class="card">
+          <h4>管控与发布面（强一致、可审计）</h4>
+          <p>管理逻辑模型目录、版本灰度比例、租户配额策略、镜像/权重校验清单和一键回滚。<strong>边界原则：</strong>K8s 不判断谁能调模型，推理引擎不承担部门权限管理。</p>
+        </div>
+      </div>
+
+      <h3>网络信任域与零信任安全边界</h3>
+      <figure tabindex="0" aria-label="网络信任域与安全边界隔离图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 290">
+          <defs>
+            <marker id="arrowSec" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+          </defs>
+          <!-- Zone 1 -->
+          <rect class="zone" x="16" y="18" width="210" height="252" rx="12"/>
+          <text class="t-bold" x="121" y="42" text-anchor="middle">办公网 / 业务应用域</text>
+          <rect class="box" x="36" y="66" width="170" height="58" rx="8"/>
+          <text class="t-bold" x="121" y="92" text-anchor="middle">员工浏览器 (Web)</text>
+          <text class="t-sm" x="121" y="111" text-anchor="middle">企业 OIDC 会话</text>
+          <rect class="box" x="36" y="144" width="170" height="58" rx="8"/>
+          <text class="t-bold" x="121" y="170" text-anchor="middle">内部业务系统 / IDE</text>
+          <text class="t-sm" x="121" y="189" text-anchor="middle">应用级 API Key</text>
+          <text class="t-sm" x="121" y="236" text-anchor="middle">仅放行 HTTPS 443</text>
+
+          <!-- Zone 2 -->
+          <rect class="zone" x="252" y="18" width="220" height="252" rx="12"/>
+          <text class="t-bold" x="362" y="42" text-anchor="middle">接入与网关 DMZ 域</text>
+          <rect class="state" x="274" y="66" width="176" height="58" rx="8"/>
+          <text class="t-bold" x="362" y="92" text-anchor="middle">BFF / 门户服务端</text>
+          <text class="t-sm" x="362" y="111" text-anchor="middle">会话换取上游凭证</text>
+          <rect class="box" x="274" y="144" width="176" height="58" rx="8"/>
+          <text class="t-bold" x="362" y="170" text-anchor="middle">APISIX / Nginx 网关</text>
+          <text class="t-sm" x="362" y="189" text-anchor="middle">mTLS · 鉴权 · 限流</text>
+          <text class="t-sm" x="362" y="236" text-anchor="middle">拒绝透传未校验头部</text>
+
+          <!-- Zone 3 -->
+          <rect class="zone" x="498" y="18" width="226" height="252" rx="12"/>
+          <text class="t-bold" x="611" y="42" text-anchor="middle">算力与推理隔离域</text>
+          <rect class="box" x="520" y="66" width="182" height="68" rx="8"/>
+          <text class="t-bold" x="611" y="94" text-anchor="middle">GPU 推理 Pod 池</text>
+          <text class="t-sm" x="611" y="113" text-anchor="middle">SGLang / vLLM (内网端口)</text>
+          <rect class="danger-box" x="520" y="156" width="182" height="54" rx="8"/>
+          <text class="t-bold" x="611" y="180" text-anchor="middle">禁止直连与出网</text>
+          <text class="t-sm" x="611" y="198" text-anchor="middle">禁公网访问 · 禁业务直连</text>
+          <text class="t-sm" x="611" y="236" text-anchor="middle">仅接受网关 VPC 白名单</text>
+
+          <!-- Zone 4 -->
+          <rect class="zone" x="750" y="18" width="194" height="252" rx="12"/>
+          <text class="t-bold" x="847" y="42" text-anchor="middle">制品与安全底座</text>
+          <rect class="state" x="768" y="66" width="158" height="54" rx="8"/>
+          <text class="t-bold" x="847" y="90" text-anchor="middle">模型仓库 / S3</text>
+          <text class="t-sm" x="847" y="108" text-anchor="middle">SHA256 校验 · 只读挂载</text>
+          <rect class="state" x="768" y="136" width="158" height="54" rx="8"/>
+          <text class="t-bold" x="847" y="160" text-anchor="middle">KMS / Vault / CA</text>
+          <text class="t-sm" x="847" y="178" text-anchor="middle">密钥轮换 · 证书签发</text>
+          <rect class="reject" x="768" y="204" width="158" height="46" rx="8"/>
+          <text class="t-bold" x="847" y="226" text-anchor="middle">离线导入摆渡区</text>
+          <text class="t-sm" x="847" y="242" text-anchor="middle">镜像 / 权重安全扫描</text>
+
+          <path class="edge" d="M206 95H270" marker-end="url(#arrowSec)"/>
+          <path class="edge" d="M206 173H270" marker-end="url(#arrowSec)"/>
+          <path class="edge" d="M362 124V140" marker-end="url(#arrowSec)"/>
+          <path class="edge" d="M450 173L516 104" marker-end="url(#arrowSec)"/>
+          <path class="edge side" d="M768 93H706" marker-end="url(#arrowSec)"/>
+        </svg>
+        <figcaption>图 1b　严格划分网络信任域：推理 HTTP、指标端口、网关管理口和 Kubernetes API 不向业务网段开放；完全离线环境需建立镜像、权重、Tokenizer、证书链与依赖包的离线导入审计流程。</figcaption>
+      </figure>
+    </section>
+
+    <section id="stack">
+      <h2><span class="sec-num">02</span>技术栈：每层承担什么，何时引入</h2>
+      <div class="wrap" tabindex="0" role="region" aria-label="平台技术栈表">
+        <table>
+          <caption>组件是备选方案，非采购清单；按“先跑通单点、再按痛点演进”原则引入</caption>
+          <thead><tr><th scope="col">层级</th><th scope="col">技术选项</th><th scope="col">职责和选型边界</th><th scope="col">引入条件</th></tr></thead>
+          <tbody>
+            <tr><td>入口与接入协议</td><td>企业门户、BFF、HTTP/JSON、SSE、OpenAI SDK</td><td>门户用企业会话调用 BFF；应用经网关调用公开 API。浏览器绝不持有上游共享密钥。</td><td>API 首期；有员工用户时加 Web</td></tr>
+            <tr><td>网络与反向代理</td><td>内网 DNS、企业 CA、VIP、Nginx、APISIX / Kong</td><td>HTTPS、路由、请求体大小限制、流式超时与关闭代理缓冲。Nginx 承担基础代理，复杂租户鉴权与 Token 额度需扩展。</td><td>首期必需；复用现有网关优先</td></tr>
+            <tr><td>身份与策略</td><td>企业 IAM/OIDC、Keycloak、AD/LDAP、RBAC</td><td>员工走 OIDC 授权码；机机调用发应用级 Key。目录查询、推理调用、后台管理三权分立。</td><td>试点至少独立凭证及模型白名单</td></tr>
+            <tr><td>模型路由与治理</td><td>网关插件或独立路由；PostgreSQL；Redis（按需）</td><td>逻辑别名映射版本和实例池；发布状态、排队、并发和 Token 预算。持久计量先定义一致性与去重。</td><td>多网关、多模型或灰度时扩展</td></tr>
+            <tr><td>在线推理引擎</td><td>SGLang / vLLM（按芯片选适配发行版）</td><td>加载权重、Chat Template、连续批处理、KV 管理、采样与流式。逐项验证工具调用、JSON 结构化、量化与长上下文。</td><td>必需，首期先锁定一个主引擎</td></tr>
+            <tr><td>运行与集合通信</td><td>Linux、容器运行时、CUDA/NCCL 或 MUSA/MCCL</td><td>设备调度、算子库与跨卡通信。锁定驱动、镜像 digest、拓扑与通信域；跨机关注 RDMA/RoCE 与故障域。</td><td>必需，按目标硬件严格锁版</td></tr>
+            <tr><td>容器编排</td><td>Docker + systemd/Compose；或 K8s + Device Plugin</td><td>进程守护、设备分配、探针、摘流与滚动发布。多机多卡必须整套分配完整副本设备，不能把 Pod 数等同于可用副本数。</td><td>单机复用 Compose；多机多副本上 K8s</td></tr>
+            <tr><td>制品与密钥</td><td>Harbor 镜像库、S3/NFS、本地 NVMe、Vault/KMS</td><td>镜像、权重 SHA256 校验与密钥轮换。权重启动时预加载，严禁逐请求拉取。</td><td>首期有可控来源；生产明确回滚和备份</td></tr>
+            <tr><td>业务编排</td><td>Embedding、Reranker、PGVector/Milvus、异步队列</td><td>按 ACL 权限检索并拼装上下文；工具调用受身份与审批策略约束。在线交互与离线批处理池分离。</td><td>有知识库、Agent 或批任务才引入</td></tr>
+            <tr><td>可观测性</td><td>Prometheus、Grafana、Alertmanager、OTel</td><td>采集网关/引擎/GPU 指标与关联日志。严禁将 <code>request_id</code>、<code>user_id</code> 放入 Prometheus 高基数标签。</td><td>首期最少具备服务、GPU 指标与 Trace</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>主流开源推理引擎对比与选型参考</h3>
+      <div class="wrap" tabindex="0" role="region" aria-label="推理引擎对比表">
+        <table>
+          <thead><tr><th scope="col">维度</th><th scope="col">vLLM</th><th scope="col">SGLang</th><th scope="col">国产卡 / MUSA 适配关注点</th></tr></thead>
+          <tbody>
+            <tr><td>核心 KV 机制</td><td>PagedAttention（块级分页复用）</td><td>RadixAttention（基数树前缀自动复用）</td><td>核对自定义算子对 FlashAttention / PagedAttn 的支持度</td></tr>
+            <tr><td>结构化输出</td><td>支持 Guided Decoding（Outlines / xgrammar）</td><td>FSM 压缩跳跃解码（极低开销）</td><td>确认正则/JSON Schema 状态机在目标后端无 CPU 瓶颈</td></tr>
+            <tr><td>多轮/Agent 优势</td><td>生态成熟、模型覆盖最广</td><td>高前缀复用率（System Prompt/多轮对话/Tree Search）</td><td>压测多轮 Prefix Hit 下的实际 TTFT 下降幅度</td></tr>
+            <tr><td>工程演进建议</td><td colspan="3">先核对目标模型与精度在目标卡型上的<strong>官方适配证据</strong>，再测流式兼容、业务分位数与回滚稳定性；切勿直接将 CUDA 上的优化收益外推到其他硬件栈。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2><span class="sec-num">03</span>数据流：会话正文、模型权重、日志各走各的路</h2>
+      <figure tabindex="0" aria-label="请求正文、权重与审计分流图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 258">
+          <defs>
+            <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+            <marker id="arrow2t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#006858"/></marker>
+          </defs>
+          <rect class="box" x="22" y="30" width="154" height="76" rx="10"/>
+          <text class="t-bold" x="99" y="61" text-anchor="middle">用户正文</text>
+          <text class="t-sm" x="99" y="84" text-anchor="middle">消息 / 内部资产引用</text>
+
+          <rect class="box" x="220" y="30" width="172" height="76" rx="10"/>
+          <text class="t-bold" x="306" y="61" text-anchor="middle">API 网关</text>
+          <text class="t-sm" x="306" y="84" text-anchor="middle">脱敏校验 · 准入限流</text>
+
+          <rect class="state" x="450" y="30" width="182" height="76" rx="10"/>
+          <text class="t-bold" x="541" y="61" text-anchor="middle">可选业务编排</text>
+          <text class="t-sm" x="541" y="84" text-anchor="middle">补充授权上下文</text>
+
+          <rect class="box" x="688" y="30" width="250" height="76" rx="10"/>
+          <text class="t-bold" x="813" y="61" text-anchor="middle">推理引擎生成</text>
+          <text class="t-sm" x="813" y="84" text-anchor="middle">SSE 原路流式返回</text>
+
+          <path class="edge" d="M176 68H216" marker-end="url(#arrow2)"/>
+          <path class="edge" d="M392 68H446" marker-end="url(#arrow2)"/>
+          <path class="edge" d="M632 68H684" marker-end="url(#arrow2)"/>
+
+          <rect class="state" x="220" y="176" width="172" height="54" rx="10"/>
+          <text class="t-bold" x="306" y="200" text-anchor="middle">审计元数据</text>
+          <text class="t-sm" x="306" y="218" text-anchor="middle">无正文 · 无密钥</text>
+
+          <rect class="state" x="450" y="176" width="182" height="54" rx="10"/>
+          <text class="t-bold" x="541" y="200" text-anchor="middle">按 ACL 检索的片段</text>
+          <text class="t-sm" x="541" y="218" text-anchor="middle">先鉴权后重排</text>
+
+          <rect class="state" x="688" y="176" width="250" height="54" rx="10"/>
+          <text class="t-bold" x="813" y="200" text-anchor="middle">模型仓库：权重 / 模板</text>
+          <text class="t-sm" x="813" y="218" text-anchor="middle">Pod 启动时只读加载</text>
+
+          <path class="edge side" d="M306 106V172" marker-end="url(#arrow2t)"/>
+          <path class="edge side" d="M541 176V110" marker-end="url(#arrow2t)"/>
+          <path class="edge side" d="M813 176V110" marker-end="url(#arrow2t)"/>
+          <text class="t-sm" x="752" y="146" text-anchor="middle">启动期预加载</text>
+        </svg>
+        <figcaption>图 2　四类数据具有完全不同的权限与生命周期：正文不落日志、检索先过 ACL、权重启动加载、审计只存元数据。</figcaption>
+      </figure>
+      <ul>
+        <li><b>业务正文：</b>默认不进入通用日志与监控指标。若需保存历史会话，由业务应用域独立存储并执行租户隔离、加密与定期清理。多模态上传限制 MIME 类型、文件大小与最大像素；支持链接时仅限受控内部资产引用，防 SSRF。</li>
+        <li><b>RAG 检索：</b>必须“先按用户/服务身份与文档 ACL 过滤，再向量重排与拼接”。检索失败不得静默降级为全库检索；文档权限回收后需同步刷新索引与业务缓存。</li>
+        <li><b>观测与审计：</b>仅记录 <code>request_id</code>、租户/应用标识、逻辑模型与版本、HTTP 状态、输入/输出 Token 数和分阶段耗时；严禁打印 <code>Authorization</code> 头、API Key 或用户 Prompt 原文。</li>
+        <li><b>缓存隔离：</b>引擎 KV Cache 属于瞬态计算状态。跨租户共享 Prefix Cache 存在潜在侧信道与数据残留风险；高敏场景应关闭跨租户前缀复用或分配独立实例池。</li>
+      </ul>
+    </section>
+
+    <section id="run">
+      <h2><span class="sec-num">04</span>执行流程：先授权和准入，再分配推理资源</h2>
+      <figure tabindex="0" aria-label="请求执行及拒绝分支状态图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 256">
+          <defs>
+            <marker id="arrow3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+            <marker id="arrow3w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#9a4d00"/></marker>
+          </defs>
+          <rect class="box" x="22" y="36" width="146" height="72" rx="10"/>
+          <text class="t-bold" x="95" y="65" text-anchor="middle">入口收到请求</text>
+          <text class="t-sm" x="95" y="88" text-anchor="middle">生成 request_id</text>
+
+          <rect class="state" x="205" y="36" width="160" height="72" rx="10"/>
+          <text class="t-bold" x="285" y="65" text-anchor="middle">模型授权</text>
+          <text class="t-sm" x="285" y="88" text-anchor="middle">参数校验与配额预占</text>
+
+          <rect class="box" x="402" y="36" width="165" height="72" rx="10"/>
+          <text class="t-bold" x="484.5" y="65" text-anchor="middle">选健康副本</text>
+          <text class="t-sm" x="484.5" y="88" text-anchor="middle">有界排队与 KV 准入</text>
+
+          <rect class="box" x="604" y="36" width="155" height="72" rx="10"/>
+          <text class="t-bold" x="681.5" y="65" text-anchor="middle">推理与 SSE</text>
+          <text class="t-sm" x="681.5" y="88" text-anchor="middle">发送响应头与块</text>
+
+          <rect class="box" x="796" y="36" width="142" height="72" rx="10"/>
+          <text class="t-bold" x="867" y="65" text-anchor="middle">结束 / 取消</text>
+          <text class="t-sm" x="867" y="88" text-anchor="middle">真实结算与资源释放</text>
+
+          <path class="edge" d="M168 72H201" marker-end="url(#arrow3)"/>
+          <path class="edge" d="M365 72H398" marker-end="url(#arrow3)"/>
+          <path class="edge" d="M567 72H600" marker-end="url(#arrow3)"/>
+          <path class="edge" d="M759 72H792" marker-end="url(#arrow3)"/>
+
+          <rect class="reject" x="205" y="176" width="160" height="54" rx="10"/>
+          <text class="t-bold" x="285" y="201" text-anchor="middle">400 / 401 / 403</text>
+          <text class="t-sm" x="285" y="219" text-anchor="middle">参数或权限拒绝</text>
+
+          <rect class="reject" x="402" y="176" width="165" height="54" rx="10"/>
+          <text class="t-bold" x="484.5" y="201" text-anchor="middle">429 / 503</text>
+          <text class="t-sm" x="484.5" y="219" text-anchor="middle">过载退避或无副本</text>
+
+          <rect class="danger-box" x="604" y="176" width="155" height="54" rx="10"/>
+          <text class="t-bold" x="681.5" y="201" text-anchor="middle">流错误 / 断开</text>
+          <text class="t-sm" x="681.5" y="219" text-anchor="middle">发 error 事件并清理</text>
+
+          <path class="warn-edge" d="M285 108V172" marker-end="url(#arrow3w)"/>
+          <path class="warn-edge" d="M484.5 108V172" marker-end="url(#arrow3w)"/>
+          <path class="warn-edge" d="M681.5 108V172" marker-end="url(#arrow3w)"/>
+          <text class="t-sm" x="275" y="148" text-anchor="end">校验失败</text>
+          <text class="t-sm" x="474" y="148" text-anchor="end">无法准入</text>
+          <text class="t-sm" x="671" y="148" text-anchor="end">流中异常</text>
+        </svg>
+        <figcaption>图 3　单次请求状态机：流开始前按 HTTP 状态码拒绝；流开始后若中断，须立即向后端传播取消信号以释放 KV Slot。</figcaption>
+      </figure>
+
+      <h3>对应用交付的 API 契约与网关关键配置</h3>
+      <ul>
+        <li><code>GET /v1/models</code>：仅返回调用方有权限访问的逻辑模型列表，严禁暴露未授权模型或后端真实节点 IP。</li>
+        <li><code>POST /v1/chat/completions</code>：强校验 <code>model</code> 白名单、输入长度与 <code>max_tokens</code> 上限。流式调用必须关闭代理缓冲。</li>
+        <li><code>POST /v1/embeddings</code>：仅部署向量模型时开放，固定维度与归一化口径。</li>
+      </ul>
+
+      <details open>
+        <summary>生产级 Nginx / APISIX SSE 流式代理关键配置示例（避免首字卡顿与超时断流）</summary>
+<pre><code>location /v1/ {
+    proxy_pass http://llm_router_pool;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Request-ID $request_id;
+
+    # 关键：彻底关闭代理缓冲，确保 SSE 首 Token 零延迟吐出
+    proxy_buffering off;
+    proxy_cache off;
+    chunked_transfer_encoding on;
+    add_header X-Accel-Buffering no;
+
+    # 关键：长上下文 Prefill + 长生成需要匹配足够长的读取超时
+    proxy_connect_timeout 5s;
+    proxy_send_timeout 60s;
+    proxy_read_timeout 300s;
+}</code></pre>
+      </details>
+
+      <details>
+        <summary>查看模型目录及路由记录示例（平台内部配置）</summary>
 <pre><code>model_alias: chat-standard
 release_id: chat-standard-r1
-capabilities: [chat, text, stream]
+capabilities: [chat, text, stream, tool_use]
 upstream_pool: chat-standard-r1-internal
-allowed_groups: [support-pilot]
-policy_id: support-pilot-online
-state: canary</code></pre>
-<p>策略记录需另填输入上限、输出上限、并发、队列长度、请求超时和 Token 预算，以实测确认。在允许组内再判定灰度范围；用户提交的 model 必须查表，不能作为上游 URL。切换版本优先更新映射并保留旧版本回滚。使用 SDK 时示例 base URL 为 <code>https://llm.intra.example/v1</code>；API 兼容不意味着请求会发往 OpenAI，实际出站由客户端配置和网络策略决定。</p></details>
-<div class="wrap" tabindex="0" role="region" aria-label="接口错误与处理表"><table><thead><tr><th scope="col">状态</th><th scope="col">场景</th><th scope="col">处理</th></tr></thead><tbody><tr><td>400 / 413</td><td>参数非法、上下文或原始请求体超上限</td><td>修正请求；应用不得悄悄丢弃关键输入。</td></tr><tr><td>401 / 403</td><td>凭证无效、模型/租户权限不足</td><td>刷新凭证或申请权限；不自动换成其它租户。</td></tr><tr><td>429</td><td>超租户配额、并发或规定速率</td><td>区分计量超额与短时过载；可恢复时尊重 Retry-After 并退避。</td></tr><tr><td>503 / 504</td><td>无可用副本或上游超时</td><td>有界重试只发生在明确安全的位置；不要透明重放已输出请求。</td></tr><tr><td>200 后中断</td><td>SSE 已发响应头后出现故障</td><td>不能再改 HTTP 状态；约定错误事件或异常结束。前端提示未完成，记录流中断并释放资源。</td></tr></tbody></table></div>
-<p><b>配额策略：</b>按租户同时限制 RPM、在途并发、排队长度、上下文和输出长度；Token 配额可在入队时按输入和预估输出预占，结束以真实用量结算，失败/取消执行释放或部分结算。多副本网关的本地 RPM 并不是全局配额。长连接需实测关闭聚合缓冲、超时一致和断开取消传播；网络分块不等于 SSE 事件，事件也不等于 Token。</p>
-</section>
-<section id="engine"><h2>05　推理组件：Prefill 与 Decode 共用状态，不是两套模型</h2>
-<figure tabindex="0" aria-label="推理组件和 KV 状态（窄屏可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title4 desc4" viewBox="0 0 960 229"><title id="title4">推理组件和 KV 状态</title><desc id="desc4">角色消息转 token IDs，调度安排 Prefill 和 Decode。Prefill 写入 KV，Decode 读取并更新 KV，采样结果形成输出。</desc><defs><marker id="arrow4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker></defs><rect class="box" x="22" y="35" width="155" height="72" rx="10"/><text x="99.5" y="64.5" text-anchor="middle">模板 / Tokenizer</text><text x="99.5" y="87.5" text-anchor="middle">文本 → token IDs</text><rect class="box" x="211" y="35" width="152" height="72" rx="10"/><text x="287" y="64.5" text-anchor="middle">调度器</text><text x="287" y="87.5" text-anchor="middle">安排批次</text><rect class="box" x="397" y="35" width="155" height="72" rx="10"/><text x="474.5" y="64.5" text-anchor="middle">Prefill</text><text x="474.5" y="87.5" text-anchor="middle">处理输入上下文</text><rect class="box" x="586" y="35" width="160" height="72" rx="10"/><text x="666" y="64.5" text-anchor="middle">Decode</text><text x="666" y="87.5" text-anchor="middle">逐步生成</text><rect class="box" x="780" y="35" width="158" height="72" rx="10"/><text x="859" y="64.5" text-anchor="middle">采样 / 解码</text><text x="859" y="87.5" text-anchor="middle">生成输出事件</text><path class="edge" d="M177 71H207" marker-end="url(#arrow4)"/><path class="edge" d="M363 71H393" marker-end="url(#arrow4)"/><path class="edge" d="M552 71H582" marker-end="url(#arrow4)"/><path class="edge" d="M746 71H776" marker-end="url(#arrow4)"/><rect class="state" x="448" y="155" width="286" height="47" rx="10"/><text x="591" y="183.5" text-anchor="middle">KV Cache：请求状态与容量预算</text><path class="edge side" d="M475 107V151" marker-end="url(#arrow4)"/><path class="edge side" d="M666 155V111" marker-end="url(#arrow4)"/><path class="edge side" d="M701 107V151" marker-end="url(#arrow4)"/></svg><figcaption>图 4　实线表示生成阶段的逻辑顺序，并非每个请求都完整重算前缀；虚线表示缓存状态更新和复用。</figcaption></figure>
-<ol><li>Chat Template 将角色消息转为模型输入；Tokenizer 生成 token IDs，多模态则还要经过对应 Processor。模板和 Tokenizer 随模型版本冻结。</li><li>调度器根据请求状态和 KV 余量选择批次；Prefill 处理输入上下文并写入 KV，产生用于首个输出 Token 的 logits。</li><li>Decode 逐步读取缓存状态、处理新增 Token 并更新 KV；采样、停止条件、增量解码形成 SSE 事件。取消或结束后，请求从活跃批次移除，缓存页按策略释放或回收。</li></ol>
-<p><b>并行与扩容不是同一件事：</b>副本并行提高请求容量与冗余；TP 将单实例模型计算切到多卡，PP 按层分段，EP 用于 MoE 专家分布，是否支持看实际适配。Prefill/Decode 分离额外引入跨服务 KV 传输和调度，适合经测量确有阶段争用或资源需求不对称的负载；首期优先同实例，不能把 CUDA 上的优化收益外推到 MUSA。</p>
-<div class="note"><b>MUSA 验证顺序：</b>主机设备健康 → 容器识别设备和最小算子 → 单机加载与短请求 → 多卡集合通信与正确性 → 长压和故障恢复。主机掉卡或 PCIe 链路异常时先摘流并查硬件/运行时；不要反复重启模型掩盖根因。</div>
-</section>
-<section id="departments"><h2>06　部门业务：共用模型入口，隔离业务数据和动作</h2>
-<p>下图是典型接入场景，不表示部门已上线。每条流程的最右一列是“输出能否进入业务”的判定点，而不只是把模型答案展示出来。</p>
-<figure tabindex="0" aria-label="四部门的业务处理泳道（窄屏可横向滚动）"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title5 desc5" viewBox="0 0 960 358"><title id="title5">四部门的业务处理泳道</title><desc id="desc5">研发检查测试与评审，客服核对引文或转人工，运营做发布审批，管理与数据团队核对口径与授权。</desc><defs><marker id="arrow5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker></defs><text x="88" y="27" text-anchor="middle">部门</text><text x="278" y="27" text-anchor="middle">使用入口</text><text x="526" y="27" text-anchor="middle">授权后处理</text><text x="791" y="27" text-anchor="middle">输出与人工把关</text><rect class="box" x="22" y="44" width="130" height="50" rx="10"/><text x="87" y="74" text-anchor="middle">研发</text><rect class="box" x="186" y="44" width="184" height="50" rx="10"/><text x="278" y="74" text-anchor="middle">IDE / 开发 API</text><rect class="state" x="404" y="44" width="243" height="50" rx="10"/><text x="525.5" y="74" text-anchor="middle">项目仓库检索 → 生成补丁</text><rect class="box" x="681" y="44" width="257" height="50" rx="10"/><text x="809.5" y="74" text-anchor="middle">通过测试和代码评审 → 合入</text><path class="edge" d="M152 69H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 69H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 69H677" marker-end="url(#arrow5)"/><rect class="box" x="22" y="106" width="130" height="50" rx="10"/><text x="87" y="136" text-anchor="middle">客服</text><rect class="box" x="186" y="106" width="184" height="50" rx="10"/><text x="278" y="136" text-anchor="middle">工单工作台</text><rect class="state" x="404" y="106" width="243" height="50" rx="10"/><text x="525.5" y="136" text-anchor="middle">部门知识库检索 → 带引用回答</text><rect class="box" x="681" y="106" width="257" height="50" rx="10"/><text x="809.5" y="136" text-anchor="middle">坐席确认，或转人工</text><path class="edge" d="M152 131H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 131H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 131H677" marker-end="url(#arrow5)"/><rect class="box" x="22" y="168" width="130" height="50" rx="10"/><text x="87" y="198" text-anchor="middle">运营</text><rect class="box" x="186" y="168" width="184" height="50" rx="10"/><text x="278" y="198" text-anchor="middle">内容工作台</text><rect class="state" x="404" y="168" width="243" height="50" rx="10"/><text x="525.5" y="198" text-anchor="middle">素材与规则 → 批量生成草稿</text><rect class="box" x="681" y="168" width="257" height="50" rx="10"/><text x="809.5" y="198" text-anchor="middle">审核与授权确认 → 发布</text><path class="edge" d="M152 193H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 193H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 193H677" marker-end="url(#arrow5)"/><rect class="box" x="22" y="230" width="130" height="50" rx="10"/><text x="87" y="260" text-anchor="middle">管理 / 数据</text><rect class="box" x="186" y="230" width="184" height="50" rx="10"/><text x="278" y="260" text-anchor="middle">报表门户</text><rect class="state" x="404" y="230" width="243" height="50" rx="10"/><text x="525.5" y="260" text-anchor="middle">只读指标 API → 解释指标</text><rect class="box" x="681" y="230" width="257" height="50" rx="10"/><text x="809.5" y="260" text-anchor="middle">核对口径与来源 → 发布报告</text><path class="edge" d="M152 255H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 255H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 255H677" marker-end="url(#arrow5)"/><rect class="state" x="22" y="300" width="916" height="38" rx="10"/><text x="480" y="324" text-anchor="middle">共享底座：登录与服务身份 · 模型目录与配额 · 审计与监控</text></svg><figcaption>图 5　业务数据访问在应用侧约束，模型平台不会凭 Prompt 自动继承部门权限。</figcaption></figure>
-<ul class="lanes"><li><b>研发：</b>使用个人账号或项目级服务身份；只检索获授权仓库；生成补丁先经测试与代码评审，默认不自动合入。</li><li><b>客服：</b>知识命中得分需通过业务标定，且引用可核实；证据不足时转人工。首期建议坐席确认后再发送，不应把降低转人工率作为唯一目标。</li><li><b>运营：</b>批任务进入异步队列，独立控制重试、工单状态和吞吐；输出经品牌规则、素材授权和发布审批。</li><li><b>管理/数据：</b>使用只读语义层或批准的指标 API，由数据服务执行行列权限；不能仅靠 Prompt 禁止越权，敏感动作要求独立审批。</li></ul>
-<p>申请机制：部门负责人提交用途、数据级别、模型类型、请求量和验收集 → 安全/数据负责人批准允许接入的范围 → 平台发独立凭证或组权限、开额度 → 业务验收 → 定期复核和回收。服务团队对模型可用性负责；业务团队对数据使用和输出决定负责。</p>
-</section>
-<section id="deploy"><h2>07　部署上线：按验收证据逐层放量</h2>
-<p><b>最小可交付：</b>复用现有 GPU 节点与内网反向代理，在私有网段运行一个已验证的 SGLang/vLLM 服务；发布一个模型别名、一个部门的应用凭证和一个调用样例。若只有一台 GPU 节点，应标注单点和维护窗口。</p>
-<p><b>生产化：</b>在现有编排平台承载多副本，并让网关和模型副本跨独立故障域；把模型仓库、身份服务、配置和计量持久化一并纳入 HA 与恢复演练。物理 GPU 数不足以额外容纳一个完整副本时，不应承诺节点级故障不影响用户。</p>
-<div class="wrap" tabindex="0" role="region" aria-label="上线阶段和通过门槛"><table><thead><tr><th scope="col">阶段</th><th scope="col">责任与交付</th><th scope="col">准入门槛</th></tr></thead><tbody>
-<tr><td>盘点与定版</td><td>平台+安全：端口/信任边界、GPU/SDK矩阵、模型许可证、权重/镜像校验、容量目标</td><td>制品可追溯、内网依赖已列全、模型与运行时组合可验证</td></tr>
-<tr><td>模型最小验证</td><td>推理组：隔离环境运行一个已确认支持的模型；冻结 tokenizer/template 和并行参数</td><td>冷启动、短请求、长请求、stream 与取消、显存余量均有记录</td></tr>
-<tr><td>一部门 MVP</td><td>网关+应用：内网域名、API Key/企业登录、可见模型目录、配额、基本日志</td><td>一正一反：授权能用、未授权不可列出或调用；业务路径穿过网关，后端不可直连</td></tr>
-<tr><td>生产发布</td><td>平台+业务：新老版本并存，固定白名单灰度，按指标分阶段放量；先摘除旧版本新流量，再等待或收尾活动流</td><td>验证质量、尾延迟、错误、单故障域损失、恢复和回滚；GPU 不能同时容纳新旧版本时先安排备用池或维护窗口</td></tr>
-<tr><td>规模演进</td><td>平台：按队列、TTFT、KV 和容量优化；分离批处理；按需加副本或专用模型池</td><td>有受控对照实验，成本、可用性和体验收益可复核</td></tr>
-</tbody></table></div>
-<p><b>探针与发布：</b>startup 容许权重加载；readiness 仅在模型可接流量时通过；liveness 检查进程能否恢复工作，不因短时排队或 GPU 瞬时满载直接触发重启。高风险更新冻结映射版本并以旧镜像/权重/配置恢复，权限回滚不得放宽访问。自动扩容要考虑模型预热和 KV 未命中，不能按 GPU 利用率单独扩容。</p>
-<p><b>用户交付包：</b>域名、企业 CA/网络要求、登录或应用凭证申请、可用模型、示例、模态与长度限制、限额、服务窗口、SLO、故障反馈方式和 request_id 获取方式。</p>
-</section>
-<section id="accept"><h2>08　容量与验收：只统计满足服务目标的有效负载</h2>
-<ul><li><b>TTFT：</b>客户端从提交请求到收到首个内容 Token 的时间；角色空块、心跳不能当首 Token。包含网关、排队、模型处理和回传。</li><li><b>TPOT：</b>每个请求可用“末 Token 到达减首 Token 到达，再除以输出 Token 数减一”定义；只适用于输出至少两个 Token、且 Token 时间可测的场景。仅有 SSE chunk 时单列 chunk 间隔，勿假设一块一 Token。</li><li><b>容量：</b>对请求速率阶梯逐档取稳态，记录成功率、429、超时、主动取消、流中断及 P50/P95/P99。包含不可控排队时间；超时和被拒请求不能从分母里消失。缓存比较固定模型、请求序列、长度、资源和分布，并记录命中率。</li><li><b>估算：</b>稳态下在途请求数约等于实际到达速率乘端到端停留时间（统计边界一致）；只能做并发量级估算，不能由此反推出 P99。副本扩容先计入故障冗余、冷启动、排队和 GPU 碎片。</li></ul>
-<div class="wrap" tabindex="0" role="region" aria-label="测试契约表"><table><caption>测试契约：未给定数字由业务确认，不是已测结果</caption><thead><tr><th scope="col">测试面</th><th scope="col">固定条件</th><th scope="col">建议验收判定</th></tr></thead><tbody>
-<tr><td>功能及兼容</td><td>模型版本、模板、请求字段、响应事件和错误体</td><td>目录/对话/流式/取消/工具（如有）用真实客户端验证</td></tr>
-<tr><td>体验和容量</td><td>业务样本、输入/输出 Token 长度分布、速率/并发、缓存状态、预热与稳态时长、重复次数</td><td>按业务设定 TTFT、TPOT、端到端分位数和错误率阈值；只在同时通过的连续稳态区间内声明容量</td></tr>
-<tr><td>隔离</td><td>不同租户、任意不可见模型、未授权资料、泄露审计、配额抢占</td><td>越权必须拒绝；高负载租户不能耗尽其他租户保留资源；默认审计无正文和密钥</td></tr>
-<tr><td>故障恢复</td><td>副本退出、节点故障、模型发布、网关重启、身份依赖异常</td><td>恢复时间、失败范围、部分输出、版本回滚和日志追踪符合预先约定</td></tr>
-<tr><td>成本</td><td>设备/卡数、单位时长功耗或 GPU 占用、成功合格请求数</td><td>用相同边界比较每千合格请求或每百万有效 Token 成本，不跨不同流量口径比较</td></tr>
-</tbody></table></div>
-</section>
-<section id="ops"><h2>09　运维：从症状定位到责任组件</h2>
-<div class="wrap" tabindex="0" role="region" aria-label="故障定位表"><table><thead><tr><th scope="col">症状</th><th scope="col">先查</th><th scope="col">处置</th></tr></thead><tbody><tr><td>直连后端正常，门户流式卡住</td><td>SSE 事件、代理缓冲、空闲超时、浏览器读流</td><td>以网关和客户端两侧时间戳比对；核对取消是否传到引擎</td></tr><tr><td>TTFT 长、TPOT 正常</td><td>排队、长输入、缺少可用 KV、冷启动</td><td>按模型/输入长度拆分；准入和限长；改善预热，不贸然加队列</td></tr><tr><td>TPOT 恶化或 KV 持续紧张</td><td>解码批次、并行通信、缓存回收和显存</td><td>检查生成长度、过载和跨卡通信；先隔离问题副本再调整容量</td></tr><tr><td>看不到模型、401/403</td><td>企业身份、服务凭证、模型授权、版本发布状态</td><td>以同一身份检验目录与调用；不绕过策略直连后端</td></tr><tr><td>容器设备为零或节点链路报错</td><td>主机设备、驱动、容器映射/Device Plugin、硬件链路</td><td>保留日志、摘流并移交基础设施团队；不在生产机反复重启试错</td></tr></tbody></table></div>
-<p class="warn note"><b>设计评审前仍需确认：</b>GPU 卡型和驱动组合、目标模型清单及许可证、内网 CA/SSO、目标并发与错误预算、数据留存规则、是否有跨节点/独立故障域、是否需要知识库和工具权限。</p>
-</section>
-<section id="refs"><h2>10　官方资料与维护</h2>
-<ol><li><a href="https://docs.sglang.ai/">SGLang 官方文档</a>：按目标版本核对在线服务 API、运行指标和部署模式。</li><li><a href="https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/">vLLM：OpenAI 兼容服务</a>：接口能力及后端 API key 覆盖限制。</li><li><a href="https://apisix.apache.org/docs/apisix/plugins/key-auth/">Apache APISIX：key-auth</a>、<a href="https://apisix.apache.org/docs/apisix/plugins/limit-count/">limit-count</a>：消费者与请求频率规则，不等同于 Token 计费。</li><li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/">Kubernetes：Device Plugins</a>、<a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Probes</a>：设备资源、启动和接流语义。</li><li><a href="https://developer.mthreads.com/resources/sglang-musa-m1000">摩尔线程：SGLang-MUSA-M1000 交付页面</a>：特定交付示例，不代表所有卡型及版本支持。</li><li><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile">Prometheus：histogram_quantile</a>：基于直方图计算分位数。</li></ol>
-<p class="small">正文、样式和图示内嵌，无需联网。外部参考链接需要网络。图示与流程是参考设计；组件版本组合、可用性与容量尚未在目标集群实测。每次修改模型映射、驱动或网关政策后，由建议责任方（平台工程团队）维护版本记录、回归结果和回滚清单。</p></section>
-<section id="implementation-detail"><h2>附录 A　实现细化：接口、状态、资源与安全边界</h2><p>本附录在不改写前文的前提下补充实施层细节。原文是参考架构，不是对某个现网的事实描述；以下接口与阈值应根据部署版本和验收压测落地。</p><h3>A.1 请求对象与幂等边界</h3><p>推荐将客户端会话 turn、网关 API request、引擎 generation request、推理 sequence 和单轮 batch 分开建模。请求至少包含 request_id、tenant_id、model_alias、deadline、input token 预算、max_new_tokens、stream、sampling、tool policy 和 trace context。生成 sequence 后增加 sequence_id；流事件用 event_index 排序。幂等键用于防止网关重试造成重复任务，但不能将“已发生外部工具副作用”的任务无条件重放。</p><div class="table"><table><tr><th>对象</th><th>生命周期</th><th>持有状态</th><th>终态责任</th></tr><tr><td>API Request</td><td>网关接入至返回/断连</td><td>租户、鉴权、deadline、幂等键</td><td>记录审计、错误与用量</td></tr><tr><td>Generation Request</td><td>编排至引擎完成</td><td>模板版本、tokenizer、采样和预算</td><td>确认成功/拒绝/失败/取消</td></tr><tr><td>Sequence</td><td>Scheduler 准入至结束</td><td>token position、随机状态、KV table</td><td>释放 KV 引用和 worker slot</td></tr><tr><td>Batch</td><td>单轮 forward</td><td>slot 到 sequence 的映射</td><td>结果按 sequence_id scatter，不保存跨轮身份</td></tr><tr><td>Stream</td><td>响应头至 done/error</td><td>event_index、连接和背压队列</td><td>flush 终态并关闭连接</td></tr></table></div><h3>A.2 排队与准入决策</h3><p>入口限流、队列调度和 GPU 准入是三个不同关口：网关限流保护服务免于过载；调度器排序决定先服务谁；GPU 准入判断当前资源能否安全容纳请求。准入至少估计 prompt KV、输出 token 上界对应的 KV 增长、临时 workspace、通信 buffer 和碎片余量。仅以 GPU 利用率或显存瞬时空闲判定会在长 Decode 中 OOM。</p><p>队列排序可组合租户权重、SLA 优先级、等待时间 aging、预计 prompt/output 成本和模型局部性。FIFO 简单但有长请求队头阻塞；短请求优先提升均值却会饿死长请求。应设置最长等待、租户并发上限、过载拒绝策略，并报告 queue wait P50/P95/P99，而不是只报告总延迟。</p><h3>A.3 部署与版本兼容矩阵</h3><p>模型服务可启动不代表版本组合兼容。上线记录应将模型权重 revision、Tokenizer/Chat Template、推理框架、attention backend、CUDA/MUSA 驱动、GPU 固件、量化格式、网关插件和监控 exporter 作为一组兼容制品。升级任一项都需做冷启动、warmup、单请求正确性、流式断连、取消清理、容量和回滚验证。健康探针应区分 process alive、模型已加载、可接收请求、真实推理成功四种状态。</p><h3>A.4 安全与多租户隔离</h3><ul><li><b>认证：</b>用户身份用于授权；服务身份用于服务间调用。不可把客户端可控的 model_alias 当作授权凭证。</li><li><b>数据隔离：</b>会话、RAG、向量库、缓存和审计日志按 tenant/业务域隔离。共享 Prefix KV 必须评估跨租户侧信道与权限边界，默认采用完整 cache key 和租户隔离。</li><li><b>工具权限：</b>模型生成的 tool call 是不可信意图；服务端需重新授权、参数校验、幂等和人工确认，不能凭 prompt 授权发布/删除等动作。</li><li><b>密钥管理：</b>后端 API key 放在 secret 管理系统并轮换，不下发到浏览器；日志脱敏，限制提示词与响应内容采集。</li><li><b>网络边界：</b>Gateway 到推理池走内网 TLS/mTLS 或受控身份；GPU 节点不直接暴露给终端用户。</li></ul><h3>A.5 发布验收清单</h3><div class="table"><table><tr><th>验收面</th><th>通过条件</th><th>证据</th></tr><tr><td>正确性</td><td>模板/tokenizer 对齐，finish reason 和 usage 正确</td><td>固定输入 golden tests、token 对照</td></tr><tr><td>隔离</td><td>不同租户无历史、KV、工具结果串扰</td><td>并发隔离测试、访问审计</td></tr><tr><td>可靠性</td><td>取消/超时/断连会释放 queue、sequence、KV</td><td>资源计数最终归零、重复取消幂等</td></tr><tr><td>流式</td><td>随机 chunk 下 UTF-8/SSE 解析正确</td><td>分块 fuzz、代理与直连对照</td></tr><tr><td>性能</td><td>目标负载下满足 TTFT/TPOT 和错误率 SLO</td><td>长度分布压测、P95/P99、goodput</td></tr><tr><td>运维</td><td>可灰度、可回滚、告警可定位层级</td><td>版本矩阵、回滚演练、trace 样例</td></tr></table></div></section>
-<footer>v1.1 · 2026-11-30 · 原始章节保留；新增实现细化附录</footer>
-</main></body></html>
+allowed_groups: [support-pilot, rd-core]
+policy_id: corp-standard-online
+limits:
+  max_input_tokens: 32768
+  max_output_tokens: 4096
+  max_concurrency_per_tenant: 32
+  queue_timeout_ms: 8000
+state: canary
+canary_weight: 10</code></pre>
+      </details>
+
+      <div class="wrap" tabindex="0" role="region" aria-label="接口错误与处理表">
+        <table>
+          <thead><tr><th scope="col">HTTP 状态</th><th scope="col">典型场景</th><th scope="col">客户端与网关处置原则</th></tr></thead>
+          <tbody>
+            <tr><td><code>400 / 413</code></td><td>参数非法、上下文或原始请求体超限</td><td>明确返回超限字段，应用不得静默截断关键业务上下文。</td></tr>
+            <tr><td><code>401 / 403</code></td><td>凭证无效、过期或无权访问该模型别名</td><td>刷新凭证或走审批流程，严禁自动回退到其他租户凭证。</td></tr>
+            <tr><td><code>429</code></td><td>超租户 RPM、并发或 Token 预算</td><td>区分短时排队满与月度额度耗尽；返回 <code>Retry-After</code> 供客户端退避。</td></tr>
+            <tr><td><code>503 / 504</code></td><td>无健康副本或 Prefill 排队超时</td><td>仅在请求尚未产生输出且幂等安全时做有界重试（最多 1 次）。</td></tr>
+            <tr><td><code>200</code> 后中断</td><td>SSE 已发响应头后后端 OOM 或节点重启</td><td>HTTP 状态码已无法修改，必须发送约定 <code>event: error</code> 并释放上游连接。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="engine">
+      <h2><span class="sec-num">05</span>推理组件：Prefill 与 Decode 共用状态，不是两套模型</h2>
+      <figure tabindex="0" aria-label="推理组件与 KV 状态图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 232">
+          <defs>
+            <marker id="arrow4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+            <marker id="arrow4t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#006858"/></marker>
+          </defs>
+          <rect class="box" x="22" y="34" width="155" height="72" rx="10"/>
+          <text class="t-bold" x="99.5" y="63" text-anchor="middle">模板 / Tokenizer</text>
+          <text class="t-sm" x="99.5" y="86" text-anchor="middle">Messages → Token IDs</text>
+
+          <rect class="box" x="211" y="34" width="152" height="72" rx="10"/>
+          <text class="t-bold" x="287" y="63" text-anchor="middle">连续批处理调度器</text>
+          <text class="t-sm" x="287" y="86" text-anchor="middle">迭代级准入与抢占</text>
+
+          <rect class="box" x="397" y="34" width="155" height="72" rx="10"/>
+          <text class="t-bold" x="474.5" y="63" text-anchor="middle">Prefill（计算密集）</text>
+          <text class="t-sm" x="474.5" y="86" text-anchor="middle">并行处理 Prompt 生成首字</text>
+
+          <rect class="box" x="586" y="34" width="160" height="72" rx="10"/>
+          <text class="t-bold" x="666" y="63" text-anchor="middle">Decode（访存密集）</text>
+          <text class="t-sm" x="666" y="86" text-anchor="middle">逐 Token 自回归步进</text>
+
+          <rect class="box" x="780" y="34" width="158" height="72" rx="10"/>
+          <text class="t-bold" x="859" y="63" text-anchor="middle">采样 / 增量解码</text>
+          <text class="t-sm" x="859" y="86" text-anchor="middle">UTF-8 对齐与 SSE 推送</text>
+
+          <path class="edge" d="M177 70H207" marker-end="url(#arrow4)"/>
+          <path class="edge" d="M363 70H393" marker-end="url(#arrow4)"/>
+          <path class="edge" d="M552 70H582" marker-end="url(#arrow4)"/>
+          <path class="edge" d="M746 70H776" marker-end="url(#arrow4)"/>
+
+          <rect class="state" x="412" y="156" width="322" height="50" rx="10"/>
+          <text class="t-bold" x="573" y="179" text-anchor="middle">Paged / Radix KV Cache 显存池</text>
+          <text class="t-sm" x="573" y="197" text-anchor="middle">物理块分页分配 · 前缀复用 · 终止即回收</text>
+
+          <path class="edge side" d="M475 106V152" marker-end="url(#arrow4t)"/>
+          <path class="edge side" d="M652 156V110" marker-end="url(#arrow4t)"/>
+          <path class="edge side" d="M686 106V152" marker-end="url(#arrow4t)"/>
+        </svg>
+        <figcaption>图 4a　Prefill 写入初始 KV 块并产生首个 Token；Decode 阶段每步读取历史 KV 并追加新块；客户端取消时必须立即回收 Block Table 引用。</figcaption>
+      </figure>
+
+      <h3>显存预算构成与防 OOM 准入逻辑</h3>
+      <figure tabindex="0" aria-label="GPU 显存预算分配图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 170">
+          <rect x="24" y="28" width="912" height="58" rx="8" fill="none" stroke="#8aa3bd" stroke-width="1.5"/>
+          <!-- Weights 48% -->
+          <rect x="26" y="30" width="430" height="54" rx="6" fill="#d9e8fb" stroke="#5b8ac7"/>
+          <text class="t-bold" x="241" y="55" text-anchor="middle">模型静态权重（约 45%–60%）</text>
+          <text class="t-sm" x="241" y="74" text-anchor="middle">BF16 / FP8 / INT4 · 随 TP 卡数均分</text>
+          <!-- KV Cache 38% -->
+          <rect x="458" y="30" width="340" height="54" rx="4" fill="#d7f2eb" stroke="#2f8f7d"/>
+          <text class="t-bold" x="628" y="55" text-anchor="middle">KV Cache 动态显存池（30%–45%）</text>
+          <text class="t-sm" x="628" y="74" text-anchor="middle">决定最大并发序列数与长上下文容量</text>
+          <!-- Activation + Graph 14% -->
+          <rect x="800" y="30" width="136" height="54" rx="6" fill="#ffeed6" stroke="#c2721a"/>
+          <text class="t-bold" x="868" y="55" text-anchor="middle">运行余量（~10%）</text>
+          <text class="t-sm" x="868" y="74" text-anchor="middle">激活/CUDA Graph/通信</text>
+
+          <text class="t-bold" x="26" y="120">关键工程约束：</text>
+          <text class="t-sm" x="26" y="142">1. gpu_memory_utilization 通常设为 0.85–0.90，必须为 NCCL/MCCL 通信缓冲区与动态激活峰值预留余量。</text>
+          <text class="t-sm" x="26" y="160">2. 准入决策不能只看“当前空闲显存”，必须预估在途请求生成到 max_tokens 时的最坏 KV 膨胀。</text>
+        </svg>
+        <figcaption>图 4b　GPU 显存的三段式静态与动态划分；长输入高并发下若不控制 KV 水位，会触发请求抢占（Preemption）导致 TPOT 剧烈抖动。</figcaption>
+      </figure>
+
+      <div class="note"><b>MUSA / 国产卡验证顺序：</b>主机设备健康（温度/ECC/PCIe 带宽） → 容器识别设备与基础算子 → 单机加载与短请求 → 多卡 MCCL 集合通信与精度对齐 → 混合长度长压与异常断连回收。掉卡或链路报错时先摘流排查硬件，切勿盲目自动重启掩盖根因。</div>
+    </section>
+
+    <section id="departments">
+      <h2><span class="sec-num">06</span>部门业务：共用模型入口，隔离业务数据和动作</h2>
+      <p>下图是典型部门接入泳道。核心原则是：<strong>模型平台只负责提供受控的推理能力，业务数据的 ACL 权限与高风险动作的审批把关必须落在应用侧。</strong></p>
+      <figure tabindex="0" aria-label="四部门的业务处理泳道图">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 364">
+          <defs>
+            <marker id="arrow5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+          </defs>
+          <text class="t-bold" x="87" y="28" text-anchor="middle">业务部门</text>
+          <text class="t-bold" x="278" y="28" text-anchor="middle">接入入口</text>
+          <text class="t-bold" x="525.5" y="28" text-anchor="middle">授权后处理（应用域）</text>
+          <text class="t-bold" x="809.5" y="28" text-anchor="middle">输出把关与人工确认</text>
+
+          <rect class="box" x="22" y="46" width="130" height="50" rx="10"/><text class="t-bold" x="87" y="76" text-anchor="middle">研发工程</text>
+          <rect class="box" x="186" y="46" width="184" height="50" rx="10"/><text x="278" y="76" text-anchor="middle">IDE 插件 / CI API</text>
+          <rect class="state" x="404" y="46" width="243" height="50" rx="10"/><text x="525.5" y="76" text-anchor="middle">授权仓库检索 → 生成补丁</text>
+          <rect class="box" x="681" y="46" width="257" height="50" rx="10"/><text x="809.5" y="76" text-anchor="middle">单测 + Code Review → 合入</text>
+          <path class="edge" d="M152 71H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 71H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 71H677" marker-end="url(#arrow5)"/>
+
+          <rect class="box" x="22" y="108" width="130" height="50" rx="10"/><text class="t-bold" x="87" y="138" text-anchor="middle">客户服务</text>
+          <rect class="box" x="186" y="108" width="184" height="50" rx="10"/><text x="278" y="138" text-anchor="middle">工单坐席工作台</text>
+          <rect class="state" x="404" y="108" width="243" height="50" rx="10"/><text x="525.5" y="138" text-anchor="middle">部门知识库 RAG → 带引文草稿</text>
+          <rect class="box" x="681" y="108" width="257" height="50" rx="10"/><text x="809.5" y="138" text-anchor="middle">核对引文确认发送，或转人工</text>
+          <path class="edge" d="M152 133H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 133H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 133H677" marker-end="url(#arrow5)"/>
+
+          <rect class="box" x="22" y="170" width="130" height="50" rx="10"/><text class="t-bold" x="87" y="200" text-anchor="middle">市场运营</text>
+          <rect class="box" x="186" y="170" width="184" height="50" rx="10"/><text x="278" y="200" text-anchor="middle">内容生产工作台</text>
+          <rect class="state" x="404" y="170" width="243" height="50" rx="10"/><text x="525.5" y="200" text-anchor="middle">异步队列 · 合规词库 → 批量草稿</text>
+          <rect class="box" x="681" y="170" width="257" height="50" rx="10"/><text x="809.5" y="200" text-anchor="middle">法务/品牌审批确认 → 发布</text>
+          <path class="edge" d="M152 195H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 195H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 195H677" marker-end="url(#arrow5)"/>
+
+          <rect class="box" x="22" y="232" width="130" height="50" rx="10"/><text class="t-bold" x="87" y="262" text-anchor="middle">管理 / 数据</text>
+          <rect class="box" x="186" y="232" width="184" height="50" rx="10"/><text x="278" y="262" text-anchor="middle">经营报表门户</text>
+          <rect class="state" x="404" y="232" width="243" height="50" rx="10"/><text x="525.5" y="262" text-anchor="middle">只读语义层 API → 指标归因</text>
+          <rect class="box" x="681" y="232" width="257" height="50" rx="10"/><text x="809.5" y="262" text-anchor="middle">核对口径与数据源 → 导出报告</text>
+          <path class="edge" d="M152 257H182" marker-end="url(#arrow5)"/><path class="edge" d="M370 257H400" marker-end="url(#arrow5)"/><path class="edge" d="M647 257H677" marker-end="url(#arrow5)"/>
+
+          <rect class="state" x="22" y="304" width="916" height="42" rx="10"/>
+          <text class="t-bold" x="480" y="330" text-anchor="middle">统一共享底座：企业 SSO/服务身份 · 逻辑模型目录与配额 · 脱敏审计与可观测</text>
+        </svg>
+        <figcaption>图 5　不同部门共用模型入口，但在应用层各自隔离数据域与审批门禁；模型平台不靠 Prompt 约束权限。</figcaption>
+      </figure>
+      <ul class="lanes">
+        <li><b>研发工程：</b>使用个人或项目级服务凭证，仅检索获授权代码库；生成补丁必须通过自动化测试与人工评审后方可合入。</li>
+        <li><b>客户服务：</b>知识检索得分需经业务标定且返回可点击原文引用；证据不足时兜底转人工，不以单纯压低转人工率为指标。</li>
+        <li><b>市场运营：</b>大批量文案任务走异步队列，与在线交互池隔离配额；输出经合规审查与发布审批。</li>
+        <li><b>管理 / 数据：</b>对接只读指标语义层，行列级权限由数据服务强制执行；禁止模型直接拼接生产写库 SQL。</li>
+      </ul>
+    </section>
+
+    <section id="deploy">
+      <h2><span class="sec-num">07</span>部署上线：按验收证据逐层放量</h2>
+      <div class="wrap" tabindex="0" role="region" aria-label="上线阶段和通过门槛">
+        <table>
+          <thead><tr><th scope="col">阶段</th><th scope="col">责任与交付物</th><th scope="col">准入门槛（Gate）</th></tr></thead>
+          <tbody>
+            <tr><td>01 盘点定版</td><td>平台+安全：端口信任边界、GPU/驱动矩阵、模型许可证、SHA256 校验、容量目标</td><td>制品可追溯、内网依赖离线完备、软硬件组合有验证基线</td></tr>
+            <tr><td>02 最小验证</td><td>推理组：隔离环境跑通目标模型，冻结 Tokenizer/Chat Template 与 TP/PP 参数</td><td>冷启动耗时、长短请求、流式取消、显存余量均有压测记录</td></tr>
+            <tr><td>03 单部门 MVP</td><td>网关+应用：内网域名、API Key/OIDC、<code>/v1/models</code> 白名单、限额与审计</td><td>一正一反验证：授权正常调用、未授权不可见不可调、后端不可直连</td></tr>
+            <tr><td>04 生产灰度</td><td>平台+业务：新老版本并存、白名单灰度、按指标放量；摘流先等在途 SSE 完成</td><td>质量、尾延迟、单故障域容灾与 5 分钟内回滚演练全部通过</td></tr>
+            <tr><td>05 规模演进</td><td>平台：按队列/KV/TTFT 优化；分离离线批处理池；按需扩容多副本</td><td>每次调优均有受控 A/B 对照与 Goodput 收益证据</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Kubernetes 推理服务探针与优雅下线配置参考</h3>
+      <details open>
+        <summary>查看 K8s 探针与 PreStop 优雅摘流配置（防止权重加载被误杀或发版中断流式连接）</summary>
+<pre><code>startupProbe:            # 权重加载可能需要 2~8 分钟，startup 通过前不触发 liveness/readiness
+  httpGet: { path: /health, port: 8000 }
+  failureThreshold: 60
+  periodSeconds: 10
+readinessProbe:          # 仅当模型可接收流量时才挂入 Service Endpoint
+  httpGet: { path: /health, port: 8000 }
+  periodSeconds: 5
+  failureThreshold: 3
+livenessProbe:           # 仅检查进程死锁，超时设宽以免 GPU 满载误重启
+  httpGet: { path: /health, port: 8000 }
+  periodSeconds: 15
+  timeoutSeconds: 5
+  failureThreshold: 6
+lifecycle:
+  preStop:
+    exec:
+      command: ["/bin/sh", "-c", "sleep 15"]   # 等待网关摘除 Endpoint，再处理完在途 SSE</code></pre>
+      </details>
+    </section>
+
+    <section id="accept">
+      <h2><span class="sec-num">08</span>容量与验收：只统计满足服务目标的有效负载</h2>
+      <ul>
+        <li><b>TTFT（首 Token 延迟）：</b>从客户端发出请求到收到首个有效内容 Token 的耗时（不含角色空块或心跳），涵盖网关、排队、Prefill 与首包回传。</li>
+        <li><b>TPOT（每 Token 生成延迟）：</b>仅统计输出 ≥ 2 个 Token 的请求：<code>(T_last - T_first) / (N_out - 1)</code>。若仅测 SSE chunk 需单列，不能假设一个 chunk 等于一个 Token。</li>
+        <li><b>Goodput（有效吞吐）：</b>在阶梯压测下，只有同时满足 TTFT P95、TPOT P95 与错误率阈值的连续稳态区间，才可声明为平台有效容量；超时与 429 请求不得从分母剔除。</li>
+      </ul>
+
+      <div class="calc-box" id="vramCalc">
+        <h3 style="margin-top:0">交互式单实例显存与并发容量估算器（参考模型）</h3>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label for="cParams">模型参数量 (B)</label>
+            <select id="cParams">
+              <option value="7">7B / 8B（轻量级）</option>
+              <option value="32" selected>32B（主力性价比）</option>
+              <option value="72">70B / 72B（高精度通用）</option>
+              <option value="235">235B MoE（旗舰大模型）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="cQuant">权重量化精度</label>
+            <select id="cQuant">
+              <option value="2">BF16 / FP16 (2 B/param)</option>
+              <option value="1" selected>FP8 / INT8 (1 B/param)</option>
+              <option value="0.55">INT4 / AWQ (0.55 B/param)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="cGpuVram">单卡显存 (GB)</label>
+            <select id="cGpuVram">
+              <option value="48">48 GB (L40S / 国产中端卡)</option>
+              <option value="80" selected>80 GB (A100 / H100 / M1000)</option>
+              <option value="96">96 GB (H20)</option>
+              <option value="141">141 GB (H200)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="cCtx">平均单请求总长度 (Input+Output)</label>
+            <select id="cCtx">
+              <option value="2048">2K Tokens（短对话）</option>
+              <option value="8192" selected>8K Tokens（标准 RAG/代码）</option>
+              <option value="32768">32K Tokens（长文档分析）</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="calc-res"><div class="r-lbl">推荐最小 TP 卡数</div><div class="r-num" id="rTp">-</div></div>
+          <div class="calc-res"><div class="r-lbl">静态权重显存占用</div><div class="r-num" id="rWeights">-</div></div>
+          <div class="calc-res"><div class="r-lbl">可用 KV Cache 池</div><div class="r-num" id="rKvPool">-</div></div>
+          <div class="calc-res"><div class="r-lbl">估算最大并发请求数</div><div class="r-num" id="rConc">-</div></div>
+        </div>
+        <p class="small" style="margin:10px 0 0">注：估算按 GQA（8 KV heads、每 Token 约 0.12–0.25 MB KV，视模型层数与头数而定）及 <code>gpu_memory_utilization=0.88</code> 粗算，实际容量以目标集群压测为准。</p>
+      </div>
+    </section>
+
+    <section id="ops">
+      <h2><span class="sec-num">09</span>运维：从症状定位到责任组件</h2>
+      <figure tabindex="0" aria-label="生产故障快速定位决策树">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 280">
+          <defs>
+            <marker id="arrow6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z" fill="#135bbb"/></marker>
+          </defs>
+          <rect class="box" x="24" y="106" width="160" height="64" rx="10"/>
+          <text class="t-bold" x="104" y="134" text-anchor="middle">收到故障告警</text>
+          <text class="t-sm" x="104" y="153" text-anchor="middle">携带 request_id</text>
+
+          <rect class="state" x="226" y="24" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="331" y="49" text-anchor="middle">1. 直连正常但门户卡顿</text>
+          <text class="t-sm" x="331" y="68" text-anchor="middle">查 Nginx/APISIX 缓冲与超时</text>
+
+          <rect class="state" x="226" y="108" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="331" y="133" text-anchor="middle">2. TTFT 飙升、TPOT 正常</text>
+          <text class="t-sm" x="331" y="152" text-anchor="middle">查队列积压 / 长 Prompt / 冷启动</text>
+
+          <rect class="reject" x="226" y="192" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="331" y="217" text-anchor="middle">3. TPOT 恶化或频繁抢占</text>
+          <text class="t-sm" x="331" y="236" text-anchor="middle">查 KV 水位 &gt;85% / 跨卡通信</text>
+
+          <path class="edge" d="M184 128L222 54" marker-end="url(#arrow6)"/>
+          <path class="edge" d="M184 138H222" marker-end="url(#arrow6)"/>
+          <path class="edge" d="M184 148L222 220" marker-end="url(#arrow6)"/>
+
+          <rect class="box" x="480" y="24" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="585" y="49" text-anchor="middle">关闭 proxy_buffering</text>
+          <text class="t-sm" x="585" y="68" text-anchor="middle">核对取消信号是否传到引擎</text>
+
+          <rect class="box" x="480" y="108" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="585" y="133" text-anchor="middle">收紧准入与限长</text>
+          <text class="t-sm" x="585" y="152" text-anchor="middle">启用 Prefix Cache / 增副本</text>
+
+          <rect class="box" x="480" y="192" width="210" height="58" rx="10"/>
+          <text class="t-bold" x="585" y="217" text-anchor="middle">限流降载 / 查通信</text>
+          <text class="t-sm" x="585" y="236" text-anchor="middle">隔离异常卡 · 查 NVLink/RoCE</text>
+
+          <path class="edge" d="M436 53H476" marker-end="url(#arrow6)"/>
+          <path class="edge" d="M436 137H476" marker-end="url(#arrow6)"/>
+          <path class="edge" d="M436 221H476" marker-end="url(#arrow6)"/>
+
+          <rect class="danger-box" x="734" y="66" width="202" height="142" rx="10"/>
+          <text class="t-bold" x="835" y="96" text-anchor="middle">硬件/驱动异常红线</text>
+          <text class="t-sm" x="835" y="122" text-anchor="middle">• 掉卡 / Xid / PCIe 降速</text>
+          <text class="t-sm" x="835" y="144" text-anchor="middle">• 立即摘流并保留现场日志</text>
+          <text class="t-sm" x="835" y="166" text-anchor="middle">• 移交基础设施排查硬件</text>
+          <text class="t-sm" x="835" y="188" text-anchor="middle">• 禁止在生产机反复重启</text>
+          <path class="edge" d="M690 221L730 164" marker-end="url(#arrow6)"/>
+        </svg>
+        <figcaption>图 6　故障定界优先区分“网关流式缓冲”“排队/Prefill 拥塞”“Decode/KV 显存瓶颈”与“底层硬件链路故障”。</figcaption>
+      </figure>
+
+      <h3>核心 SLI 与告警阈值参考</h3>
+      <div class="wrap" tabindex="0" role="region" aria-label="核心告警阈值表">
+        <table>
+          <thead><tr><th scope="col">指标</th><th scope="col">建议警告阈值 (Warning)</th><th scope="col">严重告警阈值 (Critical)</th><th scope="col">首要排查方向</th></tr></thead>
+          <tbody>
+            <tr><td>KV Cache 使用率</td><td>持续 3 分钟 &gt; 80%</td><td>持续 1 分钟 &gt; 92% 或出现抢占</td><td>并发过高、长上下文过多或客户端断连未释放</td></tr>
+            <tr><td>引擎等待队列长度</td><td>waiting_reqs &gt; 8</td><td>waiting_reqs &gt; 24 或排队超时</td><td>评估限流 429 阈值或扩容推理副本</td></tr>
+            <tr><td>网关 5xx / 流中断率</td><td>&gt; 0.5%</td><td>&gt; 2%</td><td>后端 Pod OOM、探针摘流异常或网络超时</td></tr>
+            <tr><td>GPU ECC / 温度 / 功耗</td><td>温度 &gt; 82℃ 或单比特 ECC 增长</td><td>双比特 ECC / 掉卡 / 链路降速</td><td>立即摘流隔离节点并报修硬件</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note warn"><b>设计评审前仍需确认：</b>GPU 卡型和驱动组合、目标模型清单及许可证、内网 CA/SSO、目标并发与错误预算、数据留存规则、是否有跨节点独立故障域、是否需要知识库和工具权限。</p>
+    </section>
+
+    <section id="refs">
+      <h2><span class="sec-num">10</span>官方资料与维护</h2>
+      <ol>
+        <li><a href="https://docs.sglang.ai/" target="_blank" rel="noopener">SGLang 官方文档</a>：在线服务 API、RadixAttention、运行指标与部署模式。</li>
+        <li><a href="https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/" target="_blank" rel="noopener">vLLM：OpenAI 兼容服务</a>：接口能力及后端 API key 覆盖限制。</li>
+        <li><a href="https://apisix.apache.org/docs/apisix/plugins/key-auth/" target="_blank" rel="noopener">Apache APISIX：key-auth</a>、<a href="https://apisix.apache.org/docs/apisix/plugins/limit-count/" target="_blank" rel="noopener">limit-count</a>：消费者与请求频率规则。</li>
+        <li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/" target="_blank" rel="noopener">Kubernetes：Device Plugins</a>、<a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/" target="_blank" rel="noopener">Probes</a>：设备资源、启动和接流语义。</li>
+        <li><a href="https://developer.mthreads.com/resources/sglang-musa-m1000" target="_blank" rel="noopener">摩尔线程：SGLang-MUSA-M1000 交付页面</a>：MUSA 硬件栈交付参考。</li>
+        <li><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile" target="_blank" rel="noopener">Prometheus：histogram_quantile</a>：基于直方图计算 TTFT/TPOT 分位数。</li>
+      </ol>
+    </section>
+
+    <section id="implementation-detail">
+      <h2><span class="sec-num">附录 A</span>实现细化：接口、状态、资源与安全边界</h2>
+      <p>本附录补充实施层细节；以下接口字段与准入模型应根据实际部署版本与验收压测落地。</p>
+
+      <h3>A.1 请求对象与幂等边界</h3>
+      <p>推荐将客户端会话 turn、网关 API request、引擎 generation request、推理 sequence 和单轮 batch 分开建模。幂等键用于防止网关重试造成重复任务，但不能将“已发生外部工具副作用”的任务无条件重放。</p>
+      <div class="wrap" tabindex="0" role="region" aria-label="请求对象生命周期表">
+        <table>
+          <thead><tr><th>对象</th><th>生命周期</th><th>持有状态</th><th>终态责任</th></tr></thead>
+          <tbody>
+            <tr><td>API Request</td><td>网关接入至返回/断连</td><td>租户、鉴权、deadline、幂等键</td><td>记录审计、错误与用量</td></tr>
+            <tr><td>Generation Request</td><td>编排至引擎完成</td><td>模板版本、tokenizer、采样和预算</td><td>确认成功/拒绝/失败/取消</td></tr>
+            <tr><td>Sequence</td><td>Scheduler 准入至结束</td><td>token position、随机状态、KV table</td><td>释放 KV 引用和 worker slot</td></tr>
+            <tr><td>Batch</td><td>单轮 forward</td><td>slot 到 sequence 的映射</td><td>结果按 sequence_id scatter</td></tr>
+            <tr><td>Stream</td><td>响应头至 done/error</td><td>event_index、连接和背压队列</td><td>flush 终态并关闭连接</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>A.2 排队与准入决策</h3>
+      <p>入口限流、队列调度和 GPU 准入是三个不同关口：网关限流保护服务免于过载；调度器排序决定先服务谁；GPU 准入判断当前资源能否安全容纳请求。准入至少估计 prompt KV、输出 token 上界对应的 KV 增长、临时 workspace、通信 buffer 和碎片余量。仅以 GPU 利用率或显存瞬时空闲判定会在长 Decode 中 OOM。</p>
+
+      <h3>A.3 部署与版本兼容矩阵</h3>
+      <p>模型服务“能启动”不代表版本组合兼容。上线记录应将模型权重 revision、Tokenizer/Chat Template、推理框架、attention backend、CUDA/MUSA 驱动、GPU 固件、量化格式、网关插件和监控 exporter 作为一组兼容制品绑定管理。</p>
+
+      <h3>A.4 安全与多租户隔离</h3>
+      <ul>
+        <li><b>认证：</b>用户身份用于授权；服务身份用于服务间调用。不可把客户端可控的 <code>model_alias</code> 当作授权凭证。</li>
+        <li><b>数据隔离：</b>会话、RAG、向量库、缓存和审计日志按租户/业务域隔离。</li>
+        <li><b>工具权限：</b>模型生成的 tool call 属于不可信意图；服务端必须重新执行鉴权、参数校验、幂等与人工确认。</li>
+        <li><b>密钥管理：</b>后端 API key 托管于 KMS/Vault 并定期轮换，绝不下发到浏览器。</li>
+      </ul>
+
+      <h3>A.5 发布验收清单</h3>
+      <div class="wrap" tabindex="0" role="region" aria-label="发布验收清单表">
+        <table>
+          <thead><tr><th>验收面</th><th>通过条件</th><th>验证证据</th></tr></thead>
+          <tbody>
+            <tr><td>正确性</td><td>模板/tokenizer 对齐，finish_reason 和 usage 准确</td><td>固定输入 golden tests、token 对照</td></tr>
+            <tr><td>隔离性</td><td>不同租户无历史、KV、工具结果串扰</td><td>并发隔离测试、访问审计</td></tr>
+            <tr><td>可靠性</td><td>取消/超时/断连会立即释放 queue、sequence、KV</td><td>资源计数归零、重复取消幂等</td></tr>
+            <tr><td>流式稳定</td><td>随机 chunk 切分下 UTF-8/SSE 解析无乱码</td><td>分块 fuzz、代理与直连对照</td></tr>
+            <tr><td>性能容量</td><td>目标负载下满足 TTFT/TPOT 和错误率 SLO</td><td>长度分布压测、P95/P99、Goodput</td></tr>
+            <tr><td>运维能力</td><td>可灰度、可一键回滚、告警可定位层级</td><td>版本矩阵、回滚演练、trace 样例</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>v2.0 · 图文增强与工程细化版 · 离线单页可独立阅读</span>
+      <span>Frontier AI Learning Notes</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  toggleBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    toggleBtn.textContent = next === 'dark' ? '切换浅色模式' : '切换深色模式';
+  });
+
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+  }, { passive: true });
+
+  const tocLinks = document.querySelectorAll('#tocList a');
+  const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => obs.observe(s));
+
+  function updateCalc() {
+    const params = parseFloat(document.getElementById('cParams').value);
+    const bytesPerParam = parseFloat(document.getElementById('cQuant').value);
+    const gpuVram = parseFloat(document.getElementById('cGpuVram').value);
+    const ctx = parseFloat(document.getElementById('cCtx').value);
+
+    const weightsGb = params * bytesPerParam * 1.05;
+    let tp = 1;
+    while (tp * gpuVram * 0.72 < weightsGb && tp < 16) tp *= 2;
+    const totalUsable = tp * gpuVram * 0.88;
+    const kvPool = Math.max(0, totalUsable - weightsGb - tp * 2.5);
+    const kvMbPerTok = params <= 10 ? 0.12 : params <= 40 ? 0.22 : params <= 80 ? 0.32 : 0.26;
+    const kvGbPerReq = (ctx * kvMbPerTok) / 1024;
+    const maxConc = kvGbPerReq > 0 ? Math.floor(kvPool / kvGbPerReq) : 0;
+
+    document.getElementById('rTp').textContent = tp + ' 卡 (TP=' + tp + ')';
+    document.getElementById('rWeights').textContent = weightsGb.toFixed(1) + ' GB';
+    document.getElementById('rKvPool').textContent = kvPool.toFixed(1) + ' GB';
+    document.getElementById('rConc').textContent = maxConc + ' 并发';
+  }
+  ['cParams', 'cQuant', 'cGpuVram', 'cCtx'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateCalc);
+  });
+  updateCalc();
+})();
+</script>
+</body>
+</html>

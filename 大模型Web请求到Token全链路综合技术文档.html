@@ -1,24 +1,157 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>&#22823;&#27169;&#22411; Web &#35831;&#27714;&#20840;&#38142;&#36335;&#65306;&#20174;&#36755;&#20837;&#21040; Token &#23637;&#31034;</title>
+<title>大模型 Web 请求全链路：从用户输入到 Token 展示｜综合技术白皮书</title>
 <style>
-:root{--ink:#173148;--muted:#526d80;--paper:#f3f7f9;--line:#cbdce5;--blue:#176b96;--green:#167968;--orange:#ad741c;--purple:#76599b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Noto Sans CJK SC",sans-serif}header{padding:58px 6%;background:linear-gradient(120deg,#102a43,#126b78);color:white}header h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:.3em 0}header p{max-width:1000px;color:#dcecf0}main{max-width:1200px;margin:auto;padding:20px 24px 80px}nav,figure,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 5px 18px #1232}nav{position:relative;margin-top:-32px}nav a{display:inline-block;margin:3px 10px;color:#075c8c}h2{margin:2em 0 .5em;border-bottom:2px solid #cbdde6;padding-bottom:7px}h3{color:#086477;margin:1.35em 0 .3em}.lead,.note,.warn{padding:14px 18px;margin:16px 0;border-left:4px solid var(--green);background:#e8f5f0}.note{border-color:var(--blue);background:#eaf3f8}.warn{border-color:var(--orange);background:#fff4e0}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:740px;margin:14px 0;background:white}th,td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left}th{background:#e8f0f5}svg{width:100%;min-width:850px;height:auto}svg text{font:14px system-ui,sans-serif;fill:#17364b}figcaption{font-size:14px;color:var(--muted);margin-top:8px}pre{white-space:pre-wrap;overflow:auto;padding:14px;border-radius:8px;background:#102a40;color:#eaf2f7}.formula{text-align:center;background:#eaf1f6;padding:12px;font:17px Georgia,serif}.refs li{margin:.6em 0}.refs small{display:block;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card h3{margin:0}footer{border-top:1px solid var(--line);margin-top:45px;color:var(--muted)}@media(max-width:650px){main{padding:14px}h2{font-size:24px}}@media print{header{print-color-adjust:exact}figure,.card,nav{box-shadow:none}}
+:root{
+  color-scheme:light;
+  --bg:#f3f7fa;--panel:#ffffff;--panel-alt:#ebf2f7;--ink:#152c3f;--muted:#526b80;
+  --navy:#0e263c;--navy-2:#125b6e;--blue:#156594;--blue-soft:#e7f2f9;
+  --teal:#127564;--teal-soft:#e6f5f0;--amber:#a36210;--amber-soft:#fff4e2;
+  --red:#a62626;--red-soft:#fdecec;--line:#cbdde7;--code-bg:#102538;--code-ink:#e9f1f7;
+  --shadow:0 4px 20px rgba(14,38,60,.06);--radius:14px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b141e;--panel:#111e2b;--panel-alt:#172838;--ink:#e3edf5;--muted:#97b0c4;
+  --navy:#08121c;--navy-2:#0f3a47;--blue:#58b4e6;--blue-soft:#142c3f;
+  --teal:#42c2a8;--teal-soft:#112f2a;--amber:#f0a848;--amber-soft:#2c2010;
+  --red:#f87171;--red-soft:#311619;--line:#24384c;--code-bg:#0a121b;--code-ink:#dce8f5;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;transition:background .2s,color .2s}
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:100}
+.topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+[data-theme="dark"] .topbar{background:rgba(17,30,43,.88)}
+.topbar-title{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:10px}
+.topbar-title .dot{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 12px;border-radius:8px;font-size:.85rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.layout{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:265px minmax(0,1fr);gap:28px;padding:24px 24px 72px}
+.sidebar{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 88px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sidebar h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.toc-list a{display:block;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.85rem;line-height:1.35;border-left:3px solid transparent}
+.toc-list a:hover,.toc-list a.active{color:var(--blue);background:var(--blue-soft)}
+.toc-list a.active{border-left-color:var(--blue);font-weight:600}
+main{min-width:0}
+header.hero{background:linear-gradient(125deg,var(--navy),var(--navy-2));color:#fff;padding:clamp(24px,4.5vw,48px);border-radius:18px;box-shadow:var(--shadow)}
+header.hero .eyebrow{font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;color:#8cd7e8;font-weight:600}
+header.hero h1{font-size:clamp(28px,4.2vw,46px);line-height:1.18;margin:.25em 0 .35em}
+header.hero p{max-width:54em;color:#dcecf0;margin:.4em 0}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eef7fa;padding:4px 11px;border-radius:999px;font-size:.82rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.kpi-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi-card .k-label{font-size:.8rem;color:var(--muted);font-weight:600}
+.kpi-card .k-val{font-size:1.2rem;font-weight:700;color:var(--blue);margin:4px 0}
+.kpi-card .k-desc{font-size:.84rem;color:var(--muted);line-height:1.45}
+section{margin-top:34px;scroll-margin-top:76px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+h2{margin:0 0 14px;border-bottom:2px solid var(--line);padding-bottom:9px;font-size:1.42rem;display:flex;align-items:center;gap:10px}
+h2 .sec-num{background:var(--blue-soft);color:var(--blue);font-size:.88rem;padding:2px 9px;border-radius:6px;font-weight:700}
+h3{color:var(--teal);margin:22px 0 8px;font-size:1.12rem}
+.lead,.note,.warn{padding:13px 16px;margin:16px 0;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0}
+.note{border-color:var(--blue);background:var(--blue-soft)}
+.warn{border-color:var(--amber);background:var(--amber-soft)}
+.wrap,figure{overflow:auto;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left;font-size:.92rem}
+th{background:var(--panel-alt);font-weight:700}
+tr:last-child td{border-bottom:none}
+svg{display:block;width:100%;min-width:720px;height:auto}
+svg text{font:13.5px system-ui,-apple-system,"PingFang SC",sans-serif;fill:var(--ink)}
+svg .t-bold{font-weight:700}
+svg .t-sm{font-size:12px;fill:var(--muted)}
+svg .box{fill:var(--blue-soft);stroke:#4e87b5;stroke-width:1.5}
+svg .state{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
+svg .reject{fill:var(--amber-soft);stroke:#c2721a;stroke-width:1.5}
+svg .danger-box{fill:var(--red-soft);stroke:#c94a4a;stroke-width:1.5}
+svg .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+svg .edge{fill:none;stroke:var(--blue);stroke-width:2}
+svg .warn-edge{fill:none;stroke:var(--amber);stroke-width:2}
+figcaption{font-size:.88rem;color:var(--muted);padding:10px 16px;background:var(--panel-alt);border-top:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow:auto;padding:14px 16px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font-size:.87rem}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--panel-alt);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.formula{text-align:center;background:var(--panel-alt);padding:12px 16px;border-radius:10px;border:1px solid var(--line);font:16px Georgia,serif;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel-alt);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.refs li{margin:.6em 0}
+.refs small{display:block;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;padding:14px 14px 56px}
+  .sidebar{position:static;max-height:none}
+  .toc-list{flex-direction:row;flex-wrap:wrap}
+  section{padding:18px 16px}
+}
+@media print{.topbar,.sidebar,.progress-bar{display:none}.layout{grid-template-columns:1fr;max-width:none;padding:0}}
 </style>
 </head>
 <body>
-<header><p>PRODUCTION SYSTEMS FIELD GUIDE &middot; 2026-11-29</p>
-<h1>&#22823;&#27169;&#22411;&#20844;&#21496; Web &#35831;&#27714;&#20840;&#38142;&#36335;<br>&#20174;&#29992;&#25143;&#36755;&#20837;&#21040; Token &#23637;&#31034;</h1>
-<p>&#20197;&#30495;&#23454; Web &#23545;&#35805;&#20135;&#21697;&#30340;&#32844;&#36131;&#38142;&#20026;&#20027;&#32447;&#65292;&#35814;&#32454;&#35828;&#26126;&#35831;&#27714;&#27744;&#12289;&#20248;&#20808;&#32423;&#12289;&#36830;&#32493;&#25209;&#22788;&#29702;&#12289;&#27169;&#22411;&#36335;&#30001;&#12289;tokenize&#12289;Prefill/Decode&#12289;KV cache&#12289;GPU &#36164;&#28304;&#12289;&#29992;&#25143;&#32467;&#26524;&#38548;&#31163;&#12289;SSE &#19982;&#21069;&#31471;&#32472;&#21046;&#22914;&#20309;&#30456;&#20114;&#20381;&#36182;&#12290;&#25226;&#21442;&#32771;&#35770;&#25991;&#32479;&#19968;&#21040;&#21516;&#19968;&#22871;&#22240;&#26524;&#26694;&#26550;&#20013;&#12290;</p></header><main><nav><b>&#38405;&#35835;&#36335;&#24452;</b>&#12288;<a href="#legend">&#22270;&#20363;</a><a href="#overview">&#24635;&#35272;</a><a href="#steps">&#36880;&#27493;&#27969;&#31243;</a><a href="#batch">&#35831;&#27714;&#27744;&#19982;&#21512;&#25209;</a><a href="#engine">&#27169;&#22411;&#35745;&#31639;</a><a href="#stream">&#27969;&#24335;&#19982;&#27983;&#35272;&#22120;</a><a href="#ops">&#24615;&#33021;/&#25490;&#38556;</a><a href="#refs">&#36880;&#31687;&#21442;&#32771;&#36164;&#26009;</a></nav>
-<section id="legend"><h2>0. &#20808;&#23450;&#20041;&#23545;&#35937;&#21644;&#22270;&#20363;</h2>
-<div class="lead">
-<b>&#23545;&#35937;&#65306;</b>Web turn&#65288;&#29992;&#25143;&#19968;&#27425;&#21457;&#36865;&#21160;&#20316;&#65289;&#65307;API request&#65288;&#19968;&#27425;&#20256;&#36755;/&#37492;&#26435;&#21333;&#20803;&#65289;&#65307;engine request&#65288;&#35843;&#24230;&#22120;&#31649;&#29702;&#30340;&#27169;&#22411;&#20219;&#21153;&#65289;&#65307;sequence&#65288;&#33258;&#22238;&#24402; token &#29366;&#24577;&#65289;&#65307;batch&#65288;&#19968;&#27425; GPU forward &#30340;&#22810; sequence &#38598;&#21512;&#65289;&#65307;stream&#65288;&#21521;&#21333;&#20010;&#23458;&#25143;&#31471;&#20256;&#36755;&#20986;&#21475;&#65289;&#12290;&#36825;&#20123;&#23545;&#35937;&#29983;&#21629;&#21608;&#26399;&#19981;&#21516;&#65292;&#19981;&#33021;&#32479;&#31216;&ldquo;&#19968;&#20010;&#35831;&#27714;&rdquo;&#12290;</div>
-<p><b>&#20840;&#25991;&#22270;&#20363;&#65306;</b>&#34013;&#33394;&#23454;&#32447;&#31661;&#22836;&#34920;&#31034;&#35831;&#27714;&#25968;&#25454;/&#36755;&#20837;&#24352;&#37327;&#65307;&#32511;&#33394;&#23454;&#32447;&#31661;&#22836;&#34920;&#31034;&#29983;&#25104;&#32467;&#26524;&#65307;&#27225;&#33394;&#34394;&#32447;&#34920;&#31034; KV/cache &#29366;&#24577;&#35835;&#20889;&#65307;&#32043;&#33394;&#28857;&#32447;&#34920;&#31034;&#25511;&#21046;&#20449;&#21495;&#65288;&#20934;&#20837;&#12289;&#21462;&#28040;&#12289;deadline&#12289;&#32972;&#21387;&#65289;&#65307;&#28784;&#33394;&#27891;&#36947;&#34920;&#31034;&#36131;&#20219;&#22495;&#12290;&#32447;&#33394;&#21516;&#26102;&#37197;&#21512;&#32447;&#22411;&#21644;&#25991;&#23383;&#26631;&#31614;&#65292;&#28784;&#24230;&#25171;&#21360;&#20173;&#33021;&#35782;&#21035;&#12290;&#31661;&#22836;&#21482;&#34920;&#31034;&#26041;&#21521;/&#20381;&#36182;&#65292;&#19981;&#34920;&#31034;&#27969;&#37327;&#22823;&#23567;&#25110;&#32791;&#26102;&#27604;&#20363;&#12290;</p></section>
-<section id="overview"><h2>1. &#24635;&#35272;&#65306;&#27983;&#35272;&#22120;&#12289;&#26381;&#21153;&#25511;&#21046;&#38754;&#12289;&#25512;&#29702;&#25968;&#25454;&#38754;&#19977;&#27891;&#36947;</h2>
-<figure><svg viewBox="0 0 1120 830" role="img" aria-labelledby="ovt ovd"><title id="ovt">Web 请求端到端时序</title><desc id="ovd">三列分别为浏览器、产品服务和推理引擎，时间自上而下。请求由浏览器经服务到引擎，结果沿原路返回。</desc>
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar">
+  <div class="topbar-title"><span class="dot"></span>大模型 Web 请求全链路：从用户输入到 Token 展示</div>
+  <div class="topbar-actions">
+    <a class="btn" href="./index.html">← 返回目录</a>
+    <button class="btn" id="themeToggle" type="button">切换深色模式</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="文档目录">
+    <h3>全链路章节导航</h3>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#legend">0. 对象模型与三条因果链</a></li>
+      <li><a href="#overview">1. 三泳道全链路全景</a></li>
+      <li><a href="#steps">2. 点击背后的 57 个步骤</a></li>
+      <li><a href="#batch">3. 请求池、合批与调度空间</a></li>
+      <li><a href="#scheduler-walk">4. 调度器单轮工作流</a></li>
+      <li><a href="#engine">5. Prefill / Decode 与张量</a></li>
+      <li><a href="#stream">6. 流式边界与取消一致性</a></li>
+      <li><a href="#ops">7. 时延、容量与验证闭环</a></li>
+      <li><a href="#refs">8. 逐篇参考资料与论文</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">PRODUCTION SYSTEMS FIELD GUIDE · 全链路因果剖析</div>
+      <h1>大模型 Web 请求全链路<br>从用户输入到 Token 展示</h1>
+      <p>以真实 Web 对话产品的职责链为主线，贯通请求池、优先级调度、连续批处理、Tokenize、Prefill/Decode、PagedAttention KV Cache、SSE 分片与前端增量渲染的完整因果关系。</p>
+      <div class="hero-badges">
+        <span class="badge">57 步端到端拆解</span>
+        <span class="badge">数据链 · 状态链 · 控制链</span>
+        <span class="badge">Orca / PagedAttention / FlashAttention</span>
+        <span class="badge">SSE 流式与取消传播</span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="k-label">核心误区澄清</div><div class="k-val">计算合批 ≠ 拼 Prompt</div><div class="k-desc">多用户合批由 <code>sequence_id</code>、mask 与 KV block table 严格隔离。</div></div>
+      <div class="kpi-card"><div class="k-label">硬件瓶颈切换</div><div class="k-val">Compute → Memory</div><div class="k-desc">Prefill 受算力支配（决定 TTFT）；Decode 受显存带宽支配（决定 TPOT）。</div></div>
+      <div class="kpi-card"><div class="k-label">流式协议边界</div><div class="k-val">Token ≠ SSE ≠ Chunk</div><div class="k-desc">增量 UTF-8 解码与短窗口渲染合并避免每 Token 重绘整页。</div></div>
+      <div class="kpi-card"><div class="k-label">资源防漏防线</div><div class="k-val">端到端取消传播</div><div class="k-desc">用户 Abort 必须穿透网关直达引擎，及时释放 KV Block 引用。</div></div>
+    </div>
+
+    <section id="legend">
+      <h2><span class="sec-num">00</span>先定义对象、图例与三条因果链</h2>
+      <div class="lead">
+<b>对象：</b>Web turn（用户一次发送动作）；API request（一次传输/鉴权单元）；engine request（调度器管理的模型任务）；sequence（自回归 token 状态）；batch（一次 GPU forward 的多 sequence 集合）；stream（向单个客户端传输出口）。这些对象生命周期不同，不能统称“一个请求”。</div>
+<p><b>全文图例：</b>蓝色实线箭头表示请求数据/输入张量；绿色实线箭头表示生成结果；橙色虚线表示 KV/cache 状态读写；紫色点线表示控制信号（准入、取消、deadline、背压）；灰色泳道表示责任域。线色同时配合线型和文字标签，灰度打印仍能识别。箭头只表示方向/依赖，不表示流量大小或耗时比例。</p>
+      <h3>三条并行因果链（数据链 · 状态链 · 控制链）</h3>
+      <p>一条 Web 对话请求同时运行三条因果链：数据链把消息转换为 token、张量、logits、输出文本和像素；状态链保存 conversation、request、sequence、KV、stream 和 UI turn；控制链管理鉴权、路由、排序、准入、deadline、取消、背压和回收。任何优化都要说明改变哪条链、节省什么、增加什么约束。</p><div class="formula">message → template/tokenize → IDs → Prefill → KV → Decode → sample → event → DOM</div><p>统一分析模板是：输入单位 → 变换函数 → 持久状态 → 下一消费者 → CPU/GPU/内存/网络成本 → trace/metric 证据。Web turn、API request、engine request、sequence、batch、stream 的生命周期不同，不能都叫“请求”。</p>
+    </section>
+
+    <section id="overview">
+      <h2><span class="sec-num">01</span>总览：浏览器、服务控制面与推理数据面</h2>
+      <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" role="img" aria-labelledby="ovt ovd"><title id="ovt">Web 请求端到端时序</title><desc id="ovd">三列分别为浏览器、产品服务和推理引擎，时间自上而下。请求由浏览器经服务到引擎，结果沿原路返回。</desc>
 <defs><marker id="reqArrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#176b96"/></marker><marker id="outArrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#167968"/></marker><marker id="stateArrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#ad741c"/></marker></defs>
 <rect x="20" y="20" width="1080" height="770" rx="12" fill="#fff" stroke="#cbdce5"/>
 <g text-anchor="middle" font-weight="bold"><text x="170" y="55">浏览器</text><text x="550" y="55">产品服务：网关与编排</text><text x="930" y="55">推理引擎与加速器</text></g>
@@ -29,359 +162,560 @@
 <g fill="none" stroke="#167968" stroke-width="2.5" marker-end="url(#outArrow)"><path d="M805 548H730V648H681"/><path d="M425 648H170V704"/></g>
 <rect x="805" y="610" width="250" height="60" rx="8" fill="#fff4df" stroke="#ad741c" stroke-width="2"/><text x="930" y="636" text-anchor="middle">KV Cache / block table</text><text x="930" y="657" text-anchor="middle">按 sequence 独立映射</text>
 <path d="M960 570V604" fill="none" stroke="#ad741c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#stateArrow)"/><path d="M900 610V576" fill="none" stroke="#ad741c" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#stateArrow)"/>
-<text x="25" y="800" font-size="13">图例：蓝实线＝请求 / 输入；绿实线＝输出返回；橙虚线＝KV 读写。时间自上而下；箭头指向接收对象。</text></svg><figcaption>图 1：以一次普通文本请求为主线。请求池和引擎内部具体顺序会随部署变化；KV 箭头分别表示 Decode 读取与写入，取消和背压在正文生命周期章节说明。</figcaption></figure><p>浏览器通常调用产品 API，网关、编排与推理引擎由服务商内部组织；也可能由产品服务调用第三方模型 API，形成嵌套链路。</p></section>
-<section id="steps"><h2>2. &#36880;&#27493;&#23637;&#24320;&#65306;&#19968;&#27425; Web &#28857;&#20987;&#32972;&#21518;&#30340; 57 &#20010;&#27493;&#39588;</h2>
-<h3>A. &#39029;&#38754;&#19982;&#29992;&#25143;&#31471;&#20934;&#22791;</h3>
+<text x="25" y="800" font-size="13">图例：蓝实线＝请求 / 输入；绿实线＝输出返回；橙虚线＝KV 读写。时间自上而下；箭头指向接收对象。</text></svg><figcaption>图 1：以一次普通文本请求为主线。请求池和引擎内部具体顺序会随部署变化；KV 箭头分别表示 Decode 读取与写入，取消和背压在正文生命周期章节说明。</figcaption></figure><p>浏览器通常调用产品 API，网关、编排与推理引擎由服务商内部组织；也可能由产品服务调用第三方模型 API，形成嵌套链路。</p>
+      
+<figure tabindex="0" aria-label="TTFT 端到端时延瀑布分解图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 270">
+    <defs><marker id="wfArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
+    <text class="t-bold" x="24" y="28">典型 Web 对话首字延迟 (Client-Visible TTFT) 瀑布拆解（示例总计 ~480 ms）</text>
+    <line x1="220" y1="45" x2="220" y2="235" stroke="var(--line)" stroke-width="1"/>
+    <line x1="400" y1="45" x2="400" y2="235" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <line x1="600" y1="45" x2="600" y2="235" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <line x1="800" y1="45" x2="800" y2="235" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <text class="t-sm" x="220" y="252" text-anchor="middle">0 ms</text>
+    <text class="t-sm" x="400" y="252" text-anchor="middle">150 ms</text>
+    <text class="t-sm" x="600" y="252" text-anchor="middle">320 ms</text>
+    <text class="t-sm" x="800" y="252" text-anchor="middle">480 ms</text>
+
+    <text class="t-sm" x="20" y="68">1. 网络与网关 (TLS/鉴权/路由)</text>
+    <rect class="box" x="220" y="52" width="55" height="22" rx="4"/>
+    <text class="t-sm" x="282" y="68">~45 ms</text>
+
+    <text class="t-sm" x="20" y="102">2. 会话历史 / RAG / 模板</text>
+    <rect class="state" x="275" y="86" width="85" height="22" rx="4"/>
+    <text class="t-sm" x="366" y="102">~70 ms (无外部搜索)</text>
+
+    <text class="t-sm" x="20" y="136">3. 请求池排队与 KV 准入</text>
+    <rect class="reject" x="360" y="120" width="75" height="22" rx="4"/>
+    <text class="t-sm" x="442" y="136">~60 ms (随负载波动)</text>
+
+    <text class="t-sm" x="20" y="170">4. Tokenize + Prefill + 首采样</text>
+    <rect class="box" x="435" y="154" width="305" height="22" rx="4"/>
+    <text class="t-sm" x="748" y="170">~255 ms (受 Prompt 长度支配)</text>
+
+    <text class="t-sm" x="20" y="204">5. SSE 推送 + 浏览器解析/Paint</text>
+    <rect class="state" x="740" y="188" width="60" height="22" rx="4"/>
+    <text class="t-sm" x="808" y="204">~50 ms</text>
+  </svg>
+  <figcaption>图 2　Client-Visible TTFT 是五段串联之和：优化时必须先用全链路 Trace 定界瓶颈在“网关/RAG”“排队”还是“Prefill 计算”。</figcaption>
+</figure>
+
+    </section>
+
+    <section id="steps">
+      <h2><span class="sec-num">02</span>逐步展开：一次 Web 点击背后的 57 个步骤</h2>
+      <h3>A. 页面与用户端准备</h3>
 <ol>
-<li>&#27983;&#35272;&#22120;&#21152;&#36733;&#24212;&#29992; bundle&#12289;&#26679;&#24335;&#21644;&#36816;&#34892;&#26102;&#37197;&#32622;&#65292;&#24674;&#22797;&#30331;&#24405;&#24577;&#12289;&#31199;&#25143;&#12289;&#22320;&#21306;&#12289;&#23454;&#39564;&#20998;&#32452;&#12290;</li>
-<li>&#39029;&#38754;&#33719;&#21462;&#27169;&#22411;&#30446;&#24405;&#19982; capability&#65306;&#19978;&#19979;&#25991;&#19978;&#38480;&#12289;&#24037;&#20855;&#33021;&#21147;&#12289;&#21487;&#29992;&#21306;&#22495;&#12289;&#35746;&#38405;&#26435;&#38480;&#12290;</li>
-<li>&#29992;&#25143;&#36873;&#25321;&#27169;&#22411;&#21450;&#27169;&#24335;&#65307;&#37096;&#20998; UI &#36873;&#39033;&#26144;&#23556;&#25104;&#21518;&#31471;&#31574;&#30053;&#65292;&#26410;&#24517;&#21407;&#26679;&#25104;&#20026;&#27169;&#22411;&#21442;&#25968;&#12290;</li>
-<li>&#29992;&#25143;&#36755;&#20837;&#25991;&#26412;&#12289;&#19978;&#20256;&#25991;&#20214;/&#22270;&#29255;/&#38899;&#39057;&#65307;&#23186;&#20307;&#24120;&#20808;&#19978;&#20256;&#23545;&#35937;&#23384;&#20648;&#65292;&#21462;&#24471;&#24341;&#29992;&#21644; MIME/hash&#12290;</li>
-<li>&#21069;&#31471;&#24418;&#25104; message object&#65306;conversation_id&#12289;turn_id&#12289;role&#12289;content parts&#12289;&#38468;&#20214;&#24341;&#29992;&#21644;&#23458;&#25143;&#31471;&#33021;&#21147;&#29256;&#26412;&#12290;</li>
-<li>&#28857;&#20987;&#21457;&#36865;&#21518;&#31435;&#21363;&#26174;&#31034;&#29992;&#25143;&#28040;&#24687;&#21644; assistant pending &#21344;&#20301;&#65307;&#29983;&#25104; AbortController &#19982;&#24130;&#31561;&#38190;&#12290;</li>
-<li>&#23458;&#25143;&#31471;&#24207;&#21015;&#21270; POST JSON &#25110; WebSocket &#28040;&#24687;&#65292;&#25658;&#24102; session credential&#12289;request/trace ID &#21644; stream preference&#12290;</li>
+<li>浏览器加载应用 bundle、样式和运行时配置，恢复登录态、租户、地区、实验分组。</li>
+<li>页面获取模型目录与 capability：上下文上限、工具能力、可用区域、订阅权限。</li>
+<li>用户选择模型及模式；部分 UI 选项映射成后端策略，未必原样成为模型参数。</li>
+<li>用户输入文本、上传文件/图片/音频；媒体常先上传对象存储，取得引用和 MIME/hash。</li>
+<li>前端形成 message object：conversation_id、turn_id、role、content parts、附件引用和客户端能力版本。</li>
+<li>点击发送后立即显示用户消息和 assistant pending 占位；生成 AbortController 与幂等键。</li>
+<li>客户端序列化 POST JSON 或 WebSocket 消息，携带 session credential、request/trace ID 和 stream preference。</li>
 </ol>
-<h3>B. &#32593;&#32476;&#36793;&#32536;&#19982;&#20844;&#21496; API Gateway</h3>
+<h3>B. 网络边缘与公司 API Gateway</h3>
 <ol start="8">
-<li>DNS&#12289;CDN/Anycast&#12289;TLS&#12289;HTTP/2 &#25110; HTTP/3 &#24314;&#31435;&#20256;&#36755;&#65307;&#28909;&#36830;&#25509;&#22797;&#29992;&#33021;&#30465;&#25569;&#25163;&#12290;</li>
-<li>WAF/bot/&#22320;&#21306;&#31574;&#30053;&#12289;CORS/CSRF&#12289;IP &#38480;&#21046;&#12289;&#19978;&#20256;&#26435;&#38480;&#21644;&#35831;&#27714;&#20307;&#22823;&#23567;&#26816;&#26597;&#12290;</li>
-<li>&#36523;&#20221;&#35748;&#35777;&#65306;&#29992;&#25143;&#12289;&#32452;&#32455;&#12289;&#22871;&#39184;&#12289;&#27169;&#22411;&#25480;&#26435;&#12289;&#24182;&#21457; quota &#21644;&#20313;&#39069;&#12290;</li>
-<li>&#29983;&#25104;/&#26657;&#39564; request_id&#12289;trace_id&#12289;tenant_id&#12289;idempotency key&#65292;&#32465;&#23450;&#23457;&#35745;&#19978;&#19979;&#25991;&#12290;</li>
-<li>Schema validation&#65306;&#28040;&#24687;&#32467;&#26500;&#12289;&#21442;&#25968;&#33539;&#22260;&#12289;&#38468;&#20214;&#24341;&#29992;&#12289;tool schema&#12289;response format&#12290;</li>
-<li>&#36807;&#36733;&#38480;&#27969;&#65306;&#25353;&#29992;&#25143;/&#27169;&#22411;/&#21306;&#22495;&#20570; token bucket&#12289;&#24182;&#21457; semaphore &#25110;&#25490;&#38431;&#65307;429/&#38477;&#32423;/&#25490;&#38431;&#39035;&#28165;&#26224;&#12290;</li>
-<li>API Gateway &#36873;&#26381;&#21153;&#21306;&#22495;&#21644;&#27169;&#22411;&#38598;&#32676;&#65292;&#32771;&#34385;&#20581;&#24247;&#12289;&#23481;&#37327;&#12289;&#25968;&#25454;&#39547;&#30041;&#21644;&#29256;&#26412;&#65307;&#36825;&#19968;&#27493;&#19981;&#26159; GPU &#19978;&#30340;&#27169;&#22411; forward&#12290;</li>
+<li>DNS、CDN/Anycast、TLS、HTTP/2 或 HTTP/3 建立传输；热连接复用能省握手。</li>
+<li>WAF/bot/地区策略、CORS/CSRF、IP 限制、上传权限和请求体大小检查。</li>
+<li>身份认证：用户、组织、套餐、模型授权、并发 quota 和余额。</li>
+<li>生成/校验 request_id、trace_id、tenant_id、idempotency key，绑定审计上下文。</li>
+<li>Schema validation：消息结构、参数范围、附件引用、tool schema、response format。</li>
+<li>过载限流：按用户/模型/区域做 token bucket、并发 semaphore 或排队；429/降级/排队须清晰。</li>
+<li>API Gateway 选服务区域和模型集群，考虑健康、容量、数据驻留和版本；这一步不是 GPU 上的模型 forward。</li>
 </ol>
-<h3>C. &#20250;&#35805;&#19982;&#24037;&#20855;&#32534;&#25490;</h3>
+<h3>C. 会话与工具编排</h3>
 <ol start="15">
-<li>&#35835;&#21462;&#20250;&#35805;&#21382;&#21490;&#21644;&#25688;&#35201;&#65292;&#22788;&#29702;&#22810;&#26631;&#31614;&#39029;&#24182;&#21457;&#12289;&#37325;&#22797; turn&#12289;&#28040;&#24687;&#25490;&#24207;&#19982;&#20998;&#25903;&#29366;&#24577;&#12290;</li>
-<li>&#35745;&#31639;&#36755;&#20837;&#39044;&#31639;&#65306;system prompt&#12289;&#21382;&#21490;&#12289;&#24037;&#20855;&#23450;&#20041;&#12289;RAG&#12289;&#23186;&#20307;&#23637;&#24320;&#21644;&#39044;&#30041;&#36755;&#20986; token &#30340;&#24635;&#21644;&#12290;</li>
-<li>&#36229;&#39044;&#31639;&#26102;&#20381;&#31574;&#30053;&#35009;&#21098;&#26087; turn&#12289;&#25688;&#35201;&#12289;&#32553;&#30701;&#26816;&#32034;&#29255;&#27573;&#25110;&#25298;&#32477;&#65307;&#24517;&#39035;&#20445;&#30041; tool call/result &#37197;&#23545;&#32467;&#26500;&#12290;</li>
-<li>&#27880;&#20837; system/developer policy&#12289;&#32452;&#32455;&#23433;&#20840;&#31574;&#30053;&#12289;&#35821;&#35328;/&#26684;&#24335;&#32422;&#26463;&#21644;&#27169;&#22411;&#29305;&#23450;&#21442;&#25968;&#12290;</li>
-<li>&#33509;&#26377;&#25628;&#32034;/RAG&#65292;&#20808;&#35843;&#29992;&#26816;&#32034;&#22120;&#12289;&#37325;&#25490;&#22120;&#12289;&#25991;&#26723;&#35299;&#26512;&#22120;&#65292;&#32467;&#26524;&#20197;&#24102;&#26469;&#28304;&#30340;&#28040;&#24687; part &#21152;&#20837;&#19978;&#19979;&#25991;&#12290;</li>
-<li>&#33509;&#35831;&#27714;&#35302;&#21457;&#39044;&#22788;&#29702;&#24037;&#20855;&#65292;&#24314;&#31435;&#23376;&#20219;&#21153;&#21450; deadline&#65307;&#24037;&#20855;&#32467;&#26524;&#21487;&#33021;&#20877;&#27425;&#36827;&#20837;&#27169;&#22411;&#24418;&#25104;&#22810;&#36718;&#20869;&#37096;&#35843;&#29992;&#12290;</li>
-<li>&#26681;&#25454; model revision &#36873;&#25321; Chat Template&#65292;&#23558; role/content/tool/channel &#24207;&#21015;&#25104;&#25511;&#21046; token &#26684;&#24335;&#12290;</li>
-<li>&#24314;&#31435; execution plan&#65306;model&#12289;tokenizer/template&#12289;adapter/LoRA&#12289;sampling&#12289;max output&#12289;&#20248;&#20808;&#32423;&#12289;stream&#12289;deadline&#12289;&#21306;&#22495;&#19982;&#23433;&#20840;&#31574;&#30053;&#12290;</li>
+<li>读取会话历史和摘要，处理多标签页并发、重复 turn、消息排序与分支状态。</li>
+<li>计算输入预算：system prompt、历史、工具定义、RAG、媒体展开和预留输出 token 的总和。</li>
+<li>超预算时依策略裁剪旧 turn、摘要、缩短检索片段或拒绝；必须保留 tool call/result 配对结构。</li>
+<li>注入 system/developer policy、组织安全策略、语言/格式约束和模型特定参数。</li>
+<li>若有搜索/RAG，先调用检索器、重排器、文档解析器，结果以带来源的消息 part 加入上下文。</li>
+<li>若请求触发预处理工具，建立子任务及 deadline；工具结果可能再次进入模型形成多轮内部调用。</li>
+<li>根据 model revision 选择 Chat Template，将 role/content/tool/channel 序列成控制 token 格式。</li>
+<li>建立 execution plan：model、tokenizer/template、adapter/LoRA、sampling、max output、优先级、stream、deadline、区域与安全策略。</li>
 </ol>
-<h3>D. &#35831;&#27714;&#27744;&#12289;&#25490;&#24207;&#12289;&#22810;&#29992;&#25143;&#21512;&#25209;&#19982;&#36164;&#28304;&#20934;&#20837;</h3>
+<h3>D. 请求池、排序、多用户合批与资源准入</h3>
 <ol start="23">
-<li>execution plan &#36716;&#25104; engine request&#65292;&#36827;&#20837;&#23545;&#24212;&#27169;&#22411;/tenant &#35831;&#27714;&#27744;&#65307;&#35760;&#24405; enqueue &#26102;&#38388;&#12289;&#39044;&#20272; prompt/output &#38271;&#24230;&#21644;&#21462;&#28040;&#21477;&#26564;&#12290;</li>
-<li>Scheduler &#20381;&#25454; FIFO/&#20248;&#20808;&#32423;/deadline/SLO/&#20272;&#35745;&#25104;&#26412;/&#21069;&#32512;&#20146;&#21644;&#25490;&#24207;&#65307;&#24517;&#39035;&#20570; aging &#38450;&#27490;&#38271;&#35831;&#27714;&#39269;&#39295;&#12290;</li>
-<li>&#36335;&#30001;&#21040; worker pool&#65306;&#32771;&#34385;&#26435;&#37325;&#26159;&#21542;&#39547;&#30041;&#12289;GPU &#20581;&#24247;&#12289;KV &#21487;&#29992; blocks&#12289;prefix cache locality&#12289;TP/PP &#25299;&#25169;&#12289;&#38431;&#21015;&#38271;&#24230;&#12290;</li>
-<li>Admission control &#39044;&#20272; prompt KV + &#36755;&#20986;&#22686;&#38271;&#19978;&#30028; + workspace/&#36890;&#20449; buffer + &#23433;&#20840;&#27700;&#20301;&#65307;&#19981;&#28385;&#36275;&#23601;&#31561;&#24453;&#12289;&#25298;&#32477;&#25110;&#25250;&#21344;&#12290;</li>
-<li>batch planner &#36873;&#25321;&#20860;&#23481;&#35831;&#27714;&#65306;&#21516;&#27169;&#22411;/&#26435;&#37325;/dtype/adapter/backend&#65292;&#28385;&#36275; token budget&#12289;sequence count &#21644;&#24310;&#36831;&#30446;&#26631;&#12290;</li>
-<li>&#36830;&#32493;&#25209;&#22788;&#29702;&#22312; iteration &#36793;&#30028;&#37325;&#32452; batch&#65306;&#32467;&#26463;&#30340;&#29992;&#25143;&#36864;&#20986;&#65292;&#31561;&#24453;&#32773;&#36827;&#20837;&#65307;&#35745;&#31639;&#21512;&#24182;&#19981;&#26159;&#25226;&#29992;&#25143;&#25991;&#26412;&#25340;&#25104;&#21516;&#19968; prompt&#12290;</li>
-<li>&#27599;&#20010;&#29992;&#25143;&#25317;&#26377;&#29420;&#31435; sequence_id&#12289;position&#12289;KV block table&#12289;&#38543;&#26426;&#29366;&#24577;&#12289;&#20572;&#27490;&#26465;&#20214;&#21644;&#36755;&#20986;&#38431;&#21015;&#65307;sequence_id &#26159;&#21512;&#25209;&#21518;&#32467;&#26524;&#35299;&#22797;&#29992;&#30340;&#20027;&#38190;&#12290;</li>
-<li>&#38271; prompt &#21487; chunked prefill&#65307;decode-maximal schedule &#20026;&#26032; prompt &#20998;&#22359;&#21516;&#26102;&#32473;&#27963;&#36291; decode &#30041;&#27493;&#36827;&#36164;&#28304;&#12290;</li>
+<li>execution plan 转成 engine request，进入对应模型/tenant 请求池；记录 enqueue 时间、预估 prompt/output 长度和取消句柄。</li>
+<li>Scheduler 依据 FIFO/优先级/deadline/SLO/估计成本/前缀亲和排序；必须做 aging 防止长请求饥饿。</li>
+<li>路由到 worker pool：考虑权重是否驻留、GPU 健康、KV 可用 blocks、prefix cache locality、TP/PP 拓扑、队列长度。</li>
+<li>Admission control 预估 prompt KV + 输出增长上界 + workspace/通信 buffer + 安全水位；不满足就等待、拒绝或抢占。</li>
+<li>batch planner 选择兼容请求：同模型/权重/dtype/adapter/backend，满足 token budget、sequence count 和延迟目标。</li>
+<li>连续批处理在 iteration 边界重组 batch：结束的用户退出，等待者进入；计算合并不是把用户文本拼成同一 prompt。</li>
+<li>每个用户拥有独立 sequence_id、position、KV block table、随机状态、停止条件和输出队列；sequence_id 是合批后结果解复用的主键。</li>
+<li>长 prompt 可 chunked prefill；decode-maximal schedule 为新 prompt 分块同时给活跃 decode 留步进资源。</li>
 </ol>
-<h3>E. Tokenize&#12289;&#23186;&#20307;&#22788;&#29702;&#19982; Prefill</h3>
+<h3>E. Tokenize、媒体处理与 Prefill</h3>
 <ol start="31">
-<li>Tokenizer &#23545;&#27169;&#26495;&#32467;&#26524;&#24212;&#29992;&#27169;&#22411;&#35789;&#34920;&#24471;&#21040; input_ids&#65307;&#29983;&#25104; position IDs&#12289;attention metadata&#12289;&#29305;&#27530; token &#26631;&#35760;&#21644;&#30495;&#23454; token &#25968;&#12290;</li>
-<li>&#22810;&#27169;&#24577; processor resize/crop/patchify &#22270;&#29255;&#65292;&#25277;&#35270;&#39057;&#24103;&#65292;&#35299;&#30721;&#38899;&#39057;&#29305;&#24449;&#65307;&#29983;&#25104; tensor shape &#21644;&#27169;&#24577;&#20301;&#32622;&#26144;&#23556;&#12290;</li>
-<li>&#26816;&#26597;&#21069;&#32512;&#32531;&#23384;&#65306;&#21305;&#37197;&#31934;&#30830; token IDs &#19982;&#27169;&#22411;/&#27169;&#26495;/adapter/&#20301;&#32622;&#31574;&#30053;&#38190;&#65307;&#21629;&#20013;&#21017;&#22797;&#29992;&#21069;&#32512; KV&#65292;&#21482;&#35745;&#31639; suffix&#12290;</li>
-<li>&#26500;&#36896; packed/ragged batch&#65306;sequence lengths&#12289;slot mapping&#12289;block tables&#12289;mask&#12289;position offsets&#65307;&#25511;&#21046; padding &#28010;&#36153;&#12290;</li>
-<li>Prefill worker &#23558;&#36755;&#20837;&#24352;&#37327;&#36865; accelerator&#65307;&#27169;&#22411; embedding + &#20301;&#32622;&#32534;&#30721;&#24418;&#25104; hidden [B,S,H]&#12290;</li>
-<li>&#27599;&#23618;&#24402;&#19968;&#21270;&#21644; Q/K/V &#25237;&#24433;&#65307;&#22240;&#26524; Attention &#35745;&#31639;&#20840;&#37096; prompt &#20301;&#32622;&#65307;MLP/MoE &#26356;&#26032; hidden&#12290;</li>
-<li>FlashAttention &#31867; kernel &#20998;&#22359;&#22797;&#29992; SRAM&#65292;&#20197; online softmax &#20943;&#23569;&#23436;&#25972; S&times;S score &#30340; HBM IO&#12290;</li>
-<li>&#27599;&#23618; K/V &#20889;&#20837; KV blocks&#65307;block manager &#26356;&#26032; block table&#12289;&#24341;&#29992;&#19982;&#24050;&#29992;&#38271;&#24230;&#12290;</li>
-<li>&#21462;&#26368;&#21518; prompt &#20301;&#32622; hidden&#65292;&#32463; LM head &#24471;&#21040;&#39318;&#27493; logits [B,V]&#12290;</li>
-<li>logits processor/warper &#25191;&#34892; grammar&#12289;&#31105;&#35789;&#12289;&#24809;&#32602;&#12289;temperature/top-k/top-p&#65292;&#20877;&#37319;&#26679;&#31532;&#19968;&#26522; token ID&#12290;</li>
+<li>Tokenizer 对模板结果应用模型词表得到 input_ids；生成 position IDs、attention metadata、特殊 token 标记和真实 token 数。</li>
+<li>多模态 processor resize/crop/patchify 图片，抽视频帧，解码音频特征；生成 tensor shape 和模态位置映射。</li>
+<li>检查前缀缓存：匹配精确 token IDs 与模型/模板/adapter/位置策略键；命中则复用前缀 KV，只计算 suffix。</li>
+<li>构造 packed/ragged batch：sequence lengths、slot mapping、block tables、mask、position offsets；控制 padding 浪费。</li>
+<li>Prefill worker 将输入张量送 accelerator；模型 embedding + 位置编码形成 hidden [B,S,H]。</li>
+<li>每层归一化和 Q/K/V 投影；因果 Attention 计算全部 prompt 位置；MLP/MoE 更新 hidden。</li>
+<li>FlashAttention 类 kernel 分块复用 SRAM，以 online softmax 减少完整 S×S score 的 HBM IO。</li>
+<li>每层 K/V 写入 KV blocks；block manager 更新 block table、引用与已用长度。</li>
+<li>取最后 prompt 位置 hidden，经 LM head 得到首步 logits [B,V]。</li>
+<li>logits processor/warper 执行 grammar、禁词、惩罚、temperature/top-k/top-p，再采样第一枚 token ID。</li>
 </ol>
-<h3>F. Decode&#12289;&#33258;&#22238;&#24402;&#24490;&#29615;&#19982;&#32467;&#26524;&#35299;&#22797;&#29992;</h3>
+<h3>F. Decode、自回归循环与结果解复用</h3>
 <ol start="41">
-<li>&#25226;&#26032; ID &#36861;&#21152;&#21040;&#35813; sequence&#65307;position &#21069;&#36827;&#65292;&#24517;&#35201;&#26102;&#20998;&#37197;&#26032; KV block&#12290;</li>
-<li>&#27599;&#20010;&#27963;&#36291; sequence &#25552;&#20379;&#30701; query&#65288;&#24120;&#20026;&#38271;&#24230; 1&#65289;&#65307;Attention &#20174;&#33258;&#24049;&#30340;&#21382;&#21490; K/V &#35835;&#21462;&#65292;&#24182;&#36861;&#21152;&#24403;&#21069;&#23618; K/V&#12290;</li>
-<li>&#25191;&#34892;&#27599;&#23618; MLP/MoE&#65307;Tensor Parallel &#20570; collective&#65292;Pipeline Parallel &#20256; activation&#65292;Expert Parallel dispatch/combine&#12290;</li>
-<li>LM head &#29983;&#25104; logits&#65307;&#37319;&#26679;&#22120;&#25191;&#34892;&#21516;&#19968;&#21442;&#25968;&#31574;&#30053;&#12290;seed&#12289;batch &#24418;&#29366;&#21644;&#28014;&#28857;&#35268;&#32422;&#24433;&#21709;&#21487;&#37325;&#22797;&#24615;&#12290;</li>
-<li>&#26816;&#27979; EOS&#12289;&#19987;&#23646; stop&#12289;&#36328; token stop string&#12289;max_new_tokens&#12289;&#24037;&#20855;&#20132;&#25509;&#12289;&#23433;&#20840;&#25298;&#32477;&#21644;&#21462;&#28040;&#12290;</li>
-<li>batch &#36755;&#20986;&#24352;&#37327;&#25353; slot/sequence_id scatter &#22238;&#29420;&#31435;&#35831;&#27714;&#29366;&#24577;&#65307;&#19981;&#33021;&#25353; batch &#30340;&#24403;&#21069;&#20301;&#32622;&#25110;&#21040;&#36798;&#39034;&#24207;&#29468;&#29992;&#25143;&#24402;&#23646;&#12290;</li>
-<li>&#27599;&#20010; sequence &#29420;&#31435;&#26356;&#26032; token buffer&#12289;usage&#12289;finish reason &#21644;&#36830;&#25509;&#38431;&#21015;&#65307;&#24050;&#32467;&#26463;/&#21462;&#28040;&#24207;&#21015;&#37322;&#25918; KV refcount&#12290;</li>
-<li>Scheduler &#37325;&#26032;&#22635;&#20805;&#31354;&#27133;&#65292;&#32487;&#32493;&#36845;&#20195;&#65292;&#30452;&#21040;&#25152;&#26377; sequence &#36827;&#20837;&#32456;&#24577;&#12290;</li>
+<li>把新 ID 追加到该 sequence；position 前进，必要时分配新 KV block。</li>
+<li>每个活跃 sequence 提供短 query（常为长度 1）；Attention 从自己的历史 K/V 读取，并追加当前层 K/V。</li>
+<li>执行每层 MLP/MoE；Tensor Parallel 做 collective，Pipeline Parallel 传 activation，Expert Parallel dispatch/combine。</li>
+<li>LM head 生成 logits；采样器执行同一参数策略。seed、batch 形状和浮点规约影响可重复性。</li>
+<li>检测 EOS、专属 stop、跨 token stop string、max_new_tokens、工具交接、安全拒绝和取消。</li>
+<li>batch 输出张量按 slot/sequence_id scatter 回独立请求状态；不能按 batch 的当前位置或到达顺序猜用户归属。</li>
+<li>每个 sequence 独立更新 token buffer、usage、finish reason 和连接队列；已结束/取消序列释放 KV refcount。</li>
+<li>Scheduler 重新填充空槽，继续迭代，直到所有 sequence 进入终态。</li>
 </ol>
-<h3>G. &#27969;&#24335;&#20256;&#36755;&#21644;&#29992;&#25143;&#30028;&#38754;</h3>
+<h3>G. 流式传输和用户界面</h3>
 <ol start="49">
-<li>Detokenizer &#23558; ID &#22686;&#37327;&#35299;&#30721;&#25104;&#25991;&#26412;&#65307;&#20026;&#20102;&#36991;&#20813;&#25130;&#26029; UTF-8/&#23376;&#35789;&#65292;&#21487;&#33021;&#26242;&#23384;&#26411;&#23614;&#26410;&#23436;&#25972;&#29255;&#27573;&#12290;</li>
-<li>&#20107;&#20214;&#36866;&#37197;&#22120;&#25353; request/connection &#23558; delta&#12289;tool event&#12289;usage&#12289;finish reason&#12289;&#38169;&#35823;&#32534;&#30721;&#20026; SSE &#25110; WebSocket message&#12290;</li>
-<li>&#32593;&#20851;&#20026;&#27599;&#26465;&#29992;&#25143;&#36830;&#25509;&#29420;&#31435;&#36716;&#21457;&#65307;SSE headers&#12289;heartbeat&#12289;idle timeout&#12289;buffering/&#21387;&#32553;&#31574;&#30053;&#24433;&#21709;&#29992;&#25143;&#39318;&#23383;&#12290;</li>
-<li>&#27983;&#35272;&#22120; ReadableStream &#24471;&#20219;&#24847; bytes&#65307;&#22686;&#37327; UTF-8 decoder &#36328; chunk &#20445;&#25345;&#29366;&#24577;&#12290;</li>
-<li>SSE parser &#25353;&#31354;&#34892;&#37325;&#32452; event&#65292;&#22788;&#29702;&#22810; data &#34892;&#12289;&#27880;&#37322;&#12289;&#38169;&#35823;&#12289;done &#21644;&#26410;&#23436;&#25104; remainder&#12290;</li>
-<li>&#24212;&#29992;&#25353; turn_id/request_id &#26356;&#26032;&#27491;&#30830;&#30340; assistant message&#65307;&#21512;&#24182;&#30701;&#31383;&#21475; delta &#36991;&#20813;&#27599; token &#37325;&#32472;&#25972;&#26869;&#39029;&#38754;&#12290;</li>
-<li>Markdown renderer &#22788;&#29702;&#26410;&#38381;&#21512;&#20195;&#30721;&#22260;&#26639;/&#34920;&#26684;&#65307;&#27169;&#22411;&#36755;&#20986;&#19981;&#24471;&#30452;&#25509;&#20316;&#20026;&#21487;&#20449; HTML &#27880;&#20837;&#12290;</li>
-<li>&#27983;&#35272;&#22120; layout/paint &#24418;&#25104;&#39318;&#20010;&#21487;&#35265;&#23383;&#31526;&#65307;&#35760;&#24405; first byte&#12289;first event&#12289;first visible char&#12289;first paint&#12289;&#23436;&#25104;&#26102;&#38388;&#12290;</li>
-<li>&#26381;&#21153;&#31471;&#23436;&#25104;&#20250;&#35805;&#25345;&#20037;&#21270;&#12289;&#35745;&#36153;/usage &#27719;&#24635;&#12289;&#24037;&#20855;&#20219;&#21153;&#28165;&#29702;&#12289;sequence &#19982; KV &#22238;&#25910;&#65307;&#32456;&#24577;&#20107;&#20214;&#24212;&#24130;&#31561;&#12290;</li>
+<li>Detokenizer 将 ID 增量解码成文本；为了避免截断 UTF-8/子词，可能暂存末尾未完整片段。</li>
+<li>事件适配器按 request/connection 将 delta、tool event、usage、finish reason、错误编码为 SSE 或 WebSocket message。</li>
+<li>网关为每条用户连接独立转发；SSE headers、heartbeat、idle timeout、buffering/压缩策略影响用户首字。</li>
+<li>浏览器 ReadableStream 得任意 bytes；增量 UTF-8 decoder 跨 chunk 保持状态。</li>
+<li>SSE parser 按空行重组 event，处理多 data 行、注释、错误、done 和未完成 remainder。</li>
+<li>应用按 turn_id/request_id 更新正确的 assistant message；合并短窗口 delta 避免每 token 重绘整棵页面。</li>
+<li>Markdown renderer 处理未闭合代码围栏/表格；模型输出不得直接作为可信 HTML 注入。</li>
+<li>浏览器 layout/paint 形成首个可见字符；记录 first byte、first event、first visible char、first paint、完成时间。</li>
+<li>服务端完成会话持久化、计费/usage 汇总、工具任务清理、sequence 与 KV 回收；终态事件应幂等。</li>
 </ol>
 <div class="warn">
-<b>&#26356;&#27491;&#19968;&#20010;&#24120;&#35265;&#28151;&#28102;&#65306;</b>Web &#39029;&#38754;&#36890;&#24120;&#19981;&#20250;&#30452;&#25509;&#35843;&#29992; GPU&#65292;&#20063;&#19981;&#19968;&#23450;&#30001;&#21069;&#31471;&#30452;&#25509;&#35843;&#29992;&#24213;&#23618;&#27169;&#22411; API&#12290;&#29992;&#25143;&#35843;&#29992;&#30340;&#26159;&#20135;&#21697; API&#65307;&#20844;&#21496;&#20869;&#37096;&#20877;&#30001;&#32593;&#20851;&#12289;&#32534;&#25490;&#22120;&#21644;&#25512;&#29702;&#26381;&#21153;&#20915;&#23450;&#26159;&#21542;&#35843;&#29992;&#33258;&#26377;&#27169;&#22411;&#12289;&#31532;&#19977;&#26041;&#27169;&#22411; API &#25110;&#20004;&#32773;&#28151;&#21512;&#12290;&#33509;&#20869;&#37096;&#36208;&#31532;&#19977;&#26041; API&#65292;&#31532;&#19977;&#26041;&#26381;&#21153;&#20250;&#20877;&#26377;&#33258;&#24049;&#30340;&#32593;&#20851;&#12289;&#38431;&#21015;&#21644;&#25512;&#29702;&#24341;&#25806;&#65292;&#24418;&#25104;&#23884;&#22871;&#35843;&#29992;&#38142;&#12290;</div></section>
-<section id="batch"><h2>3. &#35831;&#27714;&#27744;&#12289;&#25490;&#24207;&#19982;&ldquo;&#22810;&#29992;&#25143;&#35831;&#27714;&#21512;&#24182;&rdquo;&#30340;&#31934;&#30830;&#21547;&#20041;</h2>
-<p>&#22810;&#29992;&#25143;&#21512;&#24182;&#36890;&#24120;&#26159; <b>&#35745;&#31639;&#25209;&#22788;&#29702;</b>&#65306;&#21516;&#19968;&#27425; forward kernel &#23545;&#22810;&#20010;&#20114;&#30456;&#29420;&#31435;&#30340; sequence &#24182;&#34892;&#35745;&#31639;&#12290;&#23427;&#19981;&#26159;&#25226; A &#29992;&#25143;&#21644; B &#29992;&#25143;&#30340; prompt &#20018;&#25509;&#20026;&#19968;&#27573;&#20849;&#20139;&#19978;&#19979;&#25991;&#12290;&#36793;&#30028;&#30001; sequence_id&#12289;position&#12289;attention mask&#12289;KV block table &#21644;&#36755;&#20986; scatter &#20445;&#35777;&#12290;</p>
-<div class="table"><table>
+<b>更正一个常见混淆：</b>Web 页面通常不会直接调用 GPU，也不一定由前端直接调用底层模型 API。用户调用的是产品 API；公司内部再由网关、编排器和推理服务决定是否调用自有模型、第三方模型 API 或两者混合。若内部走第三方 API，第三方服务会再有自己的网关、队列和推理引擎，形成嵌套调用链。</div>
+    </section>
+
+    <section id="batch">
+      <h2><span class="sec-num">03</span>请求池、排序与“多用户请求合并”的精确含义</h2>
+      <p>多用户合并通常是 <b>计算批处理</b>：同一次 forward kernel 对多个互相独立的 sequence 并行计算。它不是把 A 用户和 B 用户的 prompt 串接为一段共享上下文。边界由 sequence_id、position、attention mask、KV block table 和输出 scatter 保证。</p>
+<div class="wrap"><table>
 <tr>
-<th>&#26426;&#21046;</th>
-<th>&#35843;&#24230;&#21547;&#20041;</th>
-<th>&#25910;&#30410;</th>
-<th>&#39118;&#38505;/&#25252;&#26639;</th>
+<th>机制</th>
+<th>调度含义</th>
+<th>收益</th>
+<th>风险/护栏</th>
 </tr>
 <tr>
 <td>FIFO</td>
-<td>&#25353;&#21040;&#36798;&#39034;&#24207;&#26381;&#21153;</td>
-<td>&#31616;&#21333;&#12289;&#20844;&#24179;&#24615;&#23481;&#26131;&#35299;&#37322;</td>
-<td>&#38271;&#35831;&#27714;&#38431;&#22836;&#38459;&#22622;</td>
+<td>按到达顺序服务</td>
+<td>简单、公平性容易解释</td>
+<td>长请求队头阻塞</td>
 </tr>
 <tr>
-<td>&#20248;&#20808;&#32423; + aging</td>
-<td>SLA/&#20132;&#20114;&#35831;&#27714;&#20248;&#20808;&#65292;&#31561;&#24453;&#20037;&#21017;&#36880;&#27493;&#21319;&#26435;</td>
-<td>&#25511;&#21046;&#20132;&#20114;&#23614;&#24310;&#36831;</td>
-<td>&#20248;&#20808;&#32423;&#28389;&#29992;&#12289;&#26435;&#37325;&#37197;&#32622;&#38169;&#35823;</td>
+<td>优先级 + aging</td>
+<td>SLA/交互请求优先，等待久则逐步升权</td>
+<td>控制交互尾延迟</td>
+<td>优先级滥用、权重配置错误</td>
 </tr>
 <tr>
-<td>&#38271;&#24230;&#24863;&#30693;</td>
-<td>&#25353; prompt/output &#39044;&#35745;&#25104;&#26412;&#25490;&#24067;</td>
-<td>&#25552;&#39640; batch packing &#25928;&#29575;</td>
-<td>&#20272;&#35745;&#38169;&#35823;&#12289;&#38271;&#24207;&#21015;&#39269;&#39295;</td>
+<td>长度感知</td>
+<td>按 prompt/output 预计成本排布</td>
+<td>提高 batch packing 效率</td>
+<td>估计错误、长序列饥饿</td>
 </tr>
 <tr>
 <td>Continuous batching</td>
-<td>&#27599;&#27425; iteration &#26356;&#26032;&#27963;&#36291;&#38598;</td>
-<td>&#20943;&#23569;&#31354;&#27133;&#19982;&#38745;&#24577; batch &#25302;&#23614;</td>
-<td>&#21160;&#24577; shape&#12289;&#35843;&#24230;&#24320;&#38144;&#12289;ITL &#25238;&#21160;</td>
+<td>每次 iteration 更新活跃集</td>
+<td>减少空槽与静态 batch 拖尾</td>
+<td>动态 shape、调度开销、ITL 抖动</td>
 </tr>
 <tr>
 <td>Chunked prefill</td>
-<td>prompt &#20998;&#22359;&#25554;&#20837; decode batch</td>
-<td>&#25233;&#21046;&#38271; prefill &#38459;&#22622;</td>
-<td>chunk &#36807;&#23567;/&#22823;&#21508;&#26377;&#20195;&#20215;</td>
+<td>prompt 分块插入 decode batch</td>
+<td>抑制长 prefill 阻塞</td>
+<td>chunk 过小/大各有代价</td>
 </tr>
 <tr>
 <td>Prefix-aware placement</td>
-<td>&#20248;&#20808;&#36335;&#30001;&#21040;&#25345;&#26377;&#20844;&#20849; KV &#30340; worker</td>
-<td>&#23569;&#20570;&#37325;&#22797; prefill</td>
-<td>&#28909;&#28857;&#21103;&#26412;&#12289;&#36127;&#36733;&#19981;&#22343;&#21644;&#38548;&#31163;&#38382;&#39064;</td>
+<td>优先路由到持有公共 KV 的 worker</td>
+<td>少做重复 prefill</td>
+<td>热点副本、负载不均和隔离问题</td>
 </tr>
 </table></div>
-<p>&#35843;&#24230;&#22120;&#32852;&#21512;&#32422;&#26463;&#36890;&#24120;&#21253;&#25324; max_num_seqs&#12289;token budget&#12289;KV block budget&#12289;&#27599;&#31199;&#25143;&#24182;&#21457;&#12289;deadline&#12289;&#30446;&#26631; TPOT&#12289;prefill chunk&#12289;&#20248;&#20808;&#32423;&#21644; worker &#20581;&#24247;&#12290;&#29992;&ldquo;&#24179;&#22343; GPU &#21033;&#29992;&#29575;&rdquo;&#26080;&#27861;&#21028;&#26029; request pool &#26159;&#21542;&#20581;&#24247;&#65292;&#24212;&#32852;&#21512;&#30475; queue age&#12289;&#25490;&#38431;&#20998;&#20301;&#25968;&#12289;KV &#39640;&#27700;&#20301;&#12289;batch occupancy&#12289;ITL &#21644;&#25298;&#32477;&#29575;&#12290;</p></section>
-<section id="engine"><h2>4. &#25512;&#29702;&#24341;&#25806;&#20869;&#37096;&#65306;Prefill/Decode&#12289;KV &#19982; GPU &#20869;&#23384;</h2>
-<p>&#36755;&#20837; token IDs &#32463; embedding &#21040; [B,S,H]&#12290;&#27599; Transformer &#23618;&#23545; Q/K/V &#20570; scaled dot-product causal attention&#65292;&#28982;&#21518;&#36807;&#27531;&#24046;&#21644; MLP/MoE&#65307;Prefill &#21516;&#26102;&#22788;&#29702; S &#20010;&#20301;&#32622;&#24182;&#24314;&#31435; K/V&#65292;Decode &#27599;&#36718;&#22788;&#29702;&#26032;&#20301;&#32622;&#24182;&#35835;&#21462;&#21382;&#21490;&#29366;&#24577;&#12290;</p>
-<div class="formula">Attention(Q,K,V)=softmax(QK&#7488;/&radic;d&#8342; + causal mask)V</div>
-<p>KV &#31895;&#30053;&#23383;&#33410;&#37327;&#65306;<code>2 &times; layers &times; active sequences &times; context tokens &times; kv_heads &times; head_dim &times; bytes/element</code>&#12290;GQA/MQA &#20943;&#23569; kv_heads&#65307;PagedAttention &#36890;&#36807; block table &#23558;&#36923;&#36753;&#24207;&#21015;&#26144;&#23556;&#21040;&#29289;&#29702; blocks&#65292;&#20943;&#23569;&#22806;&#30862;&#29255;&#24182;&#25903;&#25345;&#20849;&#20139;&#65307;RadixAttention &#22312;&#21069;&#32512;&#26641;&#20013;&#21305;&#37197;&#22797;&#29992;&#36335;&#24452;&#12290;&#21629;&#20013;&#35201;&#39564;&#35777;&#23454;&#38469;&#36339;&#36807;&#30340; token/FLOPs&#65292;&#32780;&#38750;&#21482;&#30475; hit count&#12290;</p>
-<p>FlashAttention &#20351;&#29992; SRAM tiling &#21644; online softmax&#65292;&#38477;&#20302;&#23558; S&sup2; score &#20889;&#22238; HBM &#30340; IO&#65307;FlashAttention-2 &#25913;&#21892;&#24182;&#34892;&#20219;&#21153;&#21010;&#20998;&#65307;FlashInfer &#38754;&#21521;&#21160;&#24577;&#38271;&#24230;/paged KV&#12290;Triton fused softmax &#23637;&#31034;&#34701;&#21512;&#20869;&#23384;&#35835;&#20889;&#65292;CUDA &#20869;&#23384;&#23618;&#27425;&#35828;&#26126; tile &#22914;&#20309;&#33853;&#21040;&#23492;&#23384;&#22120;/shared/HBM&#12290;</p>
-<p>&#37327;&#21270;&#25913;&#21464;&#26435;&#37325;/&#28608;&#27963;&#30340;&#25968;&#20540;&#34920;&#31034;&#65306;LLM.int8 &#22788;&#29702;&#31163;&#32676;&#32500;&#24230;&#65292;GPTQ &#36817;&#20284;&#20108;&#38454;&#35823;&#24046;&#34917;&#20607;&#65292;SmoothQuant &#32553;&#25918;&#36801;&#31227; activation outlier&#65292;AWQ &#20445;&#25252;&#37325;&#35201;&#26435;&#37325;&#36890;&#36947;&#12290;&#21482;&#26377; kernel &#25903;&#25345;&#35813;&#26684;&#24335;&#26102;&#27169;&#22411;&#25991;&#20214;&#21464;&#23567;&#25165;&#21487;&#33021;&#36716;&#25104;&#36895;&#24230;&#25552;&#21319;&#12290;</p>
-<p>&#22810; GPU &#19978; TP/PP/DP/EP &#30340;&#20999;&#20998;&#12289;NCCL collective &#21644;&#32593;&#32476;&#25299;&#25169;&#20849;&#21516;&#20915;&#23450;&#25928;&#29575;&#12290;Decode &#36890;&#24120;&#27604; Prefill &#26356;&#25935;&#24863;&#20110;&#26435;&#37325;/KV &#24102;&#23485;&#19982;&#21516;&#27493;&#24310;&#36831;&#12290;Paged KV&#12289;batch shape&#12289;attention backend&#12289;&#27169;&#22411;&#24182;&#34892;&#19981;&#33021;&#29420;&#31435;&#35843;&#20248;&#12290;</p></section>
-<section id="stream"><h2>5. &#27969;&#24335;&#36755;&#20986;&#20013;&#21508;&#23618;&#30340;&#20107;&#20214;&#36793;&#30028;</h2>
-<figure><svg viewBox="0 0 1120 250" role="img" aria-labelledby="st stD"><title id="st">token &#21040; UI &#30340;&#23618;&#27425;&#36793;&#30028;&#22270;</title>
-<desc id="stD">token ID&#21040;&#35299;&#30721;&#29255;&#27573;&#12289;SSE event&#12289;HTTP bytes&#12289;ReadableStream chunks&#12289;parser event&#12289;UI state&#21644;&#32472;&#21046;&#65292;&#36880;&#32423;&#36716;&#25442;&#19988;&#36793;&#30028;&#19981;&#23545;&#40784;&#12290;</desc><defs><marker id="sa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#176b96"></path></marker></defs><g fill="#edf5f9" stroke="#28799a" stroke-width="2"><rect x="15" y="60" width="130" height="64" rx="8"></rect><rect x="155" y="60" width="130" height="64" rx="8"></rect><rect x="295" y="60" width="130" height="64" rx="8"></rect><rect x="435" y="60" width="130" height="64" rx="8"></rect><rect x="575" y="60" width="130" height="64" rx="8"></rect><rect x="715" y="60" width="130" height="64" rx="8"></rect><rect x="855" y="60" width="130" height="64" rx="8"></rect><rect x="995" y="60" width="110" height="64" rx="8"></rect></g><g text-anchor="middle" font-size="12"><text x="80" y="86">token ID</text><text x="80" y="106">&#25972;&#25968;</text><text x="220" y="86">detokenize</text><text x="220" y="106">&#25991;&#26412;&#29255;&#27573;</text><text x="360" y="86">SSE event</text><text x="360" y="106">data + &#31354;&#34892;</text><text x="500" y="86">HTTP bytes</text><text x="500" y="106">&#20219;&#24847;&#24103;&#20999;&#20998;</text><text x="640" y="86">read chunk</text><text x="640" y="106">0/1/N events</text><text x="780" y="86">event parser</text><text x="780" y="106">&#23436;&#25972;&#35821;&#20041;&#20107;&#20214;</text><text x="920" y="86">UI state</text><text x="920" y="106">&#28040;&#24687;&#22686;&#37327;</text><text x="1050" y="86">paint</text><text x="1050" y="106">&#21487;&#35265;&#20687;&#32032;</text></g><g stroke="#176b96" stroke-width="2" fill="none" marker-end="url(#sa)"><path d="M145 92H150"></path><path d="M285 92H290"></path><path d="M425 92H430"></path><path d="M565 92H570"></path><path d="M705 92H710"></path><path d="M845 92H850"></path><path d="M985 92H990"></path></g><rect x="140" y="160" width="390" height="55" rx="8" fill="#fff4df" stroke="#ad741c"></rect><text x="335" y="183" text-anchor="middle" font-size="12">UTF-8 &#22810;&#23383;&#33410;&#23383;&#31526;&#21487;&#33021;&#36328; token/byte chunk</text><text x="335" y="202" text-anchor="middle" font-size="12">decoder &#24517;&#39035;&#20445;&#30041;&#29366;&#24577;&#65292;&#19981;&#35201;&#36880;&#22359;&#29420;&#31435;&#35299;&#30721;</text><rect x="610" y="160" width="390" height="55" rx="8" fill="#f3eff8" stroke="#76599b"></rect><text x="805" y="183" text-anchor="middle" font-size="12">&#19968;&#27425; read &#19981;&#26159;&#19968;&#20010; SSE event</text><text x="805" y="202" text-anchor="middle" font-size="12">parser &#20445;&#30041; remainder&#65292;&#25353;&#31354;&#34892; dispatch</text></svg><figcaption>&#22270; 2&#12290;token&#12289;&#25991;&#23383;&#12289;&#20107;&#20214;&#21644;&#32593;&#32476;&#35835;&#21462;&#26159;&#19981;&#21516;&#30340; framing &#23618;&#65307;&#20195;&#30721;&#24517;&#39035;&#36880;&#23618;&#35299;&#26512;&#65292;&#19981;&#33021;&#25353;&#32593;&#32476;&#20998;&#22359;&#30452;&#25509;&#36861;&#21152;&#25991;&#26412;&#12290;</figcaption></figure><p>SSE &#35268;&#33539;&#23450;&#20041; UTF-8&#12289;data/event/id &#34892;&#21644;&#31354;&#34892;&#32467;&#26463;&#65307;HTTP/2&#12289;HTTP/3 &#30340; frame/stream &#20301;&#20110;&#26356;&#20302;&#23618;&#12290;ReadableStream &#26377;&#32972;&#21387;&#38431;&#21015;&#65307;&#29992;&#25143;&#24930;&#35835;&#26102;&#19978;&#28216;&#35201;&#38480;&#32531;&#20914;&#25110;&#21462;&#28040;&#12290;CommonMark/DOM &#20915;&#23450;&#26368;&#32456;&#25991;&#26412;&#22914;&#20309;&#23433;&#20840;&#22320;&#22686;&#37327;&#28210;&#26579;&#12290;OpenTelemetry &#24212;&#20998;&#21035;&#26631;&#35760; server token&#12289;first flush&#12289;client first byte&#12289;event parse&#12289;first paint&#12290;</p></section>
-<section id="ops"><h2>6. &#26102;&#24310;&#12289;&#23481;&#37327;&#21644;&#25925;&#38556;&#25915;&#20851;&#38381;&#29615;</h2>
-<p>&#29992;&#25143;&#21487;&#35265; TTFT = &#32593;&#32476;&#19978;&#34892; + API/Gateway + &#32534;&#25490;/&#24037;&#20855; + &#25490;&#38431; + tokenizer/&#23186;&#20307; processor + prefill + &#39318; logits/sample + detokenizer/flush + &#20195;&#29702;/&#19979;&#34892; + browser decode/parse/render&#12290;&#26381;&#21153;&#31471; TTFT &#20165;&#26159;&#20854;&#20013;&#19968;&#20010;&#23376;&#21306;&#38388;&#12290;&#36755;&#20986; TPOT/ITL &#24212;&#21306;&#20998; server token &#38388;&#38548;&#19982; client-visible delta &#38388;&#38548;&#12290;</p>
-<div class="table"><table>
+<p>调度器联合约束通常包括 max_num_seqs、token budget、KV block budget、每租户并发、deadline、目标 TPOT、prefill chunk、优先级和 worker 健康。用“平均 GPU 利用率”无法判断 request pool 是否健康，应联合看 queue age、排队分位数、KV 高水位、batch occupancy、ITL 和拒绝率。</p>
+      
+<figure tabindex="0" aria-label="连续批处理与 PagedAttention Block Table 映射图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 280">
+    <defs><marker id="kvArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
+    <text class="t-bold" x="24" y="28">Iteration 级连续批处理 (Continuous Batching) 与 PagedAttention 物理块映射</text>
+
+    <!-- Left: Iteration Timeline -->
+    <rect class="zone" x="20" y="44" width="440" height="214" rx="10"/>
+    <text class="t-bold" x="240" y="66" text-anchor="middle">连续批处理调度（Iteration 边界重组）</text>
+    <text class="t-sm" x="36" y="96">Seq A (用户1)</text>
+    <rect class="box" x="130" y="80" width="90" height="24" rx="4"/><text class="t-sm" x="175" y="96" text-anchor="middle">Prefill</text>
+    <rect class="state" x="224" y="80" width="120" height="24" rx="4"/><text class="t-sm" x="284" y="96" text-anchor="middle">Decode → EOS 退出</text>
+
+    <text class="t-sm" x="36" y="138">Seq B (用户2)</text>
+    <rect class="box" x="130" y="122" width="50" height="24" rx="4"/><text class="t-sm" x="155" y="138" text-anchor="middle">Pre</text>
+    <rect class="state" x="184" y="122" width="240" height="24" rx="4"/><text class="t-sm" x="304" y="138" text-anchor="middle">Decode (持续生成中...)</text>
+
+    <text class="t-sm" x="36" y="180">Seq C (用户3)</text>
+    <rect class="reject" x="130" y="164" width="214" height="24" rx="4"/><text class="t-sm" x="237" y="180" text-anchor="middle">在请求池等待 (A 退出即补位)</text>
+    <rect class="box" x="348" y="164" width="76" height="24" rx="4"/><text class="t-sm" x="386" y="180" text-anchor="middle">立即接入</text>
+
+    <text class="t-sm" x="240" y="226" text-anchor="middle">↑ 隔离保证：各自持有独立 sequence_id、position 与 mask，绝不拼接上下文</text>
+
+    <!-- Right: PagedAttention -->
+    <rect class="zone" x="484" y="44" width="456" height="214" rx="10"/>
+    <text class="t-bold" x="712" y="66" text-anchor="middle">逻辑 KV 块 → 显存物理 KV Block Table</text>
+
+    <rect class="box" x="504" y="86" width="160" height="64" rx="6"/>
+    <text class="t-bold" x="584" y="110" text-anchor="middle">Seq A Block Table</text>
+    <text class="t-sm" x="584" y="132" text-anchor="middle">逻辑块 [0, 1] → 物理 [3, 7]</text>
+
+    <rect class="state" x="504" y="170" width="160" height="64" rx="6"/>
+    <text class="t-bold" x="584" y="194" text-anchor="middle">Seq B Block Table</text>
+    <text class="t-sm" x="584" y="216" text-anchor="middle">逻辑块 [0, 1] → 物理 [3, 1]</text>
+
+    <rect class="zone" x="714" y="86" width="206" height="148" rx="6"/>
+    <text class="t-bold" x="817" y="106" text-anchor="middle">GPU 显存物理块池</text>
+    <rect class="state" x="730" y="118" width="80" height="28" rx="4"/><text class="t-sm" x="770" y="136" text-anchor="middle">Block 3 (共享前缀)</text>
+    <rect class="box" x="824" y="118" width="80" height="28" rx="4"/><text class="t-sm" x="864" y="136" text-anchor="middle">Block 1 (B)</text>
+    <rect class="box" x="730" y="156" width="80" height="28" rx="4"/><text class="t-sm" x="770" y="174" text-anchor="middle">Block 7 (A)</text>
+    <rect class="reject" x="824" y="156" width="80" height="28" rx="4"/><text class="t-sm" x="864" y="174" text-anchor="middle">Free Block</text>
+    <text class="t-sm" x="817" y="218" text-anchor="middle">按需分页分配 · 零内部碎片</text>
+
+    <path class="edge" d="M664 118H726" marker-end="url(#kvArr)"/>
+    <path class="edge" d="M664 202L726 136" marker-end="url(#kvArr)"/>
+  </svg>
+  <figcaption>图 3　连续批处理消除静态 Batch 的长尾空等；PagedAttention 允许不同用户的 System Prompt 共享只读物理块（Copy-on-Write）。</figcaption>
+</figure>
+
+      <h3>调度与 Serving 论文的统一设计空间</h3>
+      <div class="wrap"><table><tr><th>技术</th><th>改变的对象</th><th>收益</th><th>新增约束</th></tr><tr><td>Orca</td><td>每轮活跃 sequence</td><td>完成退出、新请求加入，减少静态 batch 拖尾</td><td>动态 shape、公平、iteration 开销</td></tr><tr><td>vLLM/PagedAttention</td><td>逻辑 token→物理 KV block</td><td>减少碎片、共享和动态增长</td><td>block 粒度、引用、COW、allocator</td></tr><tr><td>SARATHI/Sarathi-Serve</td><td>Prefill chunk 与 Decode iteration</td><td>减少长 prompt 阻塞</td><td>chunk 大小、TTFT/ITL 权衡</td></tr><tr><td>SGLang/Preble</td><td>前缀树与 worker locality</td><td>减少重复 Prefill</td><td>热点、隔离、负载不均</td></tr><tr><td>DistServe/Splitwise/P-D</td><td>Prefill/Decode 资源池</td><td>分别优化 TTFT/TPOT</td><td>KV transfer、池化碎片、恢复</td></tr></table></div><p>目标应是 SLO-goodput，而非单一平均 tokens/s。优先级需配 aging 防饥饿；准入要预留 KV 增长、workspace 和通信 buffer；Prefix-aware 路由要与负载均衡共同评估；分离服务必须证明阶段隔离收益大于 KV 网络传输和控制复杂度。</p>
+    </section>
+
+    <section id="scheduler-walk">
+      <h2><span class="sec-num">04</span>调度器的一轮工作：从候选请求到 GPU Batch</h2>
+      <p>每轮调度先收割已经完成或取消的 sequence，回收其 KV 引用；再按硬约束过滤候选请求；然后按 deadline、优先级、等待老化、缓存亲和与预计成本排序；最后在 token budget、KV 余量、worker 健康和 ITL 目标下组 batch 并下发 metadata。硬约束应先于 locality：不能为了命中 prefix cache 把即将超时的请求无限延后。</p><ol><li>更新状态：处理 worker 返回的 token、finish reason、异常和取消确认。</li><li>释放/预留：完成序列递减 KV refcount；候选请求估算 prompt KV 与输出增长。</li><li>兼容性过滤：模型 revision、dtype、adapter、attention backend、采样能力需兼容。</li><li>排序与公平：优先级服务 SLA，aging 避免长请求饥饿，租户配额避免 noisy neighbor。</li><li>批次规划：选择 continuous batch、chunked prefill、decode-only 或混合 batch。</li><li>Dispatch：发放稳定 sequence_id、slot mapping、block table、position 和 mask。</li></ol><p>Orca 的 iteration-level scheduling 改变活跃 sequence 集合；SARATHI/Sarathi-Serve 改变 Prefill chunk 与 Decode 的组合；Preble 和 RadixAttention 影响 worker 选择的 cache locality；PagedAttention 让资源预留从“连续显存”转成“可用 block 数”。这些论文优化的是同一调度闭环的不同状态变量。</p>
+    </section>
+
+    <section id="engine">
+      <h2><span class="sec-num">05</span>推理引擎内部：Prefill/Decode、张量走读与 KV Cache</h2>
+      
+<figure tabindex="0" aria-label="Prefill 计算密集与 Decode 访存密集对比图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 220">
+    <rect class="box" x="24" y="24" width="440" height="172" rx="10"/>
+    <text class="t-bold" x="244" y="52" text-anchor="middle">Prefill 阶段（计算密集 Compute-Bound）</text>
+    <text class="t-sm" x="44" y="82">• 输入张量：完整 Prompt [B, S_prompt, H]</text>
+    <text class="t-sm" x="44" y="106">• 算子特征：GEMM 矩阵乘-加，高 Arithmetic Intensity</text>
+    <text class="t-sm" x="44" y="130">• 显存动作：并行计算所有位置，一次性写入全部初始 KV</text>
+    <text class="t-sm" x="44" y="154">• 优化核心：FlashAttention 分块复用 SRAM + Chunked Prefill</text>
+    <text class="t-sm" x="44" y="178">• 主导指标：决定 TTFT（首字时间）</text>
+
+    <rect class="state" x="496" y="24" width="440" height="172" rx="10"/>
+    <text class="t-bold" x="716" y="52" text-anchor="middle">Decode 阶段（访存密集 Memory-Bandwidth-Bound）</text>
+    <text class="t-sm" x="516" y="82">• 输入张量：每条序列仅新增 1 个 Token [B, 1, H]</text>
+    <text class="t-sm" x="516" y="106">• 算子特征：GEMV 矩阵-向量乘，每次都要读全部模型权重</text>
+    <text class="t-sm" x="516" y="130">• 显存动作：每步读取全部历史 KV Cache 并追加 1 个位置</text>
+    <text class="t-sm" x="516" y="154">• 优化核心：增大 Batch Size + GQA/MLA + 投机采样</text>
+    <text class="t-sm" x="516" y="178">• 主导指标：决定 TPOT / ITL（每字生成间隔）</text>
+  </svg>
+  <figcaption>图 4　同一套权重在两个阶段呈现截然不同的硬件瓶颈：Prefill 吃算力（FLOPS），Decode 吃显存带宽（HBM GB/s）。</figcaption>
+</figure>
+
+      <p>输入 token IDs 经 embedding 到 [B,S,H]。每 Transformer 层对 Q/K/V 做 scaled dot-product causal attention，然后过残差和 MLP/MoE；Prefill 同时处理 S 个位置并建立 K/V，Decode 每轮处理新位置并读取历史状态。</p>
+<div class="formula">Attention(Q,K,V)=softmax(QKᵀ/√dₖ + causal mask)V</div>
+<p>KV 粗略字节量：<code>2 × layers × active sequences × context tokens × kv_heads × head_dim × bytes/element</code>。GQA/MQA 减少 kv_heads；PagedAttention 通过 block table 将逻辑序列映射到物理 blocks，减少外碎片并支持共享；RadixAttention 在前缀树中匹配复用路径。命中要验证实际跳过的 token/FLOPs，而非只看 hit count。</p>
+<p>FlashAttention 使用 SRAM tiling 和 online softmax，降低将 S² score 写回 HBM 的 IO；FlashAttention-2 改善并行任务划分；FlashInfer 面向动态长度/paged KV。Triton fused softmax 展示融合内存读写，CUDA 内存层次说明 tile 如何落到寄存器/shared/HBM。</p>
+<p>量化改变权重/激活的数值表示：LLM.int8 处理离群维度，GPTQ 近似二阶误差补偿，SmoothQuant 缩放迁移 activation outlier，AWQ 保护重要权重通道。只有 kernel 支持该格式时模型文件变小才可能转成速度提升。</p>
+<p>多 GPU 上 TP/PP/DP/EP 的切分、NCCL collective 和网络拓扑共同决定效率。Decode 通常比 Prefill 更敏感于权重/KV 带宽与同步延迟。Paged KV、batch shape、attention backend、模型并行不能独立调优。</p>
+      <h3>表示、位置编码与加速原理展开</h3>
+      <p>Chat Template 将 role/content/tool 序列成模型专属控制 token；BPE 按 merge rank 合并字节/子词，SentencePiece 可用 BPE/Unigram 直接处理原始文本。token ID 不是字符，一个 token 也不保证是完整 UTF-8。历史、工具 schema、RAG、媒体展开和 max_new_tokens 必须按真实 token/特征预算。</p><p>每层通过 Q=XW_Q、K=XW_K、V=XW_V 和 <code>softmax(QKᵀ/√dₖ + causal_mask)V</code> 混合序列，再过 residual/norm/MLP/MoE。Prefill 处理 Q[S]×K[S]ᵀ 并写每层 KV；Decode 处理 Q[1]×K[S+t]ᵀ，读取历史并追加当前 K/V。GQA/MQA 减少 KV heads，MoE 增加 expert dispatch/combine。</p><p>KV 粗估为 <code>2×L×B×S×Hkv×D×bytes</code>。PagedAttention 用 block table 将逻辑 token 映射到物理 block，支持回收、共享和 copy-on-write；RadixAttention 在 token 前缀树中复用 KV。命中必须用跳过 token 数和 TTFT/FLOPs 证明。FlashAttention 用 SRAM tiling 和 online softmax 减少 HBM IO；FlashAttention-2 改善 warp/block 分工；FlashInfer 面向动态 batch/paged KV。</p><p>TP/PP/DP/EP 与 NCCL 拓扑共同决定多 GPU 效率；LLM.int8、GPTQ、SmoothQuant、AWQ 改变权重/激活的数值表示，需同时验证质量、带宽、反量化和目标 kernel。</p>
+      <h3>单轮 Decode 的张量和内存走读</h3>
+      <p>假设有 B 条活跃 sequence，每条本轮新增一个 token。Scheduler 提供 token IDs、position、长度、slot 和 block table。Embedding 生成 [B,H] hidden；每层产生 Q [B,Hq,D]、当前 K/V [B,Hkv,D]。Q 对每条 sequence 的历史 K/V 做注意力，当前 K/V 追加到对应 cache，不能写入其他 sequence 的逻辑地址。</p><ol><li>Host 准备 batch metadata，worker 按模型并行拓扑分发输入。</li><li>新 token 做 embedding 与位置编码；Q/K/V 投影读取权重，TP 可能在此处切分矩阵。</li><li>Attention kernel 按 block table 读取 KV；online softmax 分块合并结果，避免完整 score matrix 落 HBM。</li><li>Residual 与 MLP/MoE 更新 hidden；MoE 还会产生 router、dispatch、expert compute 与 combine 通信。</li><li>LM Head 产生 [B,V] logits，采样器逐行使用每条 sequence 自己的随机状态和约束。</li><li>提交新 token、position、KV 长度和停止状态；只有状态提交成功，下一轮才可继续。</li></ol><p>若 kernel 时间稳定而 ITL 变坏，继续检查 batch 规划、KV 读取、collective、stream queue 和代理 flush；不要只按 GPU 利用率归因。Decode 往往是内存带宽敏感，减少 FLOPs 不一定改善瓶颈。</p>
+    </section>
+
+    <section id="stream">
+      <h2><span class="sec-num">06</span>流式输出边界、接口契约与取消一致性</h2>
+      <figure><svg viewBox="0 0 1120 250" role="img" aria-labelledby="st stD"><title id="st">token 到 UI 的层次边界图</title>
+<desc id="stD">token ID到解码片段、SSE event、HTTP bytes、ReadableStream chunks、parser event、UI state和绘制，逐级转换且边界不对齐。</desc><defs><marker id="sa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#176b96"></path></marker></defs><g fill="#edf5f9" stroke="#28799a" stroke-width="2"><rect x="15" y="60" width="130" height="64" rx="8"></rect><rect x="155" y="60" width="130" height="64" rx="8"></rect><rect x="295" y="60" width="130" height="64" rx="8"></rect><rect x="435" y="60" width="130" height="64" rx="8"></rect><rect x="575" y="60" width="130" height="64" rx="8"></rect><rect x="715" y="60" width="130" height="64" rx="8"></rect><rect x="855" y="60" width="130" height="64" rx="8"></rect><rect x="995" y="60" width="110" height="64" rx="8"></rect></g><g text-anchor="middle" font-size="12"><text x="80" y="86">token ID</text><text x="80" y="106">整数</text><text x="220" y="86">detokenize</text><text x="220" y="106">文本片段</text><text x="360" y="86">SSE event</text><text x="360" y="106">data + 空行</text><text x="500" y="86">HTTP bytes</text><text x="500" y="106">任意帧切分</text><text x="640" y="86">read chunk</text><text x="640" y="106">0/1/N events</text><text x="780" y="86">event parser</text><text x="780" y="106">完整语义事件</text><text x="920" y="86">UI state</text><text x="920" y="106">消息增量</text><text x="1050" y="86">paint</text><text x="1050" y="106">可见像素</text></g><g stroke="#176b96" stroke-width="2" fill="none" marker-end="url(#sa)"><path d="M145 92H150"></path><path d="M285 92H290"></path><path d="M425 92H430"></path><path d="M565 92H570"></path><path d="M705 92H710"></path><path d="M845 92H850"></path><path d="M985 92H990"></path></g><rect x="140" y="160" width="390" height="55" rx="8" fill="#fff4df" stroke="#ad741c"></rect><text x="335" y="183" text-anchor="middle" font-size="12">UTF-8 多字节字符可能跨 token/byte chunk</text><text x="335" y="202" text-anchor="middle" font-size="12">decoder 必须保留状态，不要逐块独立解码</text><rect x="610" y="160" width="390" height="55" rx="8" fill="#f3eff8" stroke="#76599b"></rect><text x="805" y="183" text-anchor="middle" font-size="12">一次 read 不是一个 SSE event</text><text x="805" y="202" text-anchor="middle" font-size="12">parser 保留 remainder，按空行 dispatch</text></svg><figcaption>图 2。token、文字、事件和网络读取是不同的 framing 层；代码必须逐层解析，不能按网络分块直接追加文本。</figcaption></figure><p>SSE 规范定义 UTF-8、data/event/id 行和空行结束；HTTP/2、HTTP/3 的 frame/stream 位于更低层。ReadableStream 有背压队列；用户慢读时上游要限缓冲或取消。CommonMark/DOM 决定最终文本如何安全地增量渲染。OpenTelemetry 应分别标记 server token、first flush、client first byte、event parse、first paint。</p>
+      
+<figure tabindex="0" aria-label="SSE 断连与取消信号传播时序图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 220">
+    <defs><marker id="cArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9a4d00"/></marker></defs>
+    <rect class="box" x="24" y="34" width="170" height="58" rx="8"/>
+    <text class="t-bold" x="109" y="58" text-anchor="middle">浏览器点击停止</text>
+    <text class="t-sm" x="109" y="77" text-anchor="middle">AbortController.abort()</text>
+
+    <rect class="state" x="244" y="34" width="180" height="58" rx="8"/>
+    <text class="t-bold" x="334" y="58" text-anchor="middle">API 网关感知断连</text>
+    <text class="t-sm" x="334" y="77" text-anchor="middle">关闭上游 HTTP/gRPC 流</text>
+
+    <rect class="reject" x="474" y="34" width="200" height="58" rx="8"/>
+    <text class="t-bold" x="574" y="58" text-anchor="middle">Scheduler 标记取消</text>
+    <text class="t-sm" x="574" y="77" text-anchor="middle">在最近 Iteration 边界踢出</text>
+
+    <rect class="state" x="724" y="34" width="212" height="58" rx="8"/>
+    <text class="t-bold" x="830" y="58" text-anchor="middle">释放 KV 与结算用量</text>
+    <text class="t-sm" x="830" y="77" text-anchor="middle">Block Refcount -1 · 计费结算</text>
+
+    <path class="warn-edge" d="M194 63H240" marker-end="url(#cArr)"/>
+    <path class="warn-edge" d="M424 63H470" marker-end="url(#cArr)"/>
+    <path class="warn-edge" d="M674 63H720" marker-end="url(#cArr)"/>
+
+    <rect class="danger-box" x="24" y="126" width="912" height="68" rx="8"/>
+    <text class="t-bold" x="44" y="152">常见工程隐患（必须测试验证）：</text>
+    <text class="t-sm" x="44" y="176">若网关启用了连接池或未监听下游客户端 EOF，用户关闭网页后，推理引擎仍会傻傻生成完数千个 Token，白白浪费 GPU 算力与 KV 显存！</text>
+  </svg>
+  <figcaption>图 6　端到端取消传播链：从前端 AbortSignal 到网关断连检测，再到引擎回收 Sequence 与 KV Block。</figcaption>
+</figure>
+
+      <h3>采样、投机解码与 UI 渲染边界</h3>
+      <p>logits 经禁词、grammar、重复惩罚、temperature、top-k/top-p 后采样 token；Speculative Decoding/Medusa/EAGLE 通过 draft/候选验证减少 target 串行轮数，收益取决于接受率和验证成本。EOS、stop string、max output、tool handoff 和 cancellation 共同决定终止。</p><p>输出路径为 token ID → detokenizer delta → SSE/WS event → UTF-8 bytes → HTTP/2/3 stream → ReadableStream chunk → parser event → UI state → DOM paint。token、字符、event、网络 read 不对齐；TextDecoderStream 需保留跨 chunk 状态，SSE parser 需保留 remainder。代理 buffering、背压、Markdown 未闭合状态和 DOM 重绘都会影响用户可见 TTFT。</p>
+      <h3>内部接口与事件契约</h3>
+      <p>跨层联调必须给每个事件携带稳定的 request_id、trace_id、event_index；分配 sequence 后还应携带 sequence_id。时间戳要区分生成、入队、准入、flush 和客户端读取，不能用一个 duration 覆盖整条请求。正文内容和诊断元数据分开存储，敏感 prompt 不应默认进入日志。</p><div class="wrap"><table><tr><th>接口边界</th><th>输入/输出</th><th>必须保持的约束</th></tr><tr><td>Gateway → Orchestrator</td><td>已鉴权 request、tenant、deadline、幂等键</td><td>默认值与重试责任唯一，deadline 只能递减</td></tr><tr><td>Orchestrator → Scheduler</td><td>execution plan、prompt IDs、sampling、长度估计</td><td>模型/模板/adapter/cache key 版本一致</td></tr><tr><td>Scheduler → Worker</td><td>batch slot、sequence ID、block table、position、mask</td><td>batch 重排不改变 sequence 身份</td></tr><tr><td>Worker → Stream Adapter</td><td>token/delta、finish reason、usage、错误</td><td>按 sequence 解复用；终态只能提交一次</td></tr><tr><td>Stream → Browser</td><td>SSE/WS event、event index、heartbeat</td><td>顺序可检测；断线可续传或明确不可续传</td></tr></table></div>
+      <h3>缓存、重试和取消的一致性</h3>
+      <p>重试发生在不同阶段，语义不同。Gateway 在 engine 接受前重试通常较安全；Prefill 重算会重复消耗算力；Decode 已输出部分 token 后重试可能造成重复文本或随机结果改变；工具调用可能已有外部副作用，不能盲目重放。应记录执行阶段并设定唯一 retry owner 与幂等键。</p><p>Prefix cache key 至少约束模型权重、tokenizer/template、位置策略、adapter 和租户隔离。共享 KV block 只读，分叉写入使用 copy-on-write；终态清理必须幂等。客户端 abort 应传播到 Gateway、编排任务、Scheduler、sequence、工具与 stream；取消延迟内仍可能有已提交 kernel 执行，但最终须确认 GPU slot、KV 引用和发送缓冲都被回收。</p>
+    </section>
+
+    <section id="ops">
+      <h2><span class="sec-num">07</span>时延、容量、故障闭环与端到端验证矩阵</h2>
+      <p>用户可见 TTFT = 网络上行 + API/Gateway + 编排/工具 + 排队 + tokenizer/媒体 processor + prefill + 首 logits/sample + detokenizer/flush + 代理/下行 + browser decode/parse/render。服务端 TTFT 仅是其中一个子区间。输出 TPOT/ITL 应区分 server token 间隔与 client-visible delta 间隔。</p>
+<div class="wrap"><table>
 <tr>
-<th>&#30151;&#29366;</th>
-<th>&#27839;&#38142;&#36335;&#35266;&#23519;</th>
-<th>&#21306;&#20998;&#23454;&#39564;</th>
+<th>症状</th>
+<th>沿链路观察</th>
+<th>区分实验</th>
 </tr>
 <tr>
-<td>&#39318; token &#24930;</td>
-<td>queue enter/leave&#12289;&#24037;&#20855;&#26102;&#38388;&#12289;processor&#12289;prefill&#12289;&#39318; flush</td>
-<td>&#30701; prompt&#65307;&#20851; RAG/tools&#65307;&#20919;&#28909; cache&#65307;&#30452;&#36830; origin</td>
+<td>首 token 慢</td>
+<td>queue enter/leave、工具时间、processor、prefill、首 flush</td>
+<td>短 prompt；关 RAG/tools；冷热 cache；直连 origin</td>
 </tr>
 <tr>
-<td>&#39318; token &#24555;&#21518;&#38754;&#24930;</td>
-<td>TPOT&#12289;KV bytes&#12289;HBM&#12289;batch&#12289;collective latency</td>
-<td>&#22266;&#23450;&#36755;&#20837;&#25195;&#24182;&#21457;&#65307;&#22266;&#23450;&#24182;&#21457;&#25195;&#19978;&#19979;&#25991;&#38271;&#24230;</td>
+<td>首 token 快后面慢</td>
+<td>TPOT、KV bytes、HBM、batch、collective latency</td>
+<td>固定输入扫并发；固定并发扫上下文长度</td>
 </tr>
 <tr>
-<td>GPU &#24537;&#20294;&#21534;&#21520;&#20302;</td>
-<td>kernel top&#12289;occupancy&#12289;HBM BW&#12289;padding&#12289;&#36890;&#20449;</td>
-<td>&#20998;&#24320; profile prefill/decode&#65307;&#21333;&#21345;/&#22810;&#21345;&#23545;&#27604;</td>
+<td>GPU 忙但吞吐低</td>
+<td>kernel top、occupancy、HBM BW、padding、通信</td>
+<td>分开 profile prefill/decode；单卡/多卡对比</td>
 </tr>
 <tr>
-<td>&#29992;&#25143;&#20018;&#35805;&#25110;&#38169;&#31572;&#26696;</td>
-<td>request_id/sequence_id&#12289;slot scatter&#12289;session key</td>
-<td>&#24182;&#21457;&#19981;&#21516;&#26631;&#35760;&#28040;&#24687;&#65292;&#26816;&#26597;&#27599;&#20107;&#20214;&#25152;&#23646;&#36830;&#25509;</td>
+<td>用户串话或错答案</td>
+<td>request_id/sequence_id、slot scatter、session key</td>
+<td>并发不同标记消息，检查每事件所属连接</td>
 </tr>
 <tr>
-<td>&#20081;&#30721;/&#19981;&#27969;&#24335;</td>
-<td>server flush&#12289;proxy&#12289;raw bytes&#12289;parser remainder</td>
-<td>&#36880;&#23383;&#33410; UTF-8 test&#65307;curl -N &#32469;&#20195;&#29702;</td>
+<td>乱码/不流式</td>
+<td>server flush、proxy、raw bytes、parser remainder</td>
+<td>逐字节 UTF-8 test；curl -N 绕代理</td>
 </tr>
 <tr>
-<td>&#21462;&#28040;&#20173;&#21344;&#36164;&#28304;</td>
-<td>active seq&#12289;KV refcount&#12289;&#24037;&#20855;&#20219;&#21153;&#12289;terminal state</td>
-<td>&#23458;&#25143;&#31471;&#26029;&#24320;&#24182;&#35266;&#27979;&#21508;&#36164;&#28304;&#24402;&#38646;</td>
+<td>取消仍占资源</td>
+<td>active seq、KV refcount、工具任务、terminal state</td>
+<td>客户端断开并观测各资源归零</td>
 </tr>
 </table></div>
-<p>KV &#21021;&#20272;&#65306;<code>2&middot;L&middot;B&middot;S&middot;Hkv&middot;D&middot;bytes</code>&#65307;Decode &#24102;&#23485;&#19978;&#30028;&#21487;&#31895;&#20272;&#20026;&#26377;&#25928; HBM &#24102;&#23485;&#38500;&#20197;&#27599;&#27493;&#35835;&#21462; bytes&#12290;&#30495;&#23454;&#23481;&#37327;&#20197; SLO-goodput &#39564;&#25910;&#65306;&#22312;&#36136;&#37327;&#12289;TTFT&#12289;TPOT/P99&#12289;&#38169;&#35823;&#29575;&#32422;&#26463;&#20869;&#21487;&#25345;&#32493;&#23436;&#25104;&#30340;&#35831;&#27714;&#29575;&#12290;&#22522;&#20934;&#24212;&#22266;&#23450;&#27169;&#22411;&#12289;&#26435;&#37325;&#12289;tokenizer/template&#12289;&#30828;&#20214;&#12289;&#37327;&#21270;&#12289;&#24182;&#34892;&#25299;&#25169;&#12289;&#35831;&#27714;&#20998;&#24067;&#12289;cache &#20919;&#28909;&#21450;&#23458;&#25143;&#31471;&#35835;&#21462;&#23454;&#29616;&#12290;</p></section>
-<section id="deep-principles"><h2>7. 综合原理框架：数据链、状态链与控制链</h2><p>一条 Web 对话请求同时运行三条因果链：数据链把消息转换为 token、张量、logits、输出文本和像素；状态链保存 conversation、request、sequence、KV、stream 和 UI turn；控制链管理鉴权、路由、排序、准入、deadline、取消、背压和回收。任何优化都要说明改变哪条链、节省什么、增加什么约束。</p><div class="formula">message → template/tokenize → IDs → Prefill → KV → Decode → sample → event → DOM</div><p>统一分析模板是：输入单位 → 变换函数 → 持久状态 → 下一消费者 → CPU/GPU/内存/网络成本 → trace/metric 证据。Web turn、API request、engine request、sequence、batch、stream 的生命周期不同，不能都叫“请求”。</p></section>
-<section id="deep-engine"><h2>8. 原理展开：输入表示、Prefill/Decode、KV 与 GPU</h2><p>Chat Template 将 role/content/tool 序列成模型专属控制 token；BPE 按 merge rank 合并字节/子词，SentencePiece 可用 BPE/Unigram 直接处理原始文本。token ID 不是字符，一个 token 也不保证是完整 UTF-8。历史、工具 schema、RAG、媒体展开和 max_new_tokens 必须按真实 token/特征预算。</p><p>每层通过 Q=XW_Q、K=XW_K、V=XW_V 和 <code>softmax(QKᵀ/√dₖ + causal_mask)V</code> 混合序列，再过 residual/norm/MLP/MoE。Prefill 处理 Q[S]×K[S]ᵀ 并写每层 KV；Decode 处理 Q[1]×K[S+t]ᵀ，读取历史并追加当前 K/V。GQA/MQA 减少 KV heads，MoE 增加 expert dispatch/combine。</p><p>KV 粗估为 <code>2×L×B×S×Hkv×D×bytes</code>。PagedAttention 用 block table 将逻辑 token 映射到物理 block，支持回收、共享和 copy-on-write；RadixAttention 在 token 前缀树中复用 KV。命中必须用跳过 token 数和 TTFT/FLOPs 证明。FlashAttention 用 SRAM tiling 和 online softmax 减少 HBM IO；FlashAttention-2 改善 warp/block 分工；FlashInfer 面向动态 batch/paged KV。</p><p>TP/PP/DP/EP 与 NCCL 拓扑共同决定多 GPU 效率；LLM.int8、GPTQ、SmoothQuant、AWQ 改变权重/激活的数值表示，需同时验证质量、带宽、反量化和目标 kernel。</p></section>
-<section id="deep-scheduling"><h2>9. 调度与 serving 论文的统一设计空间</h2><div class="table"><table><tr><th>技术</th><th>改变的对象</th><th>收益</th><th>新增约束</th></tr><tr><td>Orca</td><td>每轮活跃 sequence</td><td>完成退出、新请求加入，减少静态 batch 拖尾</td><td>动态 shape、公平、iteration 开销</td></tr><tr><td>vLLM/PagedAttention</td><td>逻辑 token→物理 KV block</td><td>减少碎片、共享和动态增长</td><td>block 粒度、引用、COW、allocator</td></tr><tr><td>SARATHI/Sarathi-Serve</td><td>Prefill chunk 与 Decode iteration</td><td>减少长 prompt 阻塞</td><td>chunk 大小、TTFT/ITL 权衡</td></tr><tr><td>SGLang/Preble</td><td>前缀树与 worker locality</td><td>减少重复 Prefill</td><td>热点、隔离、负载不均</td></tr><tr><td>DistServe/Splitwise/P-D</td><td>Prefill/Decode 资源池</td><td>分别优化 TTFT/TPOT</td><td>KV transfer、池化碎片、恢复</td></tr></table></div><p>目标应是 SLO-goodput，而非单一平均 tokens/s。优先级需配 aging 防饥饿；准入要预留 KV 增长、workspace 和通信 buffer；Prefix-aware 路由要与负载均衡共同评估；分离服务必须证明阶段隔离收益大于 KV 网络传输和控制复杂度。</p></section>
-<section id="deep-transport"><h2>10. 协议、采样与 UI 的边界</h2><p>logits 经禁词、grammar、重复惩罚、temperature、top-k/top-p 后采样 token；Speculative Decoding/Medusa/EAGLE 通过 draft/候选验证减少 target 串行轮数，收益取决于接受率和验证成本。EOS、stop string、max output、tool handoff 和 cancellation 共同决定终止。</p><p>输出路径为 token ID → detokenizer delta → SSE/WS event → UTF-8 bytes → HTTP/2/3 stream → ReadableStream chunk → parser event → UI state → DOM paint。token、字符、event、网络 read 不对齐；TextDecoderStream 需保留跨 chunk 状态，SSE parser 需保留 remainder。代理 buffering、背压、Markdown 未闭合状态和 DOM 重绘都会影响用户可见 TTFT。</p></section>
-<section id="deep-ops"><h2>11. 综合性能与故障闭环</h2><p>Client-visible TTFT = 网络 + Gateway + 编排/工具 + Queue + Processor + Prefill + 首步采样 + flush + 代理 + parse + paint。TPOT/ITL 要区分 server token 间隔和 client delta 间隔。报告 P50/P95/P99、拒绝/取消率和 SLO-goodput，固定模型、tokenizer/template、量化、硬件、拓扑、长度分布、cache 冷热和客户端。</p><div class="table"><table><tr><th>问题</th><th>证据</th><th>隔离实验</th></tr><tr><td>首字慢</td><td>queue、tool、processor、prefill、first flush</td><td>短 prompt、关闭工具、冷热 prefix、直连 origin</td></tr><tr><td>后续慢</td><td>ITL、KV bytes、HBM、batch、collective</td><td>固定输入扫并发，再扫上下文</td></tr><tr><td>结果串线</td><td>request/sequence/slot/stream queue</td><td>并发不同标记并检查 scatter</td></tr><tr><td>取消泄漏</td><td>终态、active seq、KV refcount、工具任务</td><td>断连/重复取消，检查资源归零</td></tr></table></div></section>
-<section id="interfaces"><h2>12. 内部接口与事件契约：跨服务如何保持一致</h2><p>跨层联调必须给每个事件携带稳定的 request_id、trace_id、event_index；分配 sequence 后还应携带 sequence_id。时间戳要区分生成、入队、准入、flush 和客户端读取，不能用一个 duration 覆盖整条请求。正文内容和诊断元数据分开存储，敏感 prompt 不应默认进入日志。</p><div class="table"><table><tr><th>接口边界</th><th>输入/输出</th><th>必须保持的约束</th></tr><tr><td>Gateway → Orchestrator</td><td>已鉴权 request、tenant、deadline、幂等键</td><td>默认值与重试责任唯一，deadline 只能递减</td></tr><tr><td>Orchestrator → Scheduler</td><td>execution plan、prompt IDs、sampling、长度估计</td><td>模型/模板/adapter/cache key 版本一致</td></tr><tr><td>Scheduler → Worker</td><td>batch slot、sequence ID、block table、position、mask</td><td>batch 重排不改变 sequence 身份</td></tr><tr><td>Worker → Stream Adapter</td><td>token/delta、finish reason、usage、错误</td><td>按 sequence 解复用；终态只能提交一次</td></tr><tr><td>Stream → Browser</td><td>SSE/WS event、event index、heartbeat</td><td>顺序可检测；断线可续传或明确不可续传</td></tr></table></div></section>
-<section id="scheduler-walk"><h2>13. 调度器的一轮工作：从候选请求到 GPU batch</h2><p>每轮调度先收割已经完成或取消的 sequence，回收其 KV 引用；再按硬约束过滤候选请求；然后按 deadline、优先级、等待老化、缓存亲和与预计成本排序；最后在 token budget、KV 余量、worker 健康和 ITL 目标下组 batch 并下发 metadata。硬约束应先于 locality：不能为了命中 prefix cache 把即将超时的请求无限延后。</p><ol><li>更新状态：处理 worker 返回的 token、finish reason、异常和取消确认。</li><li>释放/预留：完成序列递减 KV refcount；候选请求估算 prompt KV 与输出增长。</li><li>兼容性过滤：模型 revision、dtype、adapter、attention backend、采样能力需兼容。</li><li>排序与公平：优先级服务 SLA，aging 避免长请求饥饿，租户配额避免 noisy neighbor。</li><li>批次规划：选择 continuous batch、chunked prefill、decode-only 或混合 batch。</li><li>Dispatch：发放稳定 sequence_id、slot mapping、block table、position 和 mask。</li></ol><p>Orca 的 iteration-level scheduling 改变活跃 sequence 集合；SARATHI/Sarathi-Serve 改变 Prefill chunk 与 Decode 的组合；Preble 和 RadixAttention 影响 worker 选择的 cache locality；PagedAttention 让资源预留从“连续显存”转成“可用 block 数”。这些论文优化的是同一调度闭环的不同状态变量。</p></section>
-<section id="decode-walk"><h2>14. 单轮 Decode 的张量和内存走读</h2><p>假设有 B 条活跃 sequence，每条本轮新增一个 token。Scheduler 提供 token IDs、position、长度、slot 和 block table。Embedding 生成 [B,H] hidden；每层产生 Q [B,Hq,D]、当前 K/V [B,Hkv,D]。Q 对每条 sequence 的历史 K/V 做注意力，当前 K/V 追加到对应 cache，不能写入其他 sequence 的逻辑地址。</p><ol><li>Host 准备 batch metadata，worker 按模型并行拓扑分发输入。</li><li>新 token 做 embedding 与位置编码；Q/K/V 投影读取权重，TP 可能在此处切分矩阵。</li><li>Attention kernel 按 block table 读取 KV；online softmax 分块合并结果，避免完整 score matrix 落 HBM。</li><li>Residual 与 MLP/MoE 更新 hidden；MoE 还会产生 router、dispatch、expert compute 与 combine 通信。</li><li>LM Head 产生 [B,V] logits，采样器逐行使用每条 sequence 自己的随机状态和约束。</li><li>提交新 token、position、KV 长度和停止状态；只有状态提交成功，下一轮才可继续。</li></ol><p>若 kernel 时间稳定而 ITL 变坏，继续检查 batch 规划、KV 读取、collective、stream queue 和代理 flush；不要只按 GPU 利用率归因。Decode 往往是内存带宽敏感，减少 FLOPs 不一定改善瓶颈。</p></section>
-<section id="consistency"><h2>15. 缓存、重试和取消的一致性</h2><p>重试发生在不同阶段，语义不同。Gateway 在 engine 接受前重试通常较安全；Prefill 重算会重复消耗算力；Decode 已输出部分 token 后重试可能造成重复文本或随机结果改变；工具调用可能已有外部副作用，不能盲目重放。应记录执行阶段并设定唯一 retry owner 与幂等键。</p><p>Prefix cache key 至少约束模型权重、tokenizer/template、位置策略、adapter 和租户隔离。共享 KV block 只读，分叉写入使用 copy-on-write；终态清理必须幂等。客户端 abort 应传播到 Gateway、编排任务、Scheduler、sequence、工具与 stream；取消延迟内仍可能有已提交 kernel 执行，但最终须确认 GPU slot、KV 引用和发送缓冲都被回收。</p></section>
-<section id="validation"><h2>16. 端到端验证矩阵</h2><div class="table"><table><tr><th>层次</th><th>验证对象</th><th>证据</th><th>不能替代</th></tr><tr><td>静态/结构</td><td>HTML、锚点、SVG、协议 schema</td><td>解析器、引用链接、可访问 title/desc</td><td>浏览器视觉和运行时</td></tr><tr><td>浏览器</td><td>SSE、UTF-8、取消、首次绘制</td><td>DevTools、随机字节切分、curl -N</td><td>GPU 计算性能</td></tr><tr><td>Engine 自检</td><td>tokenizer、模板、采样、KV 回收</td><td>单请求、固定 seed、sequence/KV 指标</td><td>生产并发容量</td></tr><tr><td>GPU profiling</td><td>Prefill/Decode kernel、HBM、通信</td><td>设备 profile、NCCL 时间、rank skew</td><td>用户可见 TTFT</td></tr><tr><td>压测/验收</td><td>长度分布、并发、冷热缓存、尾延迟</td><td>P50/P95/P99、错误率、SLO-goodput</td><td>单一峰值 tokens/s</td></tr></table></div><p>三份输入文档中的论文和技术资料分别落在表示、算子、状态、调度、拓扑、解码、传输和观测层。只有静态、浏览器、运行时、GPU、压测和故障演练证据组合起来，才构成端到端交付验证。</p></section>
-<section id="refs"><h2>17. &#21442;&#32771;&#36164;&#26009;&#65306;&#26426;&#21046;&#22914;&#20309;&#32452;&#21512;&#25104;&#31995;&#32479;&#35774;&#35745;</h2>
-<h3>&#34920;&#31034;&#12289;&#27169;&#22411;&#21644;&#37319;&#26679;</h3>
+<p>KV 初估：<code>2·L·B·S·Hkv·D·bytes</code>；Decode 带宽上界可粗估为有效 HBM 带宽除以每步读取 bytes。真实容量以 SLO-goodput 验收：在质量、TTFT、TPOT/P99、错误率约束内可持续完成的请求率。基准应固定模型、权重、tokenizer/template、硬件、量化、并行拓扑、请求分布、cache 冷热及客户端读取实现。</p>
+      <h3>综合性能指标边界</h3>
+      <p>Client-visible TTFT = 网络 + Gateway + 编排/工具 + Queue + Processor + Prefill + 首步采样 + flush + 代理 + parse + paint。TPOT/ITL 要区分 server token 间隔和 client delta 间隔。报告 P50/P95/P99、拒绝/取消率和 SLO-goodput，固定模型、tokenizer/template、量化、硬件、拓扑、长度分布、cache 冷热和客户端。</p><div class="wrap"><table><tr><th>问题</th><th>证据</th><th>隔离实验</th></tr><tr><td>首字慢</td><td>queue、tool、processor、prefill、first flush</td><td>短 prompt、关闭工具、冷热 prefix、直连 origin</td></tr><tr><td>后续慢</td><td>ITL、KV bytes、HBM、batch、collective</td><td>固定输入扫并发，再扫上下文</td></tr><tr><td>结果串线</td><td>request/sequence/slot/stream queue</td><td>并发不同标记并检查 scatter</td></tr><tr><td>取消泄漏</td><td>终态、active seq、KV refcount、工具任务</td><td>断连/重复取消，检查资源归零</td></tr></table></div>
+      <h3>端到端验证矩阵</h3>
+      <div class="wrap"><table><tr><th>层次</th><th>验证对象</th><th>证据</th><th>不能替代</th></tr><tr><td>静态/结构</td><td>HTML、锚点、SVG、协议 schema</td><td>解析器、引用链接、可访问 title/desc</td><td>浏览器视觉和运行时</td></tr><tr><td>浏览器</td><td>SSE、UTF-8、取消、首次绘制</td><td>DevTools、随机字节切分、curl -N</td><td>GPU 计算性能</td></tr><tr><td>Engine 自检</td><td>tokenizer、模板、采样、KV 回收</td><td>单请求、固定 seed、sequence/KV 指标</td><td>生产并发容量</td></tr><tr><td>GPU profiling</td><td>Prefill/Decode kernel、HBM、通信</td><td>设备 profile、NCCL 时间、rank skew</td><td>用户可见 TTFT</td></tr><tr><td>压测/验收</td><td>长度分布、并发、冷热缓存、尾延迟</td><td>P50/P95/P99、错误率、SLO-goodput</td><td>单一峰值 tokens/s</td></tr></table></div><p>三份输入文档中的论文和技术资料分别落在表示、算子、状态、调度、拓扑、解码、传输和观测层。只有静态、浏览器、运行时、GPU、压测和故障演练证据组合起来，才构成端到端交付验证。</p>
+    </section>
+
+    <section id="refs">
+      <h2><span class="sec-num">08</span>参考资料：机制如何组合成系统设计</h2>
+      <h3>表示、模型和采样</h3>
 <ol class="refs">
 <li>
-<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a><small>Q/K/V &#22810;&#22836;&#27880;&#24847;&#21147;&#28151;&#21512;&#20301;&#32622;&#65292;FFN &#28151;&#21512;&#36890;&#36947;&#65292;&#27531;&#24046;&#21644;&#24402;&#19968;&#21270;&#26500;&#25104;&#23618;&#22534;&#26632;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a><small>Q/K/V 多头注意力混合位置，FFN 混合通道，残差和归一化构成层堆栈。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/1808.06226">SentencePiece</a><small>Unigram/BPE &#23376;&#35789;&#27169;&#22411;&#21644; detokenizer&#65292;&#23450;&#20041;&#25991;&#26412;&#21040; ID &#30340;&#31163;&#25955;&#26144;&#23556;&#12290;&#23545;&#24212; &sect;2&#12289;&sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/1808.06226">SentencePiece</a><small>Unigram/BPE 子词模型和 detokenizer，定义文本到 ID 的离散映射。对应 §2、§4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a><small>BPE merge &#23558;&#20302;&#39057;&#35789;&#25286;&#20026;&#21487;&#32452;&#21512;&#23376;&#35789;&#65292;&#35299;&#37322; token &#38271;&#24230;&#21644;&#35789;&#34920;&#35206;&#30422;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a><small>BPE merge 将低频词拆为可组合子词，解释 token 长度和词表覆盖。对应 §4。</small>
 </li>
 <li>
-<a href="https://github.com/openai/tiktoken">tiktoken</a><small>&#23383;&#33410;&#32423; BPE&#12289;&#27169;&#22411; encoding &#21644;&#29305;&#27530; token &#23433;&#20840;&#21442;&#25968;&#30340;&#23454;&#29616;&#21442;&#32771;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://github.com/openai/tiktoken">tiktoken</a><small>字节级 BPE、模型 encoding 和特殊 token 安全参数的实现参考。对应 §4。</small>
 </li>
 <li>
-<a href="https://huggingface.co/docs/transformers/chat_templating">HF Chat Templates</a><small>&#32467;&#26500;&#21270;&#35282;&#33394;&#28040;&#24687;&#21464;&#25104;&#27169;&#22411;&#25511;&#21046;&#24207;&#21015;&#65307;generation prompt &#23450;&#20041; assistant &#36215;&#28857;&#12290;&#23545;&#24212; &sect;4&#12289;&sect;13&#12290;</small>
+<a href="https://huggingface.co/docs/transformers/chat_templating">HF Chat Templates</a><small>结构化角色消息变成模型控制序列；generation prompt 定义 assistant 起点。对应 §4、§13。</small>
 </li>
 <li>
-<a href="https://huggingface.co/docs/transformers/en/chat_templating_writing">Writing Chat Templates</a><small>Jinja &#27169;&#26495;&#36755;&#20986;&#35282;&#33394;&#12289;&#36793;&#30028;&#12289;&#24037;&#20855;&#20132;&#25509;&#26631;&#35760;&#65307;&#27169;&#26495;&#26159;&#27169;&#22411;&#36755;&#20837;&#21327;&#35758;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://huggingface.co/docs/transformers/en/chat_templating_writing">Writing Chat Templates</a><small>Jinja 模板输出角色、边界、工具交接标记；模板是模型输入协议。对应 §4。</small>
 </li>
 <li>
-<a href="https://huggingface.co/docs/transformers/main_classes/text_generation">Generation Configuration</a><small>&#37319;&#26679;&#12289;&#24809;&#32602;&#12289;&#20572;&#27490;&#12289;&#32531;&#23384;&#21442;&#25968;&#23450;&#20041; token &#36716;&#31227;&#31574;&#30053;&#12290;&#23545;&#24212; &sect;13&#12290;</small>
+<a href="https://huggingface.co/docs/transformers/main_classes/text_generation">Generation Configuration</a><small>采样、惩罚、停止、缓存参数定义 token 转移策略。对应 §13。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a><small>nucleus sampling &#25353;&#32047;&#35745;&#27010;&#29575;&#21160;&#24577;&#35009;&#25481;&#23614;&#37096;&#65292;&#32531;&#35299;&#33258;&#22238;&#24402;&#36864;&#21270;&#12290;&#23545;&#24212; &sect;13&#12290;</small>
+<a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a><small>nucleus sampling 按累计概率动态裁掉尾部，缓解自回归退化。对应 §13。</small>
 </li>
 <li>
-<a href="https://huggingface.co/docs/transformers/en/internal/generation_utils">Generation Utilities</a><small>LogitsProcessor/Warper &#25226;&#31105;&#27490; token&#12289;&#37325;&#22797;&#24809;&#32602;&#12289;&#32422;&#26463;&#35299;&#30721;&#23454;&#29616;&#20026;&#20998;&#25968;&#21464;&#25442;&#12290;&#23545;&#24212; &sect;13&#12290;</small>
+<a href="https://huggingface.co/docs/transformers/en/internal/generation_utils">Generation Utilities</a><small>LogitsProcessor/Warper 把禁止 token、重复惩罚、约束解码实现为分数变换。对应 §13。</small>
 </li>
 </ol>
-<h3>&#35745;&#31639;&#20869;&#26680;&#12289;&#35774;&#22791;&#21644;&#31934;&#24230;</h3>
+<h3>计算内核、设备和精度</h3>
 <ol class="refs">
 <li>
-<a href="https://arxiv.org/abs/2205.14135">FlashAttention</a><small>SRAM tiling + online softmax &#20943;&#23569; score matrix &#30340; HBM &#24448;&#36820;&#65292;&#25968;&#23398;&#19978;&#20445;&#25345;&#31934;&#30830; Attention&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2205.14135">FlashAttention</a><small>SRAM tiling + online softmax 减少 score matrix 的 HBM 往返，数学上保持精确 Attention。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2307.08691">FlashAttention-2</a><small>&#25913;&#36827; CTA/warp &#20998;&#24037;&#19982;&#24182;&#34892;&#35843;&#24230;&#65292;&#38477;&#20302;&#38750; matmul &#24320;&#38144;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2307.08691">FlashAttention-2</a><small>改进 CTA/warp 分工与并行调度，降低非 matmul 开销。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2501.01005">FlashInfer</a><small>&#36866;&#37197;&#21464;&#38271;&#35831;&#27714;&#12289;paged KV&#12289;&#21160;&#24577;&#35843;&#24230;&#30340; JIT attention &#24341;&#25806;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2501.01005">FlashInfer</a><small>适配变长请求、paged KV、动态调度的 JIT attention 引擎。对应 §4。</small>
 </li>
 <li>
-<a href="https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html">Triton Fused Softmax</a><small>&#25226; max/exp/sum/normalize &#34701;&#21512;&#20197;&#20943;&#23569; global memory traffic&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html">Triton Fused Softmax</a><small>把 max/exp/sum/normalize 融合以减少 global memory traffic。对应 §4。</small>
 </li>
 <li>
-<a href="https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html">Triton Matmul</a><small>GEMM tile&#12289;&#21512;&#24182;&#20869;&#23384;&#21152;&#36733;&#21644;&#25968;&#25454;&#22797;&#29992;&#30340; kernel &#25945;&#31243;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html">Triton Matmul</a><small>GEMM tile、合并内存加载和数据复用的 kernel 教程。对应 §4。</small>
 </li>
 <li>
-<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">CUDA Programming Guide</a><small>Thread/Block/Warp &#19982;&#23492;&#23384;&#22120;/shared/HBM &#23618;&#27425;&#65292;&#35299;&#37322; kernel &#22914;&#20309;&#25191;&#34892;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">CUDA Programming Guide</a><small>Thread/Block/Warp 与寄存器/shared/HBM 层次，解释 kernel 如何执行。对应 §4。</small>
 </li>
 <li>
-<a href="https://docs.nvidia.com/deeplearning/nccl/index.html">NCCL</a><small>&#22810; GPU collective&#12289;&#25299;&#25169;&#21644; stream &#21327;&#21516;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://docs.nvidia.com/deeplearning/nccl/index.html">NCCL</a><small>多 GPU collective、拓扑和 stream 协同。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2208.07339">LLM.int8()</a><small>&#31163;&#32676;&#32500;&#24230;&#19982;&#26222;&#36890;&#32500;&#24230;&#20998;&#36335;&#65292;&#20196;&#22823;&#30697;&#38453;&#21487;&#20027;&#35201;&#20351;&#29992; INT8&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2208.07339">LLM.int8()</a><small>离群维度与普通维度分路，令大矩阵可主要使用 INT8。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2210.17323">GPTQ</a><small>&#36817;&#20284;&#20108;&#38454;&#35823;&#24046;&#34917;&#20607;&#36827;&#34892;&#36880;&#23618;&#26435;&#37325;&#37327;&#21270;&#65307;&#31934;&#24230;&#20381;&#26657;&#20934;&#21644; kernel&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2210.17323">GPTQ</a><small>近似二阶误差补偿进行逐层权重量化；精度依校准和 kernel。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a><small>&#31561;&#20215;&#32553;&#25918;&#25226; activation outlier &#38590;&#39064;&#36801;&#33267; weight&#65292;&#25903;&#25345; W8A8&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a><small>等价缩放把 activation outlier 难题迁至 weight，支持 W8A8。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2306.00978">AWQ</a><small>&#29992;&#28608;&#27963;&#32479;&#35745;&#20445;&#25252;&#37325;&#35201;&#36890;&#36947;&#20197;&#20570;&#30828;&#20214;&#21451;&#22909;&#20302;&#27604;&#29305;&#26435;&#37325;&#37327;&#21270;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2306.00978">AWQ</a><small>用激活统计保护重要通道以做硬件友好低比特权重量化。对应 §4。</small>
 </li>
 </ol>
-<h3>&#35843;&#24230;&#12289;KV&#12289;&#26381;&#21153;&#26550;&#26500;&#19982; speculative decoding</h3>
+<h3>调度、KV、服务架构与 speculative decoding</h3>
 <ol class="refs">
 <li>
-<a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a><small>iteration-level scheduling&#65306;&#27599;&#36718;&#37325;&#32452; batch&#65292;&#35753;&#23436;&#25104;&#24207;&#21015;&#36864;&#20986;&#12289;&#26032;&#35831;&#27714;&#36827;&#20837;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a><small>iteration-level scheduling：每轮重组 batch，让完成序列退出、新请求进入。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a><small>&#22266;&#23450;&#22823;&#23567; KV blocks + block table&#65292;&#20943;&#23569;&#30862;&#29255;&#24182;&#25903;&#25345;&#20849;&#20139;&#21069;&#32512;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2309.06180">PagedAttention</a><small>固定大小 KV blocks + block table，减少碎片并支持共享前缀。对应 §4。</small>
 </li>
 <li>
-<a href="https://docs.vllm.ai/en/latest/design/paged_attention/">vLLM Paged Attention Design</a><small>&#25552;&#37266;&#26087; kernel walkthrough &#26159;&#21382;&#21490;&#25551;&#36848;&#65292;&#24403;&#21069; backend/manager &#24212;&#25353;&#29256;&#26412;&#26680;&#23545;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://docs.vllm.ai/en/latest/design/paged_attention/">vLLM Paged Attention Design</a><small>提醒旧 kernel walkthrough 是历史描述，当前 backend/manager 应按版本核对。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2312.07104">SGLang</a><small>&#32467;&#26500;&#21270;&#31243;&#24207; runtime&#65307;RadixAttention &#22797;&#29992;&#21069;&#32512;&#65292;FSM &#21152;&#36895;&#32422;&#26463;&#35299;&#30721;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2312.07104">SGLang</a><small>结构化程序 runtime；RadixAttention 复用前缀，FSM 加速约束解码。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2308.16369">SARATHI</a><small>chunked prefill &#19982; decode-maximal batches &#38477;&#20302;&#38271; prompt &#23545; decode &#30340;&#24178;&#25200;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2308.16369">SARATHI</a><small>chunked prefill 与 decode-maximal batches 降低长 prompt 对 decode 的干扰。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve</a><small>stall-free schedule + &#20998;&#22359; prefill&#65292;&#25552;&#39640; tail latency &#19979; serving capacity&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve</a><small>stall-free schedule + 分块 prefill，提高 tail latency 下 serving capacity。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2407.00023">Preble</a><small>&#20998;&#24067;&#24335; prompt-aware &#35843;&#24230;&#65292;&#22312;&#21069;&#32512;&#20146;&#21644;&#21644;&#36127;&#36733;&#22343;&#34913;&#20043;&#38388;&#20248;&#21270;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2407.00023">Preble</a><small>分布式 prompt-aware 调度，在前缀亲和和负载均衡之间优化。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2401.08671">DeepSpeed-FastGen</a><small>Dynamic SplitFuse &#21160;&#24577;&#32452;&#21512; prompt/decode &#24037;&#20316;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2401.08671">DeepSpeed-FastGen</a><small>Dynamic SplitFuse 动态组合 prompt/decode 工作。对应 §3。</small>
 </li>
 <li>
-<a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server</a><small>slots&#12289;continuous batching&#12289;prompt cache&#12289;SSE ping &#21644; metrics &#30340;&#24037;&#31243;&#36873;&#39033;&#12290;&#23545;&#24212; &sect;2&#12289;&sect;5&#12289;&sect;6&#12290;</small>
+<a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server</a><small>slots、continuous batching、prompt cache、SSE ping 和 metrics 的工程选项。对应 §2、§5、§6。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2401.09670">DistServe</a><small>Prefill/Decode &#20998;&#27744;&#65292;&#20998;&#21035;&#20248;&#21270; TTFT/TPOT&#65292;&#20294;&#38656;&#20256;&#36882; KV&#12290;&#23545;&#24212; &sect;3&#12289;&sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2401.09670">DistServe</a><small>Prefill/Decode 分池，分别优化 TTFT/TPOT，但需传递 KV。对应 §3、§4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2311.18677">Splitwise</a><small>&#25353; prompt processing &#21644; generation &#30340;&#36164;&#28304;&#29305;&#24449;&#25286;&#20998;&#38454;&#27573;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2311.18677">Splitwise</a><small>按 prompt processing 和 generation 的资源特征拆分阶段。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2408.08147">P/D-Serve</a><small>Gateway &#20934;&#20837;&#21644; KV device-to-device &#36716;&#31227;&#30340;&#20998;&#31163;&#26381;&#21153;&#23454;&#29616;&#38382;&#39064;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://arxiv.org/abs/2408.08147">P/D-Serve</a><small>Gateway 准入和 KV device-to-device 转移的分离服务实现问题。对应 §3。</small>
 </li>
 <li>
-<a href="https://nvidia.github.io/TensorRT-LLM/1.2.0rc3/features/disagg-serving.html">TensorRT-LLM Disaggregated Serving</a><small>KV exchange manager &#19982;&#20256;&#36755;&#36890;&#20449;&#35299;&#32806;&#65292;&#25551;&#36848;&#29983;&#20135;&#23454;&#29616;&#36793;&#30028;&#12290;&#23545;&#24212; &sect;3&#12290;</small>
+<a href="https://nvidia.github.io/TensorRT-LLM/1.2.0rc3/features/disagg-serving.html">TensorRT-LLM Disaggregated Serving</a><small>KV exchange manager 与传输通信解耦，描述生产实现边界。对应 §3。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2207.00032">DeepSpeed Inference</a><small>&#22810; GPU&#12289;&#31232;&#30095; kernel &#21644; CPU/NVMe &#24322;&#26500;&#25512;&#29702;&#36335;&#24452;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2207.00032">DeepSpeed Inference</a><small>多 GPU、稀疏 kernel 和 CPU/NVMe 异构推理路径。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2211.05102">Efficiently Scaling Transformer Inference</a><small>&#20197;&#25299;&#25169;&#21644; latency &#20026;&#32422;&#26463;&#36873;&#25321;&#24182;&#34892;&#31574;&#30053;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2211.05102">Efficiently Scaling Transformer Inference</a><small>以拓扑和 latency 为约束选择并行策略。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/1909.08053">Megatron-LM</a><small>&#23618;&#20869; Tensor Parallel &#20999;&#20998;&#21644;&#36890;&#20449;&#25554;&#20837;&#30340;&#22522;&#30784;&#26426;&#21046;&#65307;&#35757;&#32451;&#32467;&#35770;&#19981;&#30452;&#25509;&#36801;&#31227;&#25512;&#29702;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/1909.08053">Megatron-LM</a><small>层内 Tensor Parallel 切分和通信插入的基础机制；训练结论不直接迁移推理。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2104.04473">Megatron-LM GPU Clusters</a><small>Tensor/Pipeline/Data parallel &#32452;&#21512;&#21450;&#35268;&#27169;&#25193;&#23637;&#30340;&#36890;&#20449;&#25104;&#26412;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2104.04473">Megatron-LM GPU Clusters</a><small>Tensor/Pipeline/Data parallel 组合及规模扩展的通信成本。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2211.17192">Speculative Decoding</a><small>draft &#25552;&#35758;&#12289;target &#39564;&#35777;&#65292;&#20197;&#25509;&#21463;/&#20462;&#27491;&#35268;&#21017;&#32500;&#25345; target &#20998;&#24067;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2211.17192">Speculative Decoding</a><small>draft 提议、target 验证，以接受/修正规则维持 target 分布。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2401.10774">Medusa</a><small>&#22810;&#35299;&#30721;&#22836;&#20505;&#36873;&#26641;&#24182;&#30001;&#20027;&#27169;&#22411;&#24182;&#34892;&#39564;&#35777;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2401.10774">Medusa</a><small>多解码头候选树并由主模型并行验证。对应 §4。</small>
 </li>
 <li>
-<a href="https://arxiv.org/abs/2401.15077">EAGLE</a><small>&#22312;&#39640;&#23618;&#29305;&#24449;&#31354;&#38388;&#33609;&#25311;&#65292;&#22788;&#29702;&#29305;&#24449;&#19981;&#30830;&#23450;&#24615;&#20197;&#25552;&#39640;&#25509;&#21463;&#29575;&#12290;&#23545;&#24212; &sect;4&#12290;</small>
+<a href="https://arxiv.org/abs/2401.15077">EAGLE</a><small>在高层特征空间草拟，处理特征不确定性以提高接受率。对应 §4。</small>
 </li>
 </ol>
-<h3>&#21327;&#35758;&#12289;DOM &#21644;&#35266;&#27979;</h3>
+<h3>协议、DOM 和观测</h3>
 <ol class="refs">
 <li>
-<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">WHATWG SSE</a><small>SSE UTF-8&#12289;&#23383;&#27573;&#35299;&#26512;&#12289;&#31354;&#34892; dispatch &#21644;&#37325;&#36830;&#35821;&#20041;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">WHATWG SSE</a><small>SSE UTF-8、字段解析、空行 dispatch 和重连语义。对应 §5。</small>
 </li>
 <li>
-<a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events">MDN SSE</a><small>EventSource&#12289;keepalive &#21644;&#26381;&#21153;&#31471; event-stream &#23454;&#36341;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events">MDN SSE</a><small>EventSource、keepalive 和服务端 event-stream 实践。对应 §5。</small>
 </li>
 <li>
-<a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch Streaming</a><small>ReadableStream &#21644; TextDecoderStream &#28040;&#36153;&#21709;&#24212; body&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">MDN Fetch Streaming</a><small>ReadableStream 和 TextDecoderStream 消费响应 body。对应 §5。</small>
 </li>
 <li>
-<a href="https://streams.spec.whatwg.org/">WHATWG Streams</a><small>&#27969;&#38431;&#21015;&#12289;TransformStream &#21644; backpressure&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://streams.spec.whatwg.org/">WHATWG Streams</a><small>流队列、TransformStream 和 backpressure。对应 §5。</small>
 </li>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc9113.html">RFC 9113 HTTP/2</a><small>stream/frame/flow control&#65307;&#24212;&#29992; SSE event &#19982;&#20256;&#36755;&#24103;&#36793;&#30028;&#19981;&#21516;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://www.rfc-editor.org/rfc/rfc9113.html">RFC 9113 HTTP/2</a><small>stream/frame/flow control；应用 SSE event 与传输帧边界不同。对应 §5。</small>
 </li>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc9114.html">RFC 9114 HTTP/3</a><small>HTTP over QUIC stream &#30340;&#24182;&#34892;&#21644;&#27969;&#25511;&#21046;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://www.rfc-editor.org/rfc/rfc9114.html">RFC 9114 HTTP/3</a><small>HTTP over QUIC stream 的并行和流控制。对应 §5。</small>
 </li>
 <li>
-<a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/">OTel GenAI conventions</a><small>model&#12289;usage&#12289;cache token&#12289;finish reason &#31561;&#23646;&#24615;&#65292;&#25935;&#24863;&#20869;&#23481;&#38656;&#25511;&#21046;&#37319;&#38598;&#12290;&#23545;&#24212; &sect;6&#12290;</small>
+<a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/">OTel GenAI conventions</a><small>model、usage、cache token、finish reason 等属性，敏感内容需控制采集。对应 §6。</small>
 </li>
 <li>
-<a href="https://opentelemetry.io/docs/specs/semconv/http/http-spans/">OTel HTTP spans</a><small>client/server span &#36793;&#30028;&#19982;&#24322;&#24120;&#23646;&#24615;&#65292;&#36143;&#36890;&#20256;&#36755;&#38454;&#27573;&#12290;&#23545;&#24212; &sect;6&#12290;</small>
+<a href="https://opentelemetry.io/docs/specs/semconv/http/http-spans/">OTel HTTP spans</a><small>client/server span 边界与异常属性，贯通传输阶段。对应 §6。</small>
 </li>
 <li>
-<a href="https://spec.commonmark.org/">CommonMark</a><small>&#22359;/&#34892;&#20869;&#35821;&#27861;&#23548;&#33268;&#27969;&#24335; Markdown &#20013;&#38388;&#24577;&#24182;&#19981;&#23436;&#25972;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://spec.commonmark.org/">CommonMark</a><small>块/行内语法导致流式 Markdown 中间态并不完整。对应 §5。</small>
 </li>
 <li>
-<a href="https://dom.spec.whatwg.org/">WHATWG DOM</a><small>Document/Node &#26356;&#26032;&#26159; text delta &#21040;&#30028;&#38754;&#30340;&#26368;&#32456;&#26144;&#23556;&#12290;&#23545;&#24212; &sect;5&#12290;</small>
+<a href="https://dom.spec.whatwg.org/">WHATWG DOM</a><small>Document/Node 更新是 text delta 到界面的最终映射。对应 §5。</small>
 </li>
 </ol>
 <div class="note">
-<b>&#29256;&#26412;&#36793;&#30028;&#65306;</b>&#19981;&#21516;&#20844;&#21496;&#20135;&#21697;&#20869;&#37096;&#20998;&#23618;&#21644;&#21629;&#21517;&#19981;&#21516;&#65307;&#33509;&#20351;&#29992;&#31532;&#19977;&#26041;&#27169;&#22411; API&#65292;&#19978;&#36848;&#32593;&#20851;/&#38431;&#21015;/&#25512;&#29702;&#31995;&#32479;&#20250;&#23884;&#22871;&#19968;&#23618;&#12290;&#26694;&#26550;&#32454;&#33410;&#24517;&#39035;&#25353;&#23454;&#38469;&#37096;&#32626; commit &#39564;&#35777;&#65292;&#35770;&#25991;&#24615;&#33021;&#25968;&#19981;&#33021;&#36328;&#30828;&#20214;&#22806;&#25512;&#12290;</div></section><footer><p>&#21333;&#25991;&#20214;&#29256; &middot; 2026-11-29&#12290;&#22270;&#31034;&#22343;&#21547; title/desc &#21644;&#26126;&#30830;&#22270;&#20363;&#65307;&#39029;&#38754;&#26412;&#36523;&#26080;&#22806;&#37096;&#33050;&#26412;&#12289;&#23383;&#20307;&#21644;&#22270;&#20687;&#36164;&#28304;&#65292;&#21442;&#32771;&#38142;&#25509;&#38656;&#32852;&#32593;&#12290;</p></footer></main>
+<b>版本边界：</b>不同公司产品内部分层和命名不同；若使用第三方模型 API，上述网关/队列/推理系统会嵌套一层。框架细节必须按实际部署 commit 验证，论文性能数不能跨硬件外推。</div>
+    </section>
+
+    <footer>
+      <span>v2.0 · 逻辑重构与全链路图文增强版 · 完整保留 57 步与论文设计空间</span>
+      <span>Frontier AI Learning Notes</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色模式' : '切换深色模式';
+  });
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+  }, { passive: true });
+  const links = document.querySelectorAll('#tocList a');
+  const secs = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-18% 0px -72% 0px' });
+  secs.forEach(s => obs.observe(s));
+})();
+</script>
 </body>
 </html>
