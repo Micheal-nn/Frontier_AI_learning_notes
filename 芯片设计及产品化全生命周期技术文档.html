@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>芯片设计及产品化全生命周期技术文档｜从 0 到 AI/GPU 集群落地</title>
+  <style>
+    /* ===================== 自包含主题变量（零外部依赖） ===================== */
+    :root {
+      color-scheme: light;
+      --background: #f3f6fb;
+      --foreground: #122235;
+      --card: #ffffff;
+      --content: #f0f4fa;
+      --content-hover: #e6eef8;
+      --secondary: #e7f0fc;
+      --secondary-foreground: #123c69;
+      --muted-foreground: #52657a;
+      --placeholder: #7c8fa3;
+      --border: #d3dee9;
+      --border-strong: #b4c6d9;
+
+      --navy: #0e2238;
+      --navy-2: #163d61;
+      --primary: #135bbb;
+      --primary-hover: #0e4a9a;
+      --primary-foreground: #ffffff;
+      --primary-soft: #e7f0fc;
+
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #475569;
+
+      --success: #059669;
+      --success-soft: #e6f7f1;
+      --warning: #c26506;
+      --warning-soft: #fff5e6;
+      --error: #dc2626;
+      --error-soft: #feecec;
+
+      --shadow-sm: 0 1px 3px rgba(14, 34, 56, 0.06), 0 1px 2px rgba(14, 34, 56, 0.04);
+      --shadow-md: 0 6px 20px rgba(14, 34, 56, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0b121c;
+      --foreground: #e6eef8;
+      --card: #121d2c;
+      --content: #182638;
+      --content-hover: #20324a;
+      --secondary: #1b314e;
+      --secondary-foreground: #b8d8ff;
+      --muted-foreground: #96abc2;
+      --placeholder: #6b8199;
+      --border: #253850;
+      --border-strong: #37506f;
+
+      --navy: #070d16;
+      --navy-2: #0f2540;
+      --primary: #5aa3ff;
+      --primary-hover: #7bb6ff;
+      --primary-foreground: #07111e;
+      --primary-soft: #162b47;
+
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #94a3b8;
+
+      --success: #34d399;
+      --success-soft: #0e2e24;
+      --warning: #fbbf24;
+      --warning-soft: #2e220d;
+      --error: #f87171;
+      --error-soft: #331618;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    /* ===================== 基础重置与排版 ===================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-radius: 5px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===================== 页面骨架 ===================== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ===================== 顶部 Hero 区域 ===================== */
+    .hero {
+      background: linear-gradient(132deg, var(--navy) 0%, var(--navy-2) 65%, #1d4d77 100%);
+      color: #f4f8fd;
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.15s ease;
+    }
+    .hero-back:hover {
+      background: rgba(255, 255, 255, 0.18);
+      text-decoration: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #e0f2fe;
+      background: rgba(90, 163, 255, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #eef6ff;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background 0.15s ease;
+    }
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero-desc {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #d3e4f6;
+      max-width: 68ch;
+    }
+    .hero-desc strong { color: #ffffff; font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+    .kpi-label { font-size: 11.5px; color: #b9d4f0; }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 11.5px; color: #b9d4f0; margin-top: 2px; }
+
+    /* ===================== 吸顶主导航栏 ===================== */
+    .sticky-nav-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--foreground);
+      background: var(--content);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--content-hover); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(19, 91, 187, 0.24);
+    }
+    .nav-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* ===================== 通用卡片与排版 ===================== */
+    .view-stack { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-flush { padding: 0; overflow: hidden; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--foreground);
+      line-height: 1.35;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .pill-muted {
+      background: var(--content);
+      color: var(--muted-foreground);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--content-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+    .btn-sm { padding: 4px 10px; font-size: 11.5px; }
+
+    /* ===================== 视图 1：阶段管线与控制栏 ===================== */
+    .pipeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .role-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .role-label { font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+    .role-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .role-btn:hover { background: var(--content-hover); }
+    .role-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .phase-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    .pipeline-scroll { overflow-x: auto; padding: 4px 2px 6px; }
+    .pipeline-track {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 920px;
+    }
+    .stage-node {
+      flex: 1;
+      min-width: 90px;
+      text-align: left;
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+    .stage-node:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .stage-node-active {
+      background: var(--card);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2.5px var(--primary), var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .stage-node-bar { height: 4px; width: 100%; border-radius: 999px; margin-bottom: 8px; }
+    .stage-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted-foreground);
+    }
+    .stage-node-title { font-size: 12.5px; font-weight: 700; color: var(--foreground); margin-top: 4px; line-height: 1.25; }
+    .stage-node-dur { font-size: 11px; color: var(--muted-foreground); margin-top: 3px; }
+    .stage-arrow { display: flex; align-items: center; color: var(--muted-foreground); font-size: 12px; user-select: none; }
+    .step-dim { opacity: 0.32; filter: grayscale(0.5); }
+
+    /* ===================== 当前阶段详实主卡片 ===================== */
+    .stage-top-stripe { height: 5px; width: 100%; }
+    .stage-grid {
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .stage-col-left, .stage-col-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .stage-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .stage-phase-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .stage-title { font-size: clamp(20px, 2.3vw, 24px); font-weight: 800; line-height: 1.28; }
+    .stage-en { font-size: 12px; font-family: var(--font-mono); color: var(--muted-foreground); margin-top: 2px; }
+    .svg-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--content);
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric-box {
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .metric-k { font-size: 11px; color: var(--muted-foreground); }
+    .metric-v { font-size: 12px; font-weight: 700; color: var(--foreground); margin-top: 2px; line-height: 1.3; }
+    .callout {
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .callout-analogy { background: var(--secondary); color: var(--foreground); border-color: var(--border-strong); }
+    .callout-ai { border-left: 4px solid var(--primary); background: var(--primary-soft); }
+    .callout-gate { border-left: 4px solid var(--success); background: var(--success-soft); }
+    .callout-risk { border-left: 4px solid var(--warning); background: var(--warning-soft); }
+    .callout-title { font-weight: 700; margin-bottom: 3px; }
+    .stage-summary { font-size: 14px; line-height: 1.72; color: var(--foreground); }
+
+    .sop-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sop-list { display: flex; flex-direction: column; gap: 7px; }
+    .sop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .sop-item:hover { border-color: var(--primary); background: var(--content-hover); }
+    .sop-item input {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .sop-item span { font-size: 13px; line-height: 1.55; }
+    .check-done { text-decoration: line-through; opacity: 0.6; }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .io-box {
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .io-title { font-size: 12px; font-weight: 700; color: var(--muted-foreground); margin-bottom: 7px; }
+    .io-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+    .io-list li { display: flex; align-items: flex-start; gap: 7px; }
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .tool-tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    /* ===================== 前置知识/步进卡片网格 ===================== */
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .mini-card {
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mini-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
+    .mini-title { font-size: 13px; font-weight: 700; color: var(--foreground); }
+    .mini-desc { font-size: 12px; color: var(--muted-foreground); line-height: 1.5; }
+
+    /* ===================== 视图 2：AI 芯片 / GPU 专题 ===================== */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .lab-canvas {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .lab-side { display: flex; flex-direction: column; gap: 12px; }
+    .select-input, .text-input {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .select-input:focus, .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2.5px var(--primary-soft);
+    }
+    .text-input { width: 290px; max-width: 100%; }
+    .text-input::placeholder { color: var(--placeholder); }
+
+    .hier-list { display: flex; flex-direction: column; gap: 10px; }
+    .hier-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 3.6fr) minmax(0, 5fr) minmax(82px, 1.4fr) minmax(105px, 1.8fr);
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .bar-track {
+      height: 22px;
+      border-radius: 7px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 5px;
+      transition: width 0.35s ease;
+    }
+
+    .llm-card {
+      border-radius: 13px;
+      padding: 16px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .llm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .llm-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .util-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .util-fill { height: 100%; border-radius: 999px; transform-origin: left; }
+    .util-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted-foreground); }
+    .opt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .opt-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+    }
+
+    /* ===================== 表格样式 ===================== */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13px;
+      background: var(--card);
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--content);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--content); }
+    .td-center { text-align: center; }
+
+    /* ===================== 视图 3：甘特图 ===================== */
+    .gantt-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .gantt-ruler {
+      display: grid;
+      grid-template-columns: minmax(120px, 3fr) minmax(0, 7fr) minmax(60px, 1.5fr);
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+    }
+    .ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 3px;
+    }
+    .gantt-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 3fr) minmax(0, 7fr) minmax(60px, 1.5fr);
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .gantt-track {
+      position: relative;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      transition: left 0.3s ease, width 0.3s ease;
+    }
+
+    /* ===================== 视图 5：术语词典 ===================== */
+    .glossary-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .glossary-card {
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .glossary-card:hover { border-color: var(--primary); }
+    .glossary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .glossary-term { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--foreground); }
+    .glossary-cat {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    .glossary-desc { font-size: 12.5px; color: var(--muted-foreground); line-height: 1.58; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted-foreground);
+      font-size: 13.5px;
+    }
+
+    /* ===================== 底部 Footer ===================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* ===================== 动画关键帧 ===================== */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlide 0.25s ease-out; }
+
+    @keyframes dashFlow { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+    @keyframes dashFlowFast { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.42; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes scanDown {
+      0% { transform: translateY(0px); opacity: 0.15; }
+      15%, 85% { opacity: 0.85; }
+      100% { transform: translateY(182px); opacity: 0.15; }
+    }
+    @keyframes beamPulse { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.42; } }
+    @keyframes heatRise {
+      0% { transform: translateY(10px); opacity: 0; }
+      35% { opacity: 0.85; }
+      100% { transform: translateY(-18px); opacity: 0; }
+    }
+    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes stackLit { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+    @keyframes waveShift { from { transform: translateX(0px); } to { transform: translateX(-40px); } }
+    @keyframes dropFade {
+      0% { transform: translateY(-12px); opacity: 0; }
+      25%, 80% { opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+    @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes barGrow { 0%, 100% { transform: scaleX(0.93); opacity: 0.86; } 50% { transform: scaleX(1.02); opacity: 1; } }
+
+    .anim-dash { stroke-dasharray: 8 8; animation: dashFlow 1.6s linear infinite; }
+    .anim-dash-fast { stroke-dasharray: 5 5; animation: dashFlowFast 0.8s linear infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseGlow 2.2s ease-in-out infinite; }
+    .anim-scan { animation: scanDown 3.2s ease-in-out infinite; }
+    .anim-beam { animation: beamPulse 1.8s ease-in-out infinite; }
+    .anim-heat { animation: heatRise 2.2s ease-out infinite; }
+    .anim-heat-d1 { animation: heatRise 2.2s ease-out 0.6s infinite; }
+    .anim-heat-d2 { animation: heatRise 2.2s ease-out 1.2s infinite; }
+    .anim-cursor { animation: blinkCursor 1s steps(1) infinite; }
+    .anim-wave { animation: waveShift 2.2s linear infinite; }
+    .anim-drop { animation: dropFade 2s ease-in-out infinite; }
+    .anim-drop-d1 { animation: dropFade 2s ease-in-out 0.65s infinite; }
+    .anim-drop-d2 { animation: dropFade 2s ease-in-out 1.3s infinite; }
+    .anim-wafer { transform-box: fill-box; transform-origin: center; animation: rotateSlow 22s linear infinite; }
+    .pe-cell { transition: all 0.25s ease; }
+    .macro-node rect { transition: transform 0.15s ease, fill 0.15s ease; }
+    .macro-node:hover rect { fill: var(--secondary); }
+
+    body.pause-anim *,
+    body.pause-anim *::before,
+    body.pause-anim *::after { animation-play-state: paused !important; }
+
+    /* ===================== 响应式断点 ===================== */
+    @media (max-width: 1024px) {
+      .hero-body { grid-template-columns: 1fr; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .lab-grid { grid-template-columns: 1fr; }
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 12px 12px 44px; gap: 14px; }
+      .hero { padding: 18px; border-radius: 16px; }
+      .card { padding: 16px; }
+      .stage-grid { padding: 16px; }
+      .grid-3, .grid-2, .io-grid, .glossary-grid { grid-template-columns: 1fr; }
+      .grid-6, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hier-row { grid-template-columns: 1fr 1.2fr; gap: 6px; }
+      .hier-row .hier-bar { grid-column: 1 / -1; order: 3; }
+      .nav-hint { display: none; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .gantt-ruler, .gantt-row { grid-template-columns: 96px 1fr 52px; font-size: 11.5px; }
+    }
+    @media print {
+      .sticky-nav-wrap, .hero-actions, .pipeline-controls, #toggle-anim-btn { display: none !important; }
+      body { background: #fff; color: #111; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 顶部 Hero 与核心指标 -->
+    <header class="hero">
+      <div class="hero-top-bar">
+        <div class="hero-meta-group">
+          <a href="./index.html" class="hero-back">← 返回知识库目录</a>
+          <span class="hero-badge">
+            <span class="hero-dot anim-pulse"></span>
+            详实工程版 · 全流程动图 + AI 芯片 / GPU 深度专题
+          </span>
+        </div>
+        <div class="hero-actions">
+          <button id="toggle-anim-btn" class="hero-btn" type="button">⏸ 暂停动图</button>
+          <button id="theme-toggle-btn" class="hero-btn" type="button">🌙 深色模式</button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <h1 class="hero-title">芯片从 0 到应用到产品，需要经历哪些阶段？</h1>
+          <p class="hero-desc">
+            完整覆盖通用 SoC 与 <strong>AI 芯片 / GPU</strong> 的研发定义、RTL 验证、后端流片、晶圆制造、CoWoS+HBM 先进封装、可靠性测试、CUDA/SDK 生态与集群量产落地。每个阶段均包含 <strong>SOP 子步骤、量化指标、门禁清单、风险坑点与精细原理动图</strong>，进度自动保存于本地浏览器。
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">核心阶段</div>
+            <div class="kpi-value">9 步</div>
+            <div class="kpi-sub">45+ 子工序 SOP</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">AI/GPU 周期</div>
+            <div class="kpi-value">26–36</div>
+            <div class="kpi-sub">个月到集群交付</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">硬核术语</div>
+            <div class="kpi-value" id="glossary-count">36</div>
+            <div class="kpi-sub">支持检索与筛选</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">任务自检</div>
+            <div class="kpi-value" id="global-progress">0%</div>
+            <div class="kpi-sub" id="global-progress-sub">0/45 已完成</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 吸顶主导航视图切换 -->
+    <div class="sticky-nav-wrap">
+      <nav class="tabs no-scrollbar" role="tablist" aria-label="文档主视图">
+        <button data-tab="flow" class="tab-btn active" type="button">全流程动图解析</button>
+        <button data-tab="ai" class="tab-btn" type="button">⚡ AI 芯片 / GPU 专题</button>
+        <button data-tab="timeline" class="tab-btn" type="button">周期与成本对比</button>
+        <button data-tab="industry" class="tab-btn" type="button">产业分工矩阵</button>
+        <button data-tab="glossary" class="tab-btn" type="button">高频术语速查</button>
+      </nav>
+      <div class="nav-hint">
+        <kbd>←</kbd><kbd>→</kbd> 切换阶段
+        <button id="reset-progress-btn" class="btn btn-sm" type="button" title="清空所有已勾选的 SOP 任务">重置自检</button>
+      </div>
+    </div>
+
+    <!-- ========== 视图 1: 全流程动图解析 ========== -->
+    <main id="view-flow" class="view-stack">
+
+      <section class="card">
+        <div class="pipeline-controls">
+          <div class="role-strip no-scrollbar">
+            <span class="role-label">按主导角色高亮：</span>
+            <button data-role="all" class="role-btn active" type="button">全部</button>
+            <button data-role="fabless" class="role-btn" type="button">芯片设计 (Fabless)</button>
+            <button data-role="eda" class="role-btn" type="button">EDA / IP</button>
+            <button data-role="foundry" class="role-btn" type="button">晶圆厂 (Foundry)</button>
+            <button data-role="osat" class="role-btn" type="button">封测厂 (OSAT)</button>
+            <button data-role="oem" class="role-btn" type="button">终端/云厂 (OEM)</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button id="prev-btn" class="btn" type="button">◀ 上一步</button>
+            <button id="play-btn" class="btn btn-secondary" type="button">▶ 自动演示</button>
+            <button id="next-btn" class="btn" type="button">下一步 ▶</button>
+          </div>
+        </div>
+
+        <div class="phase-legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chart-1)"></span>一、定义与架构 (1–2)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chart-2)"></span>二、前后端设计 (3–4)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chart-3)"></span>三、制造与封测 (5–7)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chart-4)"></span>四、集成与量产 (8–9)</span>
+          </div>
+          <span>点击任意阶段卡片切换详实解析</span>
+        </div>
+
+        <div class="pipeline-scroll" id="pipeline-scroll">
+          <div id="pipeline-track" class="pipeline-track"></div>
+        </div>
+      </section>
+
+      <!-- 当前阶段详实主卡片 -->
+      <section id="stage-detail" class="card card-flush animate-in"></section>
+
+      <!-- 宏观端到端总览流程图 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">一张图看懂：从“想法”到“商品”的两道生死关</h2>
+            <p class="section-sub">第一关是<strong>流片（Tape-out）</strong>，决定硬件能不能一次点亮；第二关是<strong>先进封装产能 + 软件生态导入</strong>，决定能不能大规模卖出去。</p>
+          </div>
+          <span class="pill pill-muted">点击节点快速跳转</span>
+        </div>
+        <div id="macro-diagram" style="width:100%;overflow-x:auto;"></div>
+      </section>
+
+      <!-- 沙子到晶圆补充条 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">前置知识：一粒石英砂如何变成 12 寸超纯单晶硅片？</h2>
+            <p class="section-sub">进入第 5 步光刻车间之前，原材料硅片本身就已经是一门顶级材料科学（纯度要求 9N–11N，即 99.9999999% 以上）。</p>
+          </div>
+        </div>
+        <div class="grid-6">
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">01 硅砂还原</div><div class="mini-title">冶金级粗硅</div><div class="mini-desc">石英砂高温碳还原，纯度约 98%–99%</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">02 化学提纯</div><div class="mini-title">电子级多晶硅</div><div class="mini-desc">西门子法精馏提纯至 9N–11N</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">03 直拉长晶</div><div class="mini-title">单晶硅棒 (Ingot)</div><div class="mini-desc">CZ 法拉出直径 300mm 单晶硅</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">04 精密线切</div><div class="mini-title">原始硅片</div><div class="mini-desc">金刚石线切割，厚约 0.775 mm</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">05 研磨抛光</div><div class="mini-title">镜面抛光片</div><div class="mini-desc">CMP 达成亚纳米/原子级平坦度</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">06 检测封装</div><div class="mini-title">Prime Wafer</div><div class="mini-desc">装入 FOUP 洁净盒送往晶圆厂</div></div>
+        </div>
+      </section>
+
+      <!-- 流片版本与样片演进补充条 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">延伸速览：从首次流片到正式量产的样片版本号（Stepping）</h2>
+            <p class="section-sub">很少有复杂芯片一次完美无瑕，行业通常用字母+数字标识版图修订，并通过 MPW/ES/QS 逐级放量。</p>
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-1)">MPW 拼车流片</div><div class="mini-title">多项目晶圆</div><div class="mini-desc">多家分摊光掩模成本，适合早期原型验证或小团队</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-2)">A0 首版样片</div><div class="mini-title">Full Mask ES1</div><div class="mini-desc">全套光罩首次回片，重点点亮 Bring-up 与抓核心 Bug</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">A1 / B0 改版</div><div class="mini-title">Metal / All-layer Fix</div><div class="mini-desc">仅改上层金属层（ECO）成本低；重做底层需全套 Respin</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-4)">QS 认证样片</div><div class="mini-title">Qualification Sample</div><div class="mini-desc">功能与良率稳定，供客户整机 DVT/PVT 与可靠性认证</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--success)">CS / MP 量产</div><div class="mini-title">Commercial Mass</div><div class="mini-desc">正式商用交付，持续监控良率、DPPM 与失效分析 FA</div></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== 视图 2: AI 芯片 / GPU 专题 ========== -->
+    <section id="view-ai" class="view-stack hidden">
+
+      <!-- CPU / GPU / NPU 核心对比 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">CPU vs GPU vs NPU：为什么 AI 时代需要专用算力芯片？</h2>
+            <p class="section-sub">同样是一块硅片，把面积更多分给“控制与缓存”还是“成千上万个算术单元”，决定了它的擅长领域与能效比。</p>
+          </div>
+          <span class="pill">硅片面积分配对比</span>
+        </div>
+        <div class="grid-3" id="arch-compare-grid"></div>
+      </div>
+
+      <!-- 交互实验室 1: 脉动阵列 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">动态原理实验室 ①：脉动阵列（Systolic Array）矩阵乘法</h2>
+            <p class="section-sub">大模型的核心计算是矩阵乘加（MAC）。Google TPU 与各类 NPU 让数据在 PE 网格间像心跳一样<strong>节拍流动、反复复用</strong>，极大压低访存功耗。</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button id="sys-step-btn" class="btn" type="button">单步 ⏭</button>
+            <button id="sys-play-btn" class="btn btn-primary" type="button">⏸ 暂停</button>
+            <button id="sys-reset-btn" class="btn" type="button">重置 ↺</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-canvas">
+            <div id="systolic-svg-wrap" style="min-width:520px;"></div>
+          </div>
+          <div class="lab-side">
+            <div class="mini-card" style="gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+                <span style="color:var(--muted-foreground);">当前时钟周期</span>
+                <span id="sys-cycle-badge" class="mono" style="font-weight:700;padding:2px 8px;border-radius:6px;background:var(--primary);color:var(--primary-foreground);">Cycle 0</span>
+              </div>
+              <p id="sys-explain" style="font-size:12.5px;line-height:1.62;"></p>
+            </div>
+            <div class="mini-card" style="gap:6px;">
+              <div style="font-size:12.5px;font-weight:700;">目标计算：Y = X × W（Weight-Stationary）</div>
+              <div class="mono" style="font-size:12px;color:var(--muted-foreground);line-height:1.7;">
+                <div>X = [[1, 2], [3, 4]] (左侧流入)</div>
+                <div>W = [[2, 1], [1, 3]] (驻留 PE)</div>
+                <div id="sys-result-box" style="color:var(--foreground);font-weight:700;padding-top:4px;">Y = [[?, ?], [?, ?]]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 交互实验室 2: 内存墙与 HBM -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">动态原理实验室 ②：打破“内存墙”（DDR vs HBM3e + CoWoS）</h2>
+            <p class="section-sub">大模型推理经常不是“算不过来”，而是“数据搬不过来”。切换模式查看算力单元利用率与带宽差异。</p>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground);">
+            对比模式：
+            <select id="mem-mode-select" class="select-input">
+              <option value="compare">双模式同屏对比</option>
+              <option value="ddr">仅看传统 DDR（严重饥饿）</option>
+              <option value="hbm">仅看 HBM3e + CoWoS（满载）</option>
+            </select>
+          </label>
+        </div>
+        <div id="memory-wall-svg" class="lab-canvas"></div>
+        <div class="callout callout-ai" style="margin-top:12px;">
+          <div class="callout-title">Roofline 模型直觉：算术强度（Arithmetic Intensity = FLOPs / Byte）</div>
+          当算子的“每搬运 1 字节能做的浮点计算次数”低于硬件拐点（<strong>峰值算力 ÷ 显存带宽</strong>，例如 H100 FP16 拐点 ≈ 989 / 3.35 ≈ 295 FLOPs/B）时，芯片就会处于 <strong>Memory-bound（访存瓶颈）</strong>，此时堆再多算力也无法加速，只能靠提升显存带宽或算子融合（Kernel Fusion）破局。
+        </div>
+      </div>
+
+      <!-- 存储层级能耗与延迟金字塔 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">为什么芯片设计师拼命做片上 SRAM？（存储层级延迟与能耗）</h2>
+            <p class="section-sub">同样读一次数据，<strong>从片外内存搬运的耗电是片内计算的数十到上百倍</strong>（行业典型数量级参考，越往下越慢越费电）。</p>
+          </div>
+          <span class="pill pill-muted">层级越低 · 能耗越高</span>
+        </div>
+        <div id="memory-hierarchy" class="hier-list"></div>
+      </div>
+
+      <!-- 大模型推理 Prefill vs Decode 动态原理图 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">AI 应用落地视角：LLM 推理的两阶段截然不同（Prefill vs Decode）</h2>
+            <p class="section-sub">同样跑一个大模型，生成第一个字和逐个吐字，对芯片算力与显存带宽的压榨点完全不同：</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="llm-card">
+            <div class="llm-head">
+              <strong style="font-size:14px;">1. Prefill（预填充 / 首字阶段）</strong>
+              <span class="llm-badge" style="background:var(--chart-1);">算力密集 Compute-bound</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted-foreground);line-height:1.65;">一次性并行处理输入的整个 Prompt（如 4000 tokens），大量矩阵-矩阵乘（GEMM），能把 GPU Tensor Core 吃满。核心用户体验指标：<strong>TTFT（首字延迟）</strong>。</p>
+            <div class="util-track">
+              <div class="util-fill" style="width:88%;background:var(--chart-1);animation:barGrow 2.4s ease-in-out infinite;"></div>
+            </div>
+            <div class="util-meta"><span>Tensor Core 利用率：~85%</span><span>瓶颈：TFLOPS 峰值算力</span></div>
+            <div class="opt-chips">
+              <span class="opt-chip">FlashAttention</span>
+              <span class="opt-chip">Chunked Prefill</span>
+              <span class="opt-chip">FP8 / BF16</span>
+            </div>
+          </div>
+
+          <div class="llm-card">
+            <div class="llm-head">
+              <strong style="font-size:14px;">2. Decode（解码 / 逐字生成阶段）</strong>
+              <span class="llm-badge" style="background:var(--chart-3);">访存密集 Memory-bound</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted-foreground);line-height:1.65;">每次只生成 1 个新 token，却要从 HBM 里把整张模型权重 + KV Cache 重新读一遍。核心用户体验指标：<strong>TPOT（每字吐字速度）</strong>。</p>
+            <div class="util-track">
+              <div class="util-fill" style="width:22%;background:var(--chart-3);animation:barGrow 2.4s ease-in-out 0.6s infinite;"></div>
+            </div>
+            <div class="util-meta"><span>Tensor Core 利用率：~15%–25%</span><span>瓶颈：HBM 显存带宽</span></div>
+            <div class="opt-chips">
+              <span class="opt-chip">KV Cache 量化</span>
+              <span class="opt-chip">Continuous Batching</span>
+              <span class="opt-chip">PD 分离 / 投机解码</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 代表性 AI 芯片工程量级对比表 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">代表性 AI 算力芯片工程特征对比（行业典型公开量级参考）</h2>
+            <p class="section-sub">不同厂商在单芯粒 vs Chiplet、制程、显存容量、片间互联与软件生态上各有取舍。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>芯片类别 / 代表</th>
+                <th>制程 / 封装</th>
+                <th>显存配置</th>
+                <th>片间互联</th>
+                <th>单卡 TDP</th>
+                <th>核心生态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>NVIDIA H100 SXM</strong></td><td>TSMC 4N · CoWoS-S</td><td>80 GB HBM3 (3.35 TB/s)</td><td>NVLink 4 (900 GB/s)</td><td class="tabular">700 W</td><td>CUDA / TensorRT</td></tr>
+              <tr><td><strong>NVIDIA B200 (双芯粒)</strong></td><td>TSMC 4NP · CoWoS-L</td><td>192 GB HBM3e (~8 TB/s)</td><td>NVLink 5 (1.8 TB/s)</td><td class="tabular">1000–1200 W</td><td>CUDA / NVL72</td></tr>
+              <tr><td><strong>AMD MI300X (多芯粒)</strong></td><td>5nm+6nm · 3D Chiplet</td><td>192 GB HBM3 (5.3 TB/s)</td><td>Infinity Fabric</td><td class="tabular">750 W</td><td>ROCm / Triton</td></tr>
+              <tr><td><strong>Google TPU v5p (ASIC)</strong></td><td>先进制程 · 2.5D</td><td>95 GB HBM (2.76 TB/s)</td><td>ICI / 3D Torus</td><td class="tabular">~450 W (液冷)</td><td>XLA / JAX</td></tr>
+              <tr><td><strong>消费级旗舰 RTX 4090</strong></td><td>TSMC 4N · 传统基板</td><td>24 GB GDDR6X (1 TB/s)</td><td>PCIe Gen4 x16</td><td class="tabular">450 W</td><td>CUDA / DirectX</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AI 芯片从单卡到万卡集群 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">AI GPU 的终局不是“一颗芯片”，而是“超算机柜”</h2>
+            <p class="section-sub">从封装内互连到万卡集群组网，每一层都在解决“更低延迟通信”与“更高供电散热密度”。</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--chart-1)">L1 · 封装级（Package）</div>
+            <div class="mini-title">GPU Die + HBM 堆叠</div>
+            <div class="mini-desc">突破光罩面积限制（Chiplet），通过 CoWoS 实现 TB/s 级片内与显存互联。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--chart-2)">L2 · 模组级（Board）</div>
+            <div class="mini-title">OAM / PCIe 加速卡</div>
+            <div class="mini-desc">解决 700W–1200W 单卡供电（VRM）、高速信号完整性及冷板液冷散热。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--chart-3)">L3 · 机柜级（SuperPod）</div>
+            <div class="mini-title">8 卡 / 72 卡 NVLink 域</div>
+            <div class="mini-desc">铜缆背板/高速交换芯片让几十张卡共享统一显存地址空间，低延迟通信。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--chart-4)">L4 · 集群级（Cluster）</div>
+            <div class="mini-title">万卡 IB / RoCE 训练中心</div>
+            <div class="mini-desc">结合 Megatron/DeepSpeed 分布式框架、故障自愈与断点续训保障高可用。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 3: 周期与成本对比 ========== -->
+    <section id="view-timeline" class="view-stack hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">不同类型芯片的开发周期参考（甘特图）</h2>
+            <p class="section-sub">多阶段存在合理并行（如 RTL 尚未完全冻结即启动后端 Floorplan，回片前即启动软件仿真开发）。</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button data-chip="mcu" class="chip-btn btn" type="button">消费级 IoT MCU</button>
+            <button data-chip="soc" class="chip-btn btn btn-primary" type="button">旗舰手机 SoC</button>
+            <button data-chip="ai_gpu" class="chip-btn btn" type="button">AI 训练/推理 GPU</button>
+            <button data-chip="auto" class="chip-btn btn" type="button">车规自动驾驶芯片</button>
+          </div>
+        </div>
+
+        <div id="gantt-summary" class="grid-3"></div>
+        <div id="gantt-chart" class="gantt-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">为什么芯片越往后改 Bug 越贵？（试错成本“10 倍法则”）</h2>
+            <p class="section-sub">每往后跨一个阶段，修复同一缺陷的资金与时间代价呈指数级上升（柱高为对数直观示意，标注为典型相对倍率）。</p>
+          </div>
+        </div>
+        <div id="cost-curve" style="width:100%;overflow-x:auto;"></div>
+      </div>
+
+      <!-- 良率直观公式卡片 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">为什么大面积 AI GPU 这么贵？（晶圆良率 Poisson 直观公式）</h2>
+            <p class="section-sub">假设晶圆缺陷密度 <strong>D₀</strong> 相同，单片面积 <strong>A</strong> 越大，单颗恰好避开微尘缺陷的概率呈指数下降：<span class="mono" style="font-weight:700;color:var(--foreground);">Y ≈ e<sup>−D₀ · A</sup></span></p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--success)">小面积 MCU（~10 mm²）</div>
+            <div class="mini-title">单晶圆产出数千颗 · 良率 >98%</div>
+            <div class="mini-desc">即便晶圆上有几十处随机微尘，也仅波及极少数裸片，摊薄成本极低。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--chart-2)">手机 SoC（~100–130 mm²）</div>
+            <div class="mini-title">单晶圆产出数百颗 · 良率 ~80%–90%</div>
+            <div class="mini-desc">处于先进制程甜点面积区间，兼顾性能与规模制造经济性。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num" style="color:var(--warning)">旗舰 AI GPU（~800+ mm²）</div>
+            <div class="mini-title">单晶圆仅几十颗 · 良率显著更敏感</div>
+            <div class="mini-desc">迫使厂商采用 Chiplet 拆分 + Harvesting 坏核屏蔽降级售卖策略。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVT/DVT/PVT/MP 详表 -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">产品导入试产四阶段详细对照表（EVT → DVT → PVT → MP）</h2>
+            <p class="section-sub">芯片点亮只是硬件研发的终点，整机试产通过才是商业化量产的起点。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>阶段</th>
+                <th>全称</th>
+                <th>典型样本量</th>
+                <th>核心验证目标</th>
+                <th>放行准出标准</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono" style="font-weight:700;">EVT</td><td>工程验证测试</td><td>几十台</td><td>基本功能通电、原理图排错、核心散热与功耗实测</td><td>硬件无致命设计缺陷，可进开模</td></tr>
+              <tr><td class="mono" style="font-weight:700;">DVT</td><td>设计验证测试</td><td>百台 ~ 千台</td><td>模具成型件、高低温跌落、EMC/安规认证</td><td>设计冻结，拿到全部上市认证</td></tr>
+              <tr><td class="mono" style="font-weight:700;">PVT</td><td>生产验证测试</td><td>千台 ~ 万台</td><td>验证正式量产线治具、贴片良率、组装节拍</td><td>直通良率达标（如 ≥97%）</td></tr>
+              <tr><td class="mono" style="font-weight:700;color:var(--success);">MP</td><td>正式大规模量产</td><td>十万 ~ 百万级</td><td>稳定产能爬坡、供应链弹性、售后失效分析 FA</td><td>持续交付并监控客诉 DPPM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 4: 产业分工矩阵 ========== -->
+    <section id="view-industry" class="view-stack hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">谁来做哪一步？半导体三大商业模式对比</h2>
+            <p class="section-sub">现代芯片高度专业化分工；在 AI GPU 领域，先进晶圆厂同时承担光刻与 CoWoS 先进封装。</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pill pill-muted"><span style="color:var(--primary)">●</span> 主导负责</span>
+            <span class="pill pill-muted"><span style="color:var(--warning)">◐</span> 协同 / 部分</span>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="mini-card">
+            <div class="mini-title">Fabless 模式（无晶圆厂设计）</div>
+            <div class="mini-desc">专注定义、前后端设计与软件生态，制造封测外包。代表：英伟达、AMD、苹果、高通、华为海思、寒武纪。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Foundry + OSAT 模式（代工与封测）</div>
+            <div class="mini-desc">代工厂运营光刻与 CoWoS 产线，封测厂负责传统与部分先进封测。代表：台积电、中芯国际；日月光、长电、通富微电。</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">IDM 模式（垂直整合制造）</div>
+            <div class="mini-desc">全链条自有，尤其在 HBM 存储与模拟/功率芯片占主导。代表：SK 海力士、三星、美光、英特尔、TI、英飞凌。</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="industry-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">AI 算力供应链“五大卡脖子”关键瓶颈环节</h2>
+            <p class="section-sub">哪怕芯片设计全部完成，以下任一上游产能紧张，都可能直接制约万卡集群的交付节奏。</p>
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-1)">光刻设备</div><div class="mini-title">EUV / High-NA</div><div class="mini-desc">先进逻辑制程唯一选择，交期与维护门槛极高。</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-2)">先进封装</div><div class="mini-title">CoWoS 产能</div><div class="mini-desc">过去两年 AI GPU 供不应求最核心的产能闸口。</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-3)">高带宽显存</div><div class="mini-title">HBM3e / HBM4</div><div class="mini-desc">多层 DRAM 垂直堆叠与良率控制难度极高。</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--chart-4)">封装载板</div><div class="mini-title">大尺寸 ABF 基板</div><div class="mini-desc">层数多达十几至二十余层，热翘曲控制严苛。</div></div>
+          <div class="mini-card"><div class="mini-num" style="color:var(--success)">高速互连</div><div class="mini-title">800G/1.6T 光模块</div><div class="mini-desc">决定跨机柜 IB/RoCE 集群组网带宽与稳定性。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 5: 高频术语速查 ========== -->
+    <section id="view-glossary" class="view-stack hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title">芯片 &amp; AI/GPU 高频术语速查词典（<span id="glossary-title-count">36</span> 词）</h2>
+            <p class="section-sub">覆盖从需求定义、设计验证、制造封测到大模型集群的高频缩略语，支持实时搜索与分类筛选。</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <input id="glossary-search" class="text-input" type="search" placeholder="搜索术语，如 HBM / STA / MPW / KV Cache..." />
+            <span id="glossary-match-badge" class="pill pill-muted tabular">36 / 36</span>
+          </div>
+        </div>
+
+        <div id="glossary-filters" class="glossary-filters"></div>
+        <div id="glossary-grid" class="glossary-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Frontier AI 学习笔记 · 芯片设计及产品化全生命周期技术文档（单文件离线版，零外部依赖）</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="./index.html">← 返回目录</a>
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ===================== 安全本地存储辅助 =====================
+    const STORAGE_KEY_TASKS = 'chip_lifecycle_done_tasks_v1';
+    const STORAGE_KEY_THEME = 'chip_lifecycle_theme_v1';
+
+    function safeLoad(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch { return fallback; }
+    }
+    function safeSave(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    // ===================== 核心数据定义 =====================
+    const PHASE_META = {
+      1: { name: '定义与架构', color: 'var(--chart-1)' },
+      2: { name: '前后端设计', color: 'var(--chart-2)' },
+      3: { name: '制造与封测', color: 'var(--chart-3)' },
+      4: { name: '集成与量产', color: 'var(--chart-4)' }
+    };
+
+    const STAGES = [
+      {
+        id: 1,
+        phase: 1,
+        short: '产品定义',
+        title: '产品定义与规格制定',
+        en: 'Product Definition & Spec',
+        duration: '1–3 个月',
+        roles: ['fabless', 'oem'],
+        leadRole: '产品规划 / 市场与架构负责人',
+        analogy: '就像盖大楼前先确定：这是写字楼、住宅还是超算中心？要盖几层？预算和工期多少？',
+        summary: '在写下第一行硬件代码之前，必须搞清楚“这颗芯片卖给谁、解决什么核心痛点、凭什么比竞品强”。这是决定商业成败最关键的一步——技术再强，产品定义错了也会颗粒无收。',
+        aiNote: 'AI 芯片/GPU 的核心 KPI 不再只是“峰值算力 TOPS/TFLOPS”，更关键的是<strong>有效算力（MFU）</strong>、<strong>显存容量与带宽（HBM3e/HBM4）</strong>、<strong>多卡互联带宽（NVLink/SerDes）</strong>以及低精度支持（FP16 / BF16 / FP8 / FP4）。通常需要提前 2 年押注大模型演进方向。',
+        metrics: [
+          { k: '核心平衡', v: 'PPA 三角权衡' },
+          { k: 'AI 算存比', v: 'Roofline 模型' },
+          { k: '立项周期', v: '4–12 周评审' }
+        ],
+        tasks: [
+          '市场调研与竞品对标，明确目标场景（手机、AI 训练/推理、汽车、IoT）',
+          '确定核心指标 PPA 平衡：性能（Performance）、功耗（Power）、面积/成本（Area）',
+          '定义关键接口与规格：算力 TOPS、工艺节点（如 3nm/28nm）、显存带宽与互联协议',
+          '测算研发预算、光掩模/封装单颗 BOM 成本、定价毛利与上市窗口期',
+          '完成 MRD/PRD 与架构立项评审（Kick-off Gate），冻结一级产品指标'
+        ],
+        inputs: ['市场需求洞察', '算法/模型演进趋势', '晶圆厂工艺与封装路标'],
+        outputs: ['MRD 市场需求文档', 'PRD / Spec 规格书草案', 'ROI 商业与成本评估报告'],
+        gate: 'Spec Freeze：关键功耗、面积、接口与目标客户达成一致签字。',
+        tools: ['竞品拆解', 'PPA 估算模型', 'Roofline 算力瓶颈分析'],
+        risk: '规格“贪大求全”（Spec Creep）导致面积暴涨、功耗失控、或错过新一代大模型训练窗口期。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">PPA 核心权衡三角（动态平衡寻优）</text>
+            <polygon points="210,64 112,216 308,216" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="210,96 146,198 274,198" fill="var(--chart-1)" fill-opacity="0.14" stroke="var(--chart-1)" stroke-width="1.5" class="anim-dash"/>
+            <circle cx="210" cy="64" r="8" fill="var(--chart-1)" class="anim-pulse"/>
+            <circle cx="112" cy="216" r="8" fill="var(--chart-2)" class="anim-pulse" style="animation-delay:0.5s"/>
+            <circle cx="308" cy="216" r="8" fill="var(--chart-3)" class="anim-pulse" style="animation-delay:1s"/>
+            <text x="210" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Performance 性能 / 算力</text>
+            <text x="108" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Power 功耗 / TDP</text>
+            <text x="312" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Area 面积 / 成本</text>
+            <circle cx="210" cy="156" r="32" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.45" class="anim-pulse"/>
+            <rect x="158" y="138" width="104" height="36" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="210" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">Spec 目标点</text>
+            <text x="210" y="169" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">最佳商业平衡</text>
+            <rect x="24" y="84" width="84" height="48" rx="8" fill="var(--card)" stroke="var(--border)"/>
+            <text x="66" y="103" text-anchor="middle" font-size="11" font-weight="600" fill="var(--chart-4)">AI 新增维度</text>
+            <text x="66" y="119" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">HBM 带宽</text>
+            <rect x="312" y="84" width="84" height="48" rx="8" fill="var(--card)" stroke="var(--border)"/>
+            <text x="354" y="103" text-anchor="middle" font-size="11" font-weight="600" fill="var(--chart-4)">互联维度</text>
+            <text x="354" y="119" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">NVLink/FP8</text>
+          </svg>
+        `
+      },
+      {
+        id: 2,
+        phase: 1,
+        short: '架构设计',
+        title: '系统架构与微架构设计',
+        en: 'Architecture & Micro-architecture',
+        duration: '2–4 个月',
+        roles: ['fabless', 'eda'],
+        leadRole: '首席架构师 / 算法协同团队',
+        analogy: '画出大楼的总平面图：高速电梯放哪、主干道多宽、怎么避免上下班严重堵车。',
+        summary: '将抽象的产品需求翻译成可落地的系统蓝图。架构师决定计算单元排布、片上网络（NoC）拓扑、缓存层级、软硬件分工与安全隔离机制，并用周期精确仿真模型验证吞吐瓶颈。',
+        aiNote: 'AI 芯片/GPU 的架构灵魂在于<strong>数据流（Dataflow）与并行调度</strong>：GPU 采用海量 SM（流多处理器）+ <strong>Tensor Core</strong> + SIMT 线程束调度；专用 NPU 常采用<strong>脉动阵列（Systolic Array）</strong>或近存计算。片上共享 SRAM 大小（常见 30–256 MB）直接决定算子融合上限。',
+        metrics: [
+          { k: '典型片上 SRAM', v: '30–256 MB' },
+          { k: '访存能耗差', v: '片外可达片内 100×' },
+          { k: '建模语言', v: 'C++ / SystemC' }
+        ],
+        tasks: [
+          '确定指令集架构（ARM / RISC-V / 自研 SIMT·ISA）及核心 IP 自研/外购清单',
+          '软硬件协同划分：矩阵乘、Attention 等高频算子下沉专用硬件加速引擎',
+          '设计片上网络（NoC）、共享 SRAM / L2 Cache 与 HBM/DDR 内存控制器',
+          '规划功耗域（Power Domain）、时钟域（CDC）及硬件安全机制（TEE/加密）',
+          '用 C/C++ / SystemC 搭建性能黄金模型，跑通关键 Benchmark 排查瓶颈'
+        ],
+        inputs: ['Spec 规格书', '典型模型/算法负载', 'IP 选型清单'],
+        outputs: ['微架构规范文档（MAS）', 'C/SystemC 黄金模型', '寄存器与接口协议定义'],
+        gate: 'Architecture Freeze：带宽、延迟、面积估算均在 Spec 容差内（±10%）。',
+        tools: ['SystemC', 'gem5', 'GPGPU-Sim', 'Python 建模'],
+        risk: '片上总线带宽或 SRAM 容量估算不足导致“内存墙”瓶颈，流片后无法通过软件补救。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">SoC / AI GPU 片上高速数据流架构</text>
+            <rect x="28" y="48" width="364" height="196" rx="12" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2"/>
+            <rect x="44" y="64" width="102" height="58" rx="8" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="95" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">CPU / 调度</text>
+            <text x="95" y="106" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">任务编排</text>
+            <rect x="159" y="64" width="102" height="58" rx="8" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="210" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Tensor Core</text>
+            <text x="210" y="106" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">FP8/BF16 矩阵</text>
+            <rect x="274" y="64" width="102" height="58" rx="8" fill="var(--chart-3)" fill-opacity="0.18" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="325" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">共享 SRAM</text>
+            <text x="325" y="106" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">片上高速缓存</text>
+            <rect x="44" y="138" width="332" height="28" rx="6" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="1.5"/>
+            <line x1="56" y1="152" x2="364" y2="152" stroke="var(--primary)" stroke-width="2.5" class="anim-dash-fast"/>
+            <text x="210" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">NoC 高速片上互连（数据脉冲流动）</text>
+            <line x1="95" y1="122" x2="95" y2="138" stroke="var(--chart-1)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="210" y1="122" x2="210" y2="138" stroke="var(--chart-2)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="325" y1="122" x2="325" y2="138" stroke="var(--chart-3)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="95" y1="166" x2="95" y2="180" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="210" y1="166" x2="210" y2="180" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="325" y1="166" x2="325" y2="180" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+            <rect x="44" y="180" width="102" height="48" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="95" y="201" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">HBM 控制器</text>
+            <text x="95" y="216" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">TB/s 级显存</text>
+            <rect x="159" y="180" width="102" height="48" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="210" y="201" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">DMA / 引擎</text>
+            <text x="210" y="216" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">异步数据搬运</text>
+            <rect x="274" y="180" width="102" height="48" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="325" y="201" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">NVLink / PCIe</text>
+            <text x="325" y="216" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">多卡高速互联</text>
+          </svg>
+        `
+      },
+      {
+        id: 3,
+        phase: 2,
+        short: '前端设计',
+        title: '前端逻辑设计与验证',
+        en: 'RTL Design & Verification',
+        duration: '4–10 个月',
+        roles: ['fabless', 'eda'],
+        leadRole: 'IC 前端设计 / DV 验证工程师',
+        analogy: '像写一套不能随时打热补丁的超级软件，必须穷尽测试到几乎零漏洞。',
+        summary: '用硬件描述语言（Verilog/SystemVerilog）编写电路 RTL 逻辑，然后投入全团队 60%–70% 的人力进行功能验证、形式验证与硬件仿真加速，确保逻辑零致命 Bug，并综合成门级网表。',
+        aiNote: 'AI GPU 规模动辄上千亿晶体管，纯软件仿真太慢（仅几 Hz），必须依赖<strong>大型硬件仿真器（Emulator，如 Palladium/ZeBu，可达数 MHz）</strong>直接跑真实大模型算子，重点校验 <strong>FP8/BF16 舍入误差、稀疏计算边界与多卡同步死锁</strong>。',
+        metrics: [
+          { k: '验证人力占比', v: '60%–70%' },
+          { k: '覆盖率签核目标', v: '代码/功能 ≥99%' },
+          { k: '仿真速度差', v: 'Emulator 快 10⁵×' }
+        ],
+        tasks: [
+          '编写 RTL 代码并集成高速 IP（如 HBM PHY、PCIe Gen5/6、SerDes、TEE）',
+          '执行静态检查（Lint / CDC 跨时钟域 / RDC 跨复位域）提前扫除亚稳态',
+          '搭建 UVM 验证平台与黄金模型比对，运行亿级随机测试向量',
+          '利用 Emulator / FPGA 原型验证系统加速跑通真实内核与 AI 算子',
+          '执行逻辑综合（Synthesis）生成门级网表并插入 DFT（Scan/MBIST）可测性电路'
+        ],
+        inputs: ['微架构规范（MAS）', 'IP 交付包', '工艺库（PDK）'],
+        outputs: ['门级网表（Gate-level Netlist）', '覆盖率签核报告', 'SDC 时序约束'],
+        gate: 'RTL Freeze & Netlist Release：所有 P0/P1 Bug 清零，覆盖率达标。',
+        tools: ['Verilog / SV', 'UVM', 'Palladium / ZeBu', 'Design Compiler'],
+        risk: '浮点精度舍入误差或片上多核死锁逃逸到流片后，极难靠软件完全规避。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">RTL → 逻辑门 → 实时滚动仿真波形</text>
+            <rect x="24" y="54" width="160" height="86" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="36" y="74" font-size="12" font-weight="600" fill="var(--chart-2)">RTL (Verilog)</text>
+            <text x="36" y="94" font-size="11" font-family="monospace" fill="var(--foreground)">always @(posedge clk)</text>
+            <text x="44" y="110" font-size="11" font-family="monospace" fill="var(--foreground)">acc &lt;= acc + a * b;</text>
+            <text x="36" y="128" font-size="11" fill="var(--muted-foreground)">乘加 MAC 行为描述</text>
+            <line x1="186" y1="97" x2="222" y2="97" stroke="var(--primary)" stroke-width="2.2" class="anim-dash-fast"/>
+            <text x="204" y="88" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">综合</text>
+            <rect x="226" y="54" width="170" height="86" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="238" y="74" font-size="12" font-weight="600" fill="var(--chart-1)">门级网表 (Netlist)</text>
+            <line x1="244" y1="92" x2="268" y2="92" stroke="var(--chart-2)" stroke-width="2" class="anim-dash-fast"/>
+            <line x1="244" y1="108" x2="268" y2="108" stroke="var(--chart-2)" stroke-width="2" class="anim-dash-fast"/>
+            <path d="M268 84 H282 A16 16 0 0 1 282 116 H268 Z" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <line x1="298" y1="100" x2="322" y2="100" stroke="var(--success)" stroke-width="2" class="anim-dash-fast"/>
+            <rect x="322" y="84" width="38" height="36" rx="4" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="1.5" class="anim-pulse"/>
+            <text x="341" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">FF</text>
+            <line x1="360" y1="100" x2="380" y2="100" stroke="var(--success)" stroke-width="2" class="anim-dash-fast"/>
+            <text x="311" y="132" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">亿万级晶体管门电路</text>
+            <rect x="24" y="158" width="372" height="86" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="36" y="177" font-size="12" font-weight="600" fill="var(--foreground)">UVM 功能仿真波形（持续扫描验证中）</text>
+            <clipPath id="waveClip"><rect x="72" y="182" width="218" height="52"/></clipPath>
+            <text x="36" y="200" font-size="11" font-family="monospace" fill="var(--muted-foreground)">CLK</text>
+            <g clip-path="url(#waveClip)">
+              <polyline class="anim-wave" points="72,202 92,202 92,186 112,186 112,202 132,202 132,186 152,186 152,202 172,202 172,186 192,186 192,202 212,202 212,186 232,186 232,202 252,202 252,186 272,186 272,202 292,202 292,186 312,186 312,202 332,202" fill="none" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <polyline class="anim-wave" style="animation-duration:3.4s" points="72,226 112,226 116,212 152,212 156,226 212,226 216,212 272,212 276,226 332,226" fill="none" stroke="var(--success)" stroke-width="2"/>
+            </g>
+            <text x="36" y="222" font-size="11" font-family="monospace" fill="var(--muted-foreground)">OUT</text>
+            <rect x="304" y="186" width="76" height="44" rx="6" fill="var(--success)" fill-opacity="0.16" stroke="var(--success)"/>
+            <text x="342" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">PASS</text>
+            <text x="342" y="222" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">99.4%</text>
+          </svg>
+        `
+      },
+      {
+        id: 4,
+        phase: 2,
+        short: '后端与流片',
+        title: '后端物理设计与流片签核',
+        en: 'Physical Design & Tape-out',
+        duration: '3–6 个月',
+        roles: ['fabless', 'eda', 'foundry'],
+        leadRole: 'IC 后端 / Signoff 签核团队',
+        analogy: '把城市蓝图画成每一根电缆、水管和楼栋的厘米级施工图，并用扫描仪逐层检查零冲突。',
+        summary: '将网表变成真实三维几何图形（GDSII 版图），在指甲盖到巴掌大的面积里摆下数百亿甚至上千亿晶体管并完成十几层金属布线，保证时序收敛、压降可控与散热均衡。',
+        aiNote: '旗舰 AI GPU 面积常逼近甚至突破单次光刻<strong>光罩极限（Reticle Limit ≈ 858 mm²）</strong>，必须采用 <strong>Chiplet（芯粒）拆分设计</strong>，再通过高速 Die-to-Die 接口缝合。后端最大难题是解决超大电流（1000A+）引发的 <strong>IR Drop 压降与局部热点</strong>。',
+        metrics: [
+          { k: '金属互连层数', v: '15–18+ 层' },
+          { k: '单次曝光极限', v: '≈ 858 mm²' },
+          { k: '物理签核项', v: 'DRC/LVS/EM/IR' }
+        ],
+        tasks: [
+          '布局规划（Floorplan）：划定 SM/Tensor 阵列、SRAM、HBM PHY 与电源网格位置',
+          '自动布局布线（P&R）与时钟树综合（CTS），抑制超大面积下的时钟偏斜',
+          '静态时序分析（STA）：确保所有 Corner（高低温/快慢工艺）无 Setup/Hold 违例',
+          '功耗与可靠性签核：EM/IR Drop 电迁移压降分析、热密度分析',
+          '物理验证清零（DRC / LVS / ERC / 天线效应），输出 GDSII 正式流片（Tape-out）'
+        ],
+        inputs: ['门级网表', 'SDC 时序约束', '晶圆厂 PDK'],
+        outputs: ['GDSII / OASIS 终版版图', 'Signoff 签核报告', '光掩模制作指令'],
+        gate: 'Tape-out Signoff：DRC/LVS 零致命报错、STA 全角收敛、IR Drop 达标。',
+        tools: ['Innovus / ICC2', 'PrimeTime', 'Calibre', 'RedHawk-SC'],
+        risk: '超大功率 GPU 若 IR Drop 分析不准，局部电压骤降会导致高频计算随机翻转出错（SDC）。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">AI GPU 双芯粒版图扫描签核 (GDSII)</text>
+            <rect x="28" y="50" width="224" height="196" rx="6" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.8"/>
+            <rect x="34" y="56" width="212" height="184" rx="3" fill="none" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <rect x="42" y="66" width="90" height="164" rx="4" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="87" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">GPU Die 0</text>
+            <text x="87" y="154" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">SM + Tensor</text>
+            <rect x="148" y="66" width="90" height="164" rx="4" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="193" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">GPU Die 1</text>
+            <text x="193" y="154" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">SM + Tensor</text>
+            <rect x="128" y="106" width="24" height="84" rx="3" fill="var(--primary)" fill-opacity="0.35" stroke="var(--primary)" stroke-width="1.2"/>
+            <line x1="132" y1="120" x2="148" y2="120" stroke="var(--primary)" stroke-width="1.5" class="anim-dash-fast"/>
+            <line x1="132" y1="148" x2="148" y2="148" stroke="var(--primary)" stroke-width="1.5" class="anim-dash-fast"/>
+            <line x1="132" y1="176" x2="148" y2="176" stroke="var(--primary)" stroke-width="1.5" class="anim-dash-fast"/>
+            <g class="anim-scan">
+              <rect x="30" y="54" width="220" height="5" fill="var(--success)" fill-opacity="0.8"/>
+              <rect x="30" y="59" width="220" height="12" fill="var(--success)" fill-opacity="0.18"/>
+            </g>
+            <rect x="268" y="50" width="128" height="196" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="282" y="74" font-size="12" font-weight="600" fill="var(--foreground)">Signoff 签核门禁</text>
+            <text x="282" y="100" font-size="12" fill="var(--success)">✓ STA 时序收敛</text>
+            <text x="282" y="126" font-size="12" fill="var(--success)">✓ DRC 规则检查</text>
+            <text x="282" y="152" font-size="12" fill="var(--success)">✓ LVS 版图一致</text>
+            <text x="282" y="178" font-size="12" fill="var(--success)">✓ IR Drop / 热图</text>
+            <rect x="280" y="198" width="104" height="34" rx="7" fill="var(--primary)" class="anim-pulse"/>
+            <text x="332" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary-foreground)">Tape-out 流片</text>
+          </svg>
+        `
+      },
+      {
+        id: 5,
+        phase: 3,
+        short: '晶圆制造',
+        title: '晶圆制造（点沙成金）',
+        en: 'Wafer Fabrication (Foundry)',
+        duration: '2–4 个月',
+        roles: ['foundry'],
+        leadRole: '晶圆代工厂（Foundry）',
+        analogy: '用人类最精密的“纳米级打印机”，在如镜面般的硅片上循环曝光、雕刻上百层立体微建筑。',
+        summary: '晶圆厂根据 GDSII 制作光掩模（Mask），在超洁净室中对 8/12 寸单晶硅片循环执行光刻、刻蚀、离子注入、薄膜沉积、抛光等 500–1000+ 道工序。',
+        aiNote: '顶级 AI GPU 与云端 ASIC 抢占最先进制程（如<strong>台积电 N4P / N3 / N2</strong>）。由于单颗裸片面积极大，一片 12 寸晶圆切出来的旗舰 GPU Die 通常只有几十颗，微尘缺陷对良率杀伤力远高于手机芯片。',
+        metrics: [
+          { k: 'EUV 光刻波长', v: '13.5 nm' },
+          { k: '总工艺步数', v: '500–1000+ 步' },
+          { k: '洁净室标准', v: 'ISO Class 1–3' }
+        ],
+        tasks: [
+          '根据 GDSII 版图与 OPC（光学邻近校正）制作高精度光掩模版（Mask）',
+          '涂胶与光刻（Lithography）：用 DUV/EUV 光束将电路图形投影至光刻胶',
+          '刻蚀（Etch）与薄膜沉积（CVD/PVD/ALD）：雕出纳米沟槽并填充金属/绝缘层',
+          '离子注入掺杂形成晶体管源漏极，高温退火激活载流子',
+          '化学机械抛光（CMP）逐层磨平，循环数十次并用电子束抽检缺陷'
+        ],
+        inputs: ['GDSII 版图文件', '光掩模（Mask）', '高纯度单晶硅片'],
+        outputs: ['布满裸片（Die）的成品晶圆', 'PCM 电性监控报告'],
+        gate: 'WAT（晶圆验收测试）：晶体管阈值电压、漏电流符合工艺规范。',
+        tools: ['EUV/DUV 光刻机', '干法刻蚀机', 'ALD 沉积', 'CMP 抛光'],
+        risk: '大面积 Die 对缺陷密度极为敏感，初期良率（Yield）爬坡慢将直接拖累全球算力交付。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">EUV 动态曝光过程 &amp; 12 寸晶圆旋转检视</text>
+            <rect x="24" y="52" width="194" height="192" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <rect x="76" y="64" width="90" height="24" rx="6" fill="var(--chart-4)" fill-opacity="0.28" stroke="var(--chart-4)" stroke-width="1.5"/>
+            <text x="121" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">EUV 光源脉冲</text>
+            <polygon points="88,88 154,88 164,114 78,114" fill="var(--chart-4)" class="anim-beam"/>
+            <rect x="54" y="114" width="134" height="12" rx="2" fill="var(--foreground)"/>
+            <rect x="80" y="114" width="18" height="12" fill="var(--card)"/>
+            <rect x="112" y="114" width="22" height="12" fill="var(--card)"/>
+            <rect x="148" y="114" width="14" height="12" fill="var(--card)"/>
+            <text x="121" y="140" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">光掩模（Mask）</text>
+            <ellipse cx="121" cy="158" rx="44" ry="10" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="121" y="162" text-anchor="middle" font-size="11" fill="var(--foreground)">光学缩小 4×</text>
+            <polygon points="88,168 154,168 142,202 100,202" fill="var(--chart-4)" class="anim-beam" style="animation-delay:0.2s"/>
+            <rect x="44" y="202" width="154" height="10" fill="var(--chart-3)" fill-opacity="0.55"/>
+            <rect x="44" y="212" width="154" height="18" rx="2" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)"/>
+            <text x="121" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">硅片 + 光刻胶</text>
+            <g class="anim-wafer">
+              <circle cx="314" cy="144" r="76" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2.5"/>
+              <g stroke="var(--border)" stroke-width="1" fill="var(--chart-3)" fill-opacity="0.22">
+                <rect x="276" y="88" width="22" height="22"/><rect x="303" y="88" width="22" height="22"/><rect x="330" y="88" width="22" height="22"/>
+                <rect x="256" y="114" width="22" height="22"/><rect x="283" y="114" width="22" height="22"/><rect x="310" y="114" width="22" height="22"/><rect x="337" y="114" width="22" height="22"/>
+                <rect x="256" y="140" width="22" height="22"/><rect x="283" y="140" width="22" height="22"/><rect x="310" y="140" width="22" height="22"/><rect x="337" y="140" width="22" height="22"/>
+                <rect x="276" y="166" width="22" height="22"/><rect x="303" y="166" width="22" height="22"/><rect x="330" y="166" width="22" height="22"/>
+              </g>
+              <rect x="310" y="140" width="22" height="22" fill="var(--error)" fill-opacity="0.65"/>
+            </g>
+            <text x="314" y="241" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">12 寸晶圆（红格为坏 Die）</text>
+          </svg>
+        `
+      },
+      {
+        id: 6,
+        phase: 3,
+        short: '测试与封装',
+        title: '晶圆测试（CP）与先进封装',
+        en: 'CP Test, Dicing & CoWoS Packaging',
+        duration: '1–3 个月',
+        roles: ['osat', 'foundry'],
+        leadRole: '晶圆厂先进封装 / OSAT 封测厂',
+        analogy: '先体检挑出好胚子，再把算力心脏和高速显存“紧挨着”装进同一块超级散热装甲里。',
+        summary: '裸片（Die）脆弱且焊盘极密。封测先用探针台剔除坏 Die（避免浪费封装成本），再切割、贴片、互联、塑封，实现保护、导热与引脚扇出。',
+        aiNote: '先进封装已成为 AI 芯片的<strong>产能瓶颈核心</strong>！旗舰 GPU 依赖 <strong>CoWoS（2.5D 硅中介层）</strong>将 2 颗计算 Die 与 6–12 颗 <strong>HBM3e/HBM4 高带宽显存</strong>并排精密封装，通过微凸点（Micro-bump）实现 TB/s 级极短距离直连。',
+        metrics: [
+          { k: '封装演进', v: 'WB → FC → 2.5D/3D' },
+          { k: 'HBM3e 单颗带宽', v: '≥ 1.2 TB/s' },
+          { k: '微凸点间距', v: '约 25–45 μm' }
+        ],
+        tasks: [
+          'CP 晶圆探针测试：筛选已知良好裸片（KGD），输出晶圆良率图谱（Wafer Map）',
+          '晶圆减薄（Back Grinding）与激光/刀片切割（Dicing）',
+          '制作硅中介层（Interposer）与 TSV 硅通孔，将算力 Die 与 HBM 精密对准倒装焊',
+          '填充底填胶（Underfill）缓解热应力翘曲，安装 ABF 大尺寸封装基板',
+          '贴附高导热 TIM 与金属均热盖（Lid），并完成 X-Ray / 超声波无损检测'
+        ],
+        inputs: ['算力晶圆', 'HBM 显存堆叠', 'ABF 载板与中介层'],
+        outputs: ['2.5D 先进封装成品', 'CP 良率图谱'],
+        gate: 'KGD 与封装无损检测（CSAM/X-Ray）通过，无翘曲分层或虚焊。',
+        tools: ['探针台', 'CoWoS-S / CoWoS-L', '倒装焊机', 'TSV 硅通孔'],
+        risk: '一颗大尺寸 CoWoS 封装中途报废，意味着连同昂贵的 HBM 与多颗 GPU Die 一并损毁。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">AI GPU CoWoS 封装：数据高速流动 &amp; 热量散出</text>
+            <g stroke="var(--error)" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M135 66 Q141 56 135 48" class="anim-heat"/>
+              <path d="M170 66 Q176 56 170 48" class="anim-heat-d1"/>
+              <path d="M255 66 Q261 56 255 48" class="anim-heat-d2"/>
+              <path d="M290 66 Q296 56 290 48" class="anim-heat"/>
+            </g>
+            <path d="M56 78 H364 V156 H338 V98 H82 V156 H56 Z" fill="var(--muted-foreground)" fill-opacity="0.28" stroke="var(--foreground)" stroke-width="1.5"/>
+            <text x="210" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">散热均热盖 (接液冷冷板)</text>
+            <rect x="108" y="98" width="98" height="12" fill="var(--chart-4)" fill-opacity="0.5"/>
+            <rect x="218" y="98" width="94" height="12" fill="var(--chart-4)" fill-opacity="0.5"/>
+            <rect x="108" y="110" width="98" height="44" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" stroke-width="1.8"/>
+            <text x="157" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU 算力 Die</text>
+            <rect x="218" y="110" width="94" height="44" rx="3" fill="var(--chart-2)" fill-opacity="0.32" stroke="var(--chart-2)" stroke-width="1.8"/>
+            <text x="265" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">HBM3e 显存</text>
+            <rect x="86" y="162" width="248" height="20" rx="2" fill="var(--chart-3)" fill-opacity="0.28" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <line x1="120" y1="172" x2="300" y2="172" stroke="var(--primary)" stroke-width="2.5" class="anim-dash-fast"/>
+            <text x="210" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">硅中介层 (TB/s 级水平互连)</text>
+            <rect x="56" y="202" width="308" height="18" rx="3" fill="var(--chart-5)" fill-opacity="0.3" stroke="var(--chart-5)" stroke-width="1.5"/>
+            <text x="210" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">ABF 封装基板</text>
+            <g fill="var(--foreground)" fill-opacity="0.78">
+              <circle cx="76" cy="228" r="5.5"/><circle cx="110" cy="228" r="5.5"/><circle cx="144" cy="228" r="5.5"/><circle cx="178" cy="228" r="5.5"/>
+              <circle cx="212" cy="228" r="5.5"/><circle cx="246" cy="228" r="5.5"/><circle cx="280" cy="228" r="5.5"/><circle cx="314" cy="228" r="5.5"/><circle cx="348" cy="228" r="5.5"/>
+            </g>
+            <text x="210" y="249" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">BGA 焊球 → 焊接至加速卡 PCB</text>
+          </svg>
+        `
+      },
+      {
+        id: 7,
+        phase: 3,
+        short: '终测认证',
+        title: '成品终测（FT）与可靠性认证',
+        en: 'Final Test, SLT & Qualification',
+        duration: '1–4 个月',
+        roles: ['osat', 'fabless'],
+        leadRole: '测试与质量可靠性团队（TE/QA）',
+        analogy: '出厂前的“终极高考”加“魔鬼体能测试”——把优等生、普通生精确分档并筛出隐患品。',
+        summary: '对封装后的成品芯片进行全功能、高频及极端温度压力测试，并根据实测表现分档（Binning），确保交付到客户手中的每一颗都稳定可靠。',
+        aiNote: 'AI GPU 单卡功耗可达 700W–1200W，测试机台（ATE）本身就需要配备<strong>主动液冷与超大供电模块</strong>。此外必须通过 <strong>SLT（系统级测试）</strong>直接跑真实大模型负载，并通过 <strong>Harvesting（坏核屏蔽）</strong>提升大 Die 有效良率。',
+        metrics: [
+          { k: 'HTOL 老化时长', v: '通常 1000 小时' },
+          { k: '车规温度标准', v: '-40°C ~ 125°C+' },
+          { k: '终测核心指标', v: 'DPPM 百万分之一' }
+        ],
+        tasks: [
+          'ATE 终测：DC 开短路、漏电（IDDQ）、Scan/MBIST、高速 SerDes 与 HBM 通道',
+          '速度与核心数分档（Binning / Harvesting）：坏掉 1 个 SM 可屏蔽降级售卖',
+          'SLT 系统级测试：在接近真实服务器的环境里连续烤机运行压力算子',
+          '可靠性认证：高温老化（HTOL/Burn-in）、温度循环（TC）、湿热（HAST）、ESD',
+          '输出量产测试程序与可靠性认证报告（消费级/工业级/车规级 AEC-Q100）'
+        ],
+        inputs: ['封装成品芯片', '高功率测试板', 'SLT 烤机系统'],
+        outputs: ['分档合格品（Good Units）', '量产测试报告', '可靠性认证报告'],
+        gate: 'Qualification Pass：HTOL/HAST/TC/ESD 全部满足目标行业失效率标准。',
+        tools: ['ATE 测试机', '主动温控液冷头', 'SLT 集群', 'AEC-Q100'],
+        risk: '早期失效或“静默数据损坏（SDC）”芯片混入万卡训练集群，会让数天训练结果悄然出错。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">ATE 终测动态分档 (Binning) &amp; 温域标准</text>
+            <rect x="24" y="52" width="176" height="40" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="112" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">待测 GPU 批次 (ATE)</text>
+            <circle cx="88" cy="100" r="4" fill="var(--success)" class="anim-drop"/>
+            <circle cx="112" cy="100" r="4" fill="var(--chart-2)" class="anim-drop-d1"/>
+            <circle cx="136" cy="100" r="4" fill="var(--error)" class="anim-drop-d2"/>
+            <rect x="24" y="114" width="176" height="34" rx="7" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)"/>
+            <text x="112" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bin 1 · 满血旗舰版</text>
+            <rect x="24" y="156" width="176" height="34" rx="7" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)"/>
+            <text x="112" y="177" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bin 2 · 屏蔽核心/降频</text>
+            <rect x="24" y="198" width="176" height="34" rx="7" fill="var(--error)" fill-opacity="0.18" stroke="var(--error)"/>
+            <text x="112" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bin X · 不良报废/FA</text>
+            <rect x="218" y="52" width="178" height="180" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="234" y="78" font-size="12" font-weight="600" fill="var(--foreground)">典型工作温度认证对比</text>
+            <text x="234" y="108" font-size="11" fill="var(--muted-foreground)">消费级 (0°C ~ 70°C)</text>
+            <rect x="234" y="116" width="144" height="12" rx="6" fill="var(--content)"/>
+            <rect x="278" y="116" width="58" height="12" rx="6" fill="var(--chart-1)"/>
+            <text x="234" y="152" font-size="11" fill="var(--muted-foreground)">数据中心/工业 (-40°C~85°C)</text>
+            <rect x="234" y="160" width="144" height="12" rx="6" fill="var(--content)"/>
+            <rect x="252" y="160" width="96" height="12" rx="6" fill="var(--chart-2)"/>
+            <text x="234" y="196" font-size="11" fill="var(--muted-foreground)">车规级 (-40°C ~ 125°C+)</text>
+            <rect x="234" y="204" width="144" height="12" rx="6" fill="var(--content)"/>
+            <rect x="238" y="204" width="136" height="12" rx="6" fill="var(--chart-3)"/>
+          </svg>
+        `
+      },
+      {
+        id: 8,
+        phase: 4,
+        short: '点亮与软件',
+        title: '回片点亮、评估板与 AI 软件生态',
+        en: 'Bring-up, EVB & CUDA/SDK Stack',
+        duration: '2–6 个月+',
+        roles: ['fabless', 'oem'],
+        leadRole: '系统工程 / 编译器与软件团队',
+        analogy: '发动机造好了，还要配齐变速箱、辅助驾驶和全球通用的驾照体系，别人才愿意开你的车。',
+        summary: '首批工程样片（ES）回厂后完成通电点亮（Bring-up），并构建从 Bootloader、驱动、编译器到上层框架的完整软件栈，把冰冷的硅片变成开发者好用的算力。',
+        aiNote: '<strong>软件生态是 AI GPU 最深的护城河！</strong>英伟达的真正壁垒不仅是硬件，更是耕耘近 20 年的 <strong>CUDA、cuDNN、cuBLAS、TensorRT 与 NCCL</strong>。新入局 AI 芯片必须做好 PyTorch/vLLM 无缝适配与高性能算子编译器（如 Triton/MLIR）。',
+        metrics: [
+          { k: '点亮黄金时间', v: '通常 48–72 小时' },
+          { k: '核心软件投入', v: '常超硬件团队规模' },
+          { k: '典型框架适配', v: 'PyTorch / vLLM' }
+        ],
+        tasks: [
+          'First Silicon Bring-up：上电测短路→电源纹波→PLL 时钟→复位→JTAG 接通',
+          '调通核心高速链路：DDR/HBM Training 训练、PCIe 枚举、NVLink/SerDes 建链',
+          '记录芯片勘误（Errata），为少量硬件小瑕疵提供固件/驱动级绕过补丁',
+          '打磨 AI 软件栈：编译器、通信库（类 NCCL）、算子库与 PyTorch/vLLM 后端适配',
+          '交付 EVB/加速卡参考设计（SCH/PCB）与性能调优手册给首批种子客户'
+        ],
+        inputs: ['首批工程样片（ES）', '寄存器手册', 'EVB 评估板'],
+        outputs: ['量产可用 SDK & 算子库', 'EVB 开发套件', '勘误表（Errata）'],
+        gate: 'ES Ready for Customer：主干算子稳定跑通且无阻塞级软件/硬件缺陷。',
+        tools: ['示波器/JTAG', 'CUDA / ROCm', 'Triton / MLIR', 'PyTorch / vLLM'],
+        risk: '硬件纸面算力很强但缺乏成熟编译器与算子库，客户迁移成本过高导致难以商业化落地。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">AI GPU 软硬件协同生态栈（信号逐层点亮）</text>
+            <rect x="34" y="54" width="224" height="32" rx="7" fill="var(--chart-4)" fill-opacity="0.28" stroke="var(--chart-4)" stroke-width="1.5" style="animation:stackLit 3s ease-in-out 1.6s infinite"/>
+            <text x="146" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">大模型 / PyTorch / vLLM</text>
+            <rect x="34" y="92" width="224" height="32" rx="7" fill="var(--chart-3)" fill-opacity="0.25" stroke="var(--chart-3)" stroke-width="1.5" style="animation:stackLit 3s ease-in-out 1.2s infinite"/>
+            <text x="146" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">算子库 &amp; 集合通信 (cuDNN / NCCL)</text>
+            <rect x="34" y="130" width="224" height="32" rx="7" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5" style="animation:stackLit 3s ease-in-out 0.8s infinite"/>
+            <text x="146" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">编译器 &amp; 运行时 (CUDA / Triton)</text>
+            <rect x="34" y="168" width="224" height="32" rx="7" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.5" style="animation:stackLit 3s ease-in-out 0.4s infinite"/>
+            <text x="146" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Kernel Driver / Firmware / BSP</text>
+            <rect x="34" y="206" width="224" height="34" rx="7" fill="var(--primary)"/>
+            <text x="146" y="227" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary-foreground)">物理 AI GPU（EVB / 加速卡）</text>
+            <rect x="278" y="54" width="118" height="186" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="337" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Bring-up 终端</text>
+            <rect x="290" y="96" width="94" height="78" rx="6" fill="var(--content)" stroke="var(--border)"/>
+            <text x="298" y="114" font-size="11" font-family="monospace" fill="var(--success)">&gt; Power OK</text>
+            <text x="298" y="130" font-size="11" font-family="monospace" fill="var(--success)">&gt; HBM Train</text>
+            <text x="298" y="146" font-size="11" font-family="monospace" fill="var(--success)">&gt; NVLink Up</text>
+            <text x="298" y="162" font-size="11" font-family="monospace" fill="var(--foreground)">AI Ready<tspan class="anim-cursor">_</tspan></text>
+            <text x="337" y="198" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">硬件点亮后</text>
+            <text x="337" y="216" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">软件栈持续迭代</text>
+          </svg>
+        `
+      },
+      {
+        id: 9,
+        phase: 4,
+        short: '整机量产',
+        title: '整机导入、超算集群与量产支持',
+        en: 'Design-in, PVT & AI Cluster Deployment',
+        duration: '3–9 个月+',
+        roles: ['oem', 'fabless', 'osat'],
+        leadRole: 'OEM 服务器 / 终端厂 & FAE',
+        analogy: '菜品终于正式上桌，从几十份试吃到大规模中央厨房供应，并持续保障品质与升级。',
+        summary: '芯片真正被集成到手机、汽车或 AI 服务器机柜中，经历 EVT → DVT → PVT → MP 试产爬坡与整机认证，最终大规模商用交付。',
+        aiNote: '对云端 AI 芯片而言，终端产品就是<strong>高密度液冷 AI 服务器与万卡集群</strong>。导入阶段不仅要测主板，更要攻克<strong>整机柜百千瓦级供电、CDU 液冷防漏、高速铜缆/光模块信号衰减</strong>，以及大规模训练的故障自愈与监控。',
+        metrics: [
+          { k: '整机柜功耗', v: '可达 100–130 kW' },
+          { k: 'PVT 放行良率', v: '通常要求 ≥97%' },
+          { k: '集群可用率', v: '追求 >95% 有效训练' }
+        ],
+        tasks: [
+          'Design-in 整机联调：协助服务器/终端厂完成供电、散热、高速 PCB 与结构设计',
+          '试产阶段推进：EVT（工程验证）→ DVT（设计验证）→ PVT（生产试产）→ MP（量产）',
+          '通过整机电磁兼容（EMC）、无线射频、安规与数据中心准入认证（CCC/CE/FCC）',
+          '产能调度、良率爬坡、双源供应链管理避免单一节点断供',
+          'FAE 驻场排障、失效分析（FA）闭环以及全生命周期驱动/固件 OTA 迭代'
+        ],
+        inputs: ['量产芯片/模组', 'SDK & 参考设计', '机柜/终端结构'],
+        outputs: ['上市终端 / AI 超算机柜', '量产良率报表', '持续固件与算子更新'],
+        gate: 'MP Release：直通良率、EMC/安规认证及供应链齐套全部达标。',
+        tools: ['SMT 产线', 'EMC 暗室', '液冷测试台', '集群运维监控'],
+        risk: '供应链错判导致 CoWoS/HBM 缺货断供，或数据中心大规模部署时出现光模块/散热故障。',
+        svg: () => `
+          <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="404" height="254" rx="14" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="24" y="34" font-size="13" font-weight="600" fill="var(--foreground)">量产爬坡四阶段：EVT → DVT → PVT → MP</text>
+            <rect x="26" y="138" width="82" height="72" rx="8" fill="var(--chart-1)" fill-opacity="0.24" stroke="var(--chart-1)" stroke-width="1.5" style="animation:stackLit 3.2s ease-in-out 0s infinite"/>
+            <text x="67" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">EVT</text>
+            <text x="67" y="182" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">工程验证</text>
+            <text x="67" y="198" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">几十台</text>
+            <rect x="122" y="114" width="82" height="96" rx="8" fill="var(--chart-2)" fill-opacity="0.24" stroke="var(--chart-2)" stroke-width="1.5" style="animation:stackLit 3.2s ease-in-out 0.6s infinite"/>
+            <text x="163" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">DVT</text>
+            <text x="163" y="166" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">设计验证</text>
+            <text x="163" y="184" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">百台/开模</text>
+            <rect x="218" y="88" width="82" height="122" rx="8" fill="var(--chart-3)" fill-opacity="0.24" stroke="var(--chart-3)" stroke-width="1.5" style="animation:stackLit 3.2s ease-in-out 1.2s infinite"/>
+            <text x="259" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">PVT</text>
+            <text x="259" y="148" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">生产试产</text>
+            <text x="259" y="166" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">千台验产线</text>
+            <rect x="314" y="60" width="80" height="150" rx="8" fill="var(--success)" fill-opacity="0.25" stroke="var(--success)" stroke-width="2" style="animation:stackLit 3.2s ease-in-out 1.8s infinite"/>
+            <text x="354" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="var(--success)">MP</text>
+            <text x="354" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">正式量产</text>
+            <text x="354" y="156" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">终端 / 集群</text>
+            <text x="354" y="176" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">规模交付</text>
+            <line x1="26" y1="226" x2="388" y2="226" stroke="var(--primary)" stroke-width="2.2" class="anim-dash-fast"/>
+            <text x="210" y="246" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">产量递增 · 缺陷收敛 · 液冷机柜/终端正式上市</text>
+          </svg>
+        `
+      }
+    ];
+
+    const CHIP_TIMELINES = {
+      mcu: {
+        name: '消费级 IoT MCU（成熟制程 40nm/55nm）',
+        total: '约 14–18 个月',
+        maskCost: '数十万~百万美元级',
+        cert: '消费级常规认证',
+        bars: [
+          { id: 1, start: 0, dur: 1.2 }, { id: 2, start: 1.0, dur: 1.5 },
+          { id: 3, start: 2.2, dur: 3.5 }, { id: 4, start: 5.0, dur: 2.2 },
+          { id: 5, start: 7.2, dur: 2.0 }, { id: 6, start: 9.2, dur: 1.0 },
+          { id: 7, start: 10.2, dur: 1.0 }, { id: 8, start: 10.2, dur: 2.5 },
+          { id: 9, start: 12.2, dur: 3.8 }
+        ],
+        max: 16
+      },
+      soc: {
+        name: '旗舰手机 SoC（先进制程 3nm/4nm）',
+        total: '约 24–30 个月',
+        maskCost: '数千万美元级',
+        cert: '严苛消费级 + 通信认证',
+        bars: [
+          { id: 1, start: 0, dur: 2.5 }, { id: 2, start: 2.0, dur: 3.5 },
+          { id: 3, start: 4.5, dur: 7.5 }, { id: 4, start: 10.5, dur: 4.5 },
+          { id: 5, start: 15.0, dur: 3.5 }, { id: 6, start: 18.5, dur: 1.8 },
+          { id: 7, start: 20.3, dur: 1.8 }, { id: 8, start: 20.3, dur: 4.0 },
+          { id: 9, start: 23.0, dur: 5.0 }
+        ],
+        max: 28
+      },
+      ai_gpu: {
+        name: 'AI 训练/推理 GPU（3nm/4nm + CoWoS + HBM）',
+        total: '约 26–36 个月',
+        maskCost: '极高（含 Chiplet + CoWoS 排期）',
+        cert: '数据中心级 SLT + 集群联调',
+        bars: [
+          { id: 1, start: 0, dur: 3.0 }, { id: 2, start: 2.5, dur: 4.0 },
+          { id: 3, start: 5.5, dur: 8.0 }, { id: 4, start: 12.0, dur: 5.0 },
+          { id: 5, start: 17.0, dur: 3.5 }, { id: 6, start: 20.5, dur: 3.0 },
+          { id: 7, start: 23.0, dur: 2.5 }, { id: 8, start: 23.0, dur: 5.5 },
+          { id: 9, start: 27.0, dur: 6.0 }
+        ],
+        max: 33
+      },
+      auto: {
+        name: '车规自动驾驶芯片（AEC-Q100 + ISO 26262）',
+        total: '约 32–42 个月',
+        maskCost: '极高（含冗余安全岛与多轮认证）',
+        cert: '车规 AEC-Q100 / ASIL-D',
+        bars: [
+          { id: 1, start: 0, dur: 3.0 }, { id: 2, start: 2.5, dur: 4.5 },
+          { id: 3, start: 6.0, dur: 9.0 }, { id: 4, start: 13.0, dur: 5.0 },
+          { id: 5, start: 18.0, dur: 4.0 }, { id: 6, start: 22.0, dur: 2.0 },
+          { id: 7, start: 24.0, dur: 5.0 }, { id: 8, start: 25.0, dur: 6.0 },
+          { id: 9, start: 30.0, dur: 8.0 }
+        ],
+        max: 38
+      }
+    };
+
+    const GLOSSARY = [
+      { term: 'HBM', cat: 'AI / GPU', desc: 'High Bandwidth Memory 高带宽显存。通过 TSV 垂直堆叠 DRAM，紧贴 GPU 放置，打破“内存墙”。' },
+      { term: 'Tensor Core', cat: 'AI / GPU', desc: '专门加速矩阵乘加（MMA）的硬件计算单元，是大模型训练与推理的核心引擎。' },
+      { term: 'Systolic Array', cat: 'AI / GPU', desc: '脉动阵列，数据在二维计算单元网格中逐拍流动复用，能效比极高（TPU/NPU 常用）。' },
+      { term: 'CUDA', cat: 'AI / GPU', desc: '英伟达并行计算平台与编程模型，配合 cuDNN/NCCL 构成极深软件护城河。' },
+      { term: 'NVLink', cat: 'AI / GPU', desc: '高速多卡互联协议，带宽远超 PCIe，让几十张 GPU 像一张超级大卡协同训练。' },
+      { term: 'Chiplet', cat: 'AI / GPU', desc: '芯粒技术。突破光罩极限，将大芯片拆分成多个小芯粒，再通过先进封装拼合。' },
+      { term: 'Reticle Limit', cat: 'AI / GPU', desc: '光罩极限（单次曝光最大面积约 858 mm²），超大 AI GPU 必须靠 Chiplet 突破。' },
+      { term: 'FP8 / BF16', cat: 'AI / GPU', desc: 'AI 低精度浮点格式，不显著损失精度下让算力吞吐翻倍、显存占用减半。' },
+      { term: 'Memory Wall', cat: 'AI / GPU', desc: '内存墙：算力增长远超内存带宽，导致 AI 芯片常“等数据”而非“算不过来”。' },
+      { term: 'Roofline', cat: 'AI / GPU', desc: '屋顶线性能模型，用算术强度（FLOPs/Byte）直观判断算子是受限于算力还是带宽。' },
+      { term: 'MFU', cat: 'AI / GPU', desc: 'Model FLOPs Utilization，模型实际算力利用率，衡量集群训练真实效率的关键指标。' },
+      { term: 'Prefill / Decode', cat: 'AI / GPU', desc: '大模型推理两阶段：Prefill 算力密集决定首字延迟；Decode 访存密集决定吐字速度。' },
+      { term: 'KV Cache', cat: 'AI / GPU', desc: '大模型推理中缓存历史注意力键值张量，避免重复计算但大量消耗 HBM 显存与带宽。' },
+      { term: 'SerDes / RoCE', cat: 'AI / GPU', desc: '高速串行解串接口（SerDes）与无损以太网远程内存访问（RoCE），集群组网核心。' },
+      { term: 'PPA', cat: '定义与架构', desc: 'Performance（性能）、Power（功耗）、Area（面积/成本），芯片设计的核心权衡三角。' },
+      { term: 'NoC', cat: '定义与架构', desc: 'Network on Chip 片上网络，把几十上百个计算单元与缓存高速连接起来的片内“高速路网”。' },
+      { term: 'RTL', cat: '前后端设计', desc: '寄存器传输级代码（常用 Verilog 编写），描述每个时钟周期的电路逻辑行为。' },
+      { term: 'UVM', cat: '前后端设计', desc: 'Universal Verification Methodology，工业界最常用的 SystemVerilog 芯片验证方法学。' },
+      { term: 'CDC / RDC', cat: '前后端设计', desc: '跨时钟域（CDC）与跨复位域（RDC）检查，防止异步信号采样产生亚稳态导致随机故障。' },
+      { term: 'EDA', cat: '前后端设计', desc: '电子设计自动化软件（Synopsys、Cadence 等），绘制和验证亿级晶体管的必备工具。' },
+      { term: 'DFT / BIST', cat: '前后端设计', desc: '可测性设计与内建自测试（Scan/MBIST），让流片后的芯片能被测试机快速诊断故障。' },
+      { term: 'STA', cat: '前后端设计', desc: '静态时序分析，确保信号在每个时钟周期内准时到达目标触发器，无 Setup/Hold 违例。' },
+      { term: 'EM / IR Drop', cat: '前后端设计', desc: '电迁移（EM）与供电网络电压降（IR Drop）分析，对千瓦级大电流 AI 芯片尤为致命。' },
+      { term: 'DRC / LVS', cat: '前后端设计', desc: '设计规则检查（几何间距）与版图原理图一致性检查，流片前必须零致命报错。' },
+      { term: 'ECO', cat: '前后端设计', desc: 'Engineering Change Order 工程变更指令，在版图后期或改版时做最小范围金属层修补。' },
+      { term: 'GDSII', cat: '前后端设计', desc: '芯片最终二进制版图文件，交给晶圆厂制作光掩模。' },
+      { term: 'Tape-out', cat: '前后端设计', desc: '流片：完成所有签核检查后把版图送往晶圆厂开始试产的里程碑。' },
+      { term: 'MPW', cat: '制造与封测', desc: 'Multi-Project Wafer 多项目晶圆（拼车流片），多家分摊昂贵光罩成本用于早期验证。' },
+      { term: 'CMP', cat: '制造与封测', desc: '化学机械抛光，在晶圆制造每层工艺后把表面磨至原子级平坦。' },
+      { term: 'TSV / Interposer', cat: '制造与封测', desc: '硅通孔（垂直导电通道）与硅中介层（2.5D 高密度横向互连桥），先进封装基石。' },
+      { term: 'CoWoS', cat: '制造与封测', desc: '2.5D 先进封装代表技术，将 GPU 与 HBM 并排互连在同一硅中介层上。' },
+      { term: 'ABF', cat: '制造与封测', desc: '味之素堆积膜封装载板，大尺寸高性能 GPU/CPU 不可或缺的多层有机基板材料。' },
+      { term: 'KGD', cat: '制造与封测', desc: 'Known Good Die，经过 CP 晶圆测试筛选确认的已知良好裸片，避免浪费先进封装。' },
+      { term: 'SLT', cat: '制造与封测', desc: 'System Level Test 系统级测试，在真实服务器环境跑负载以抓出隐蔽高频故障。' },
+      { term: 'HTOL / HAST', cat: '制造与封测', desc: '高温工作寿命（常 1000h）与高加速温湿度应力测试，核心可靠性验证项目。' },
+      { term: 'Bring-up', cat: '集成与量产', desc: '回片后第一次上电“点亮”、打通 HBM/链路并跑起基础代码的过程。' }
+    ];
+
+    // ===================== 状态管理 =====================
+    let currentStageId = 1;
+    let activeRole = 'all';
+    let activeChip = 'soc';
+    let activeGlossaryCat = '全部';
+    let autoPlayTimer = null;
+    let animationsPaused = false;
+    const completedTasks = new Set(safeLoad(STORAGE_KEY_TASKS, []));
+
+    let sysCycle = 0;
+    let sysPlaying = true;
+    let sysTimer = null;
+
+    const byId = (id) => document.getElementById(id);
+    const getStage = (id) => STAGES.find(s => s.id === id) || STAGES[0];
+
+    function applyTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      byId('theme-toggle-btn').textContent = next === 'dark' ? '☀️ 浅色模式' : '🌙 深色模式';
+      safeSave(STORAGE_KEY_THEME, next);
+    }
+
+    function updateGlobalProgress() {
+      const total = STAGES.reduce((sum, s) => sum + s.tasks.length, 0);
+      const done = completedTasks.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      byId('global-progress').textContent = `${pct}%`;
+      byId('global-progress-sub').textContent = `${done}/${total} 已完成`;
+      byId('glossary-count').textContent = String(GLOSSARY.length);
+      byId('glossary-title-count').textContent = String(GLOSSARY.length);
+    }
+
+    function persistTasks() {
+      safeSave(STORAGE_KEY_TASKS, Array.from(completedTasks));
+    }
+
+    // ===================== 视图 1 渲染 =====================
+    function renderPipeline() {
+      const track = byId('pipeline-track');
+      track.innerHTML = STAGES.map((s, idx) => {
+        const meta = PHASE_META[s.phase];
+        const isActive = s.id === currentStageId;
+        const roleMatch = activeRole === 'all' || s.roles.includes(activeRole);
+        const doneCount = s.tasks.filter((_, ti) => completedTasks.has(`${s.id}-${ti}`)).length;
+        return `
+          <button
+            type="button"
+            data-stage-id="${s.id}"
+            class="stage-node ${isActive ? 'stage-node-active' : ''} ${roleMatch ? '' : 'step-dim'}"
+          >
+            <div class="stage-node-bar" style="background:${meta.color}"></div>
+            <div class="stage-node-top">
+              <span class="mono" style="font-weight:700;color:${meta.color}">0${s.id}</span>
+              <span class="tabular">${doneCount}/${s.tasks.length}</span>
+            </div>
+            <div class="stage-node-title">${s.short}</div>
+            <div class="stage-node-dur">${s.duration}</div>
+          </button>
+          ${idx < STAGES.length - 1 ? '<div class="stage-arrow">→</div>' : ''}
+        `;
+      }).join('');
+
+      track.querySelectorAll('.stage-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAutoPlay();
+          currentStageId = Number(btn.dataset.stageId);
+          renderPipeline();
+          renderStageDetail();
+        });
+      });
+
+      const activeBtn = track.querySelector('.stage-node-active');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function renderStageDetail() {
+      const s = getStage(currentStageId);
+      const meta = PHASE_META[s.phase];
+      const container = byId('stage-detail');
+      container.classList.remove('animate-in');
+      void container.offsetWidth;
+      container.classList.add('animate-in');
+
+      const stageDone = s.tasks.filter((_, ti) => completedTasks.has(`${s.id}-${ti}`)).length;
+      const tasksHtml = s.tasks.map((t, ti) => {
+        const key = `${s.id}-${ti}`;
+        const checked = completedTasks.has(key);
+        return `
+          <label class="sop-item">
+            <input type="checkbox" data-task-key="${key}" ${checked ? 'checked' : ''} />
+            <span class="${checked ? 'check-done' : ''}">${ti + 1}. ${t}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="stage-top-stripe" style="background:${meta.color}"></div>
+        <div class="stage-grid">
+          <div class="stage-col-left">
+            <div class="stage-badges">
+              <span class="stage-phase-badge" style="background:${meta.color}">第 ${s.id} 步 · ${meta.name}</span>
+              <span class="pill pill-muted">参考耗时：${s.duration}</span>
+              <span class="pill pill-muted tabular">本阶段自检：${stageDone}/${s.tasks.length}</span>
+            </div>
+            <div>
+              <h2 class="stage-title">${s.title}</h2>
+              <p class="stage-en">${s.en}</p>
+            </div>
+            <div class="svg-box">${s.svg()}</div>
+            <div class="metrics-grid">
+              ${s.metrics.map(m => `
+                <div class="metric-box">
+                  <div class="metric-k">${m.k}</div>
+                  <div class="metric-v">${m.v}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="callout callout-analogy">
+              <strong>形象类比：</strong><span style="color:var(--muted-foreground);">${s.analogy}</span>
+            </div>
+          </div>
+
+          <div class="stage-col-right">
+            <p class="stage-summary">${s.summary}</p>
+
+            <div class="callout callout-ai">
+              <div class="callout-title" style="color:var(--primary);">⚡ AI 芯片 / GPU 专属关键点</div>
+              <div>${s.aiNote}</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="sop-header">
+                <h3 style="font-size:14px;font-weight:700;">执行子步骤 SOP（勾选自动保存进度）</h3>
+                <span style="font-size:12px;color:var(--muted-foreground);">主导：${s.leadRole}</span>
+              </div>
+              <div class="sop-list">${tasksHtml}</div>
+            </div>
+
+            <div class="io-grid">
+              <div class="io-box">
+                <div class="io-title">上游输入 (Input)</div>
+                <ul class="io-list">
+                  ${s.inputs.map(i => `<li><span style="color:${meta.color};font-weight:700;">▸</span><span>${i}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="io-box">
+                <div class="io-title">核心产出 (Output)</div>
+                <ul class="io-list">
+                  ${s.outputs.map(o => `<li><span style="color:var(--success);font-weight:700;">✓</span><span>${o}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-gate">
+              <strong style="color:var(--success);">🏁 准出门禁（Exit Gate）：</strong><span>${s.gate}</span>
+            </div>
+
+            <div class="tools-row">
+              <span style="color:var(--muted-foreground);">常用工具 / 技术：</span>
+              ${s.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}
+            </div>
+
+            <div class="callout callout-risk">
+              <strong style="color:var(--warning);">⚠ 常见坑点与风险：</strong><span>${s.risk}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('input[data-task-key]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const k = cb.dataset.taskKey;
+          if (cb.checked) completedTasks.add(k);
+          else completedTasks.delete(k);
+          cb.nextElementSibling.classList.toggle('check-done', cb.checked);
+          persistTasks();
+          updateGlobalProgress();
+          renderPipeline();
+          renderStageDetail();
+        });
+      });
+    }
+
+    function renderMacroDiagram() {
+      const box = byId('macro-diagram');
+      const items = [
+        { id: 1, x: 20,  y: 44, c: 'var(--chart-1)', label: '1. 产品定义' },
+        { id: 2, x: 132, y: 44, c: 'var(--chart-1)', label: '2. 架构设计' },
+        { id: 3, x: 244, y: 44, c: 'var(--chart-2)', label: '3. RTL/验证' },
+        { id: 4, x: 356, y: 44, c: 'var(--chart-2)', label: '4. 后端/流片' },
+        { id: 5, x: 468, y: 44, c: 'var(--chart-3)', label: '5. 晶圆制造' },
+        { id: 6, x: 580, y: 44, c: 'var(--chart-3)', label: '6. CoWoS封装' },
+        { id: 7, x: 692, y: 44, c: 'var(--chart-3)', label: '7. FT/SLT认证' },
+        { id: 8, x: 804, y: 44, c: 'var(--chart-4)', label: '8. CUDA/SDK' },
+        { id: 9, x: 916, y: 44, c: 'var(--chart-4)', label: '9. 整机/集群' }
+      ];
+      box.innerHTML = `
+        <svg viewBox="0 0 1030 144" style="min-width:820px;width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <line x1="460" y1="14" x2="460" y2="132" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="392" y="8" width="136" height="22" rx="11" fill="var(--card)" stroke="var(--warning)" stroke-width="1.2"/>
+          <text x="460" y="23" text-anchor="middle" font-size="11" font-weight="600" fill="var(--warning)">成本分水岭：Tape-out</text>
+          ${items.map((it, idx) => `
+            <g class="macro-node" style="cursor:pointer;" data-id="${it.id}">
+              <rect x="${it.x}" y="${it.y}" width="96" height="48" rx="10" fill="var(--content)" stroke="${it.c}" stroke-width="2"/>
+              <text x="${it.x + 48}" y="${it.y + 28}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${it.label}</text>
+            </g>
+            ${idx < items.length - 1 ? `<line x1="${it.x + 96}" y1="${it.y + 24}" x2="${it.x + 112}" y2="${it.y + 24}" stroke="var(--primary)" stroke-width="2" class="anim-dash-fast"/>` : ''}
+          `).join('')}
+          <path d="M404 92 Q292 126 180 92" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="292" y="126" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">仿真/签核迭代（改错成本低）</text>
+          <path d="M852 92 Q688 126 524 92" fill="none" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="688" y="126" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">若回片发现严重 Bug 需 Respin（成本数千万）</text>
+        </svg>
+      `;
+      box.querySelectorAll('.macro-node').forEach(node => {
+        node.addEventListener('click', () => {
+          stopAutoPlay();
+          currentStageId = Number(node.dataset.id);
+          renderPipeline();
+          renderStageDetail();
+          byId('stage-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    // ===================== 视图 2: AI / GPU 专题渲染 =====================
+    function renderArchCompare() {
+      const cards = [
+        {
+          title: 'CPU（通用中央处理器）',
+          tag: '低延迟串行大师',
+          desc: '擅长复杂分支跳转、操作系统调度和单线程低延迟任务。大部分面积用来做缓存（Cache）和控制单元（Control）。',
+          svg: `
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="248" height="108" rx="10" fill="var(--card)" stroke="var(--border)"/>
+              <rect x="16" y="16" width="110" height="44" rx="5" fill="var(--chart-1)" fill-opacity="0.28" stroke="var(--chart-1)"/>
+              <text x="71" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">大控制单元</text>
+              <rect x="134" y="16" width="110" height="44" rx="5" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)"/>
+              <text x="189" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">超大 Cache</text>
+              <rect x="16" y="68" width="52" height="36" rx="5" fill="var(--chart-3)" fill-opacity="0.3" stroke="var(--chart-3)"/>
+              <rect x="74" y="68" width="52" height="36" rx="5" fill="var(--chart-3)" fill-opacity="0.3" stroke="var(--chart-3)"/>
+              <rect x="134" y="68" width="52" height="36" rx="5" fill="var(--chart-3)" fill-opacity="0.3" stroke="var(--chart-3)"/>
+              <rect x="192" y="68" width="52" height="36" rx="5" fill="var(--chart-3)" fill-opacity="0.3" stroke="var(--chart-3)"/>
+              <text x="130" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">少量强力 ALU 核心</text>
+            </svg>
+          `
+        },
+        {
+          title: 'GPU（并行图形/通用算力）',
+          tag: '高吞吐并行怪兽',
+          desc: '牺牲复杂控制逻辑，把绝大多数面积变成成千上万个精简算术单元 + Tensor Core，配合 HBM 狂吞大模型矩阵。',
+          svg: `
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="248" height="108" rx="10" fill="var(--card)" stroke="var(--border)"/>
+              <rect x="16" y="14" width="228" height="18" rx="4" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)"/>
+              <text x="130" y="27" text-anchor="middle" font-size="11" fill="var(--foreground)">精简控制 + Warp 调度器</text>
+              <g fill="var(--chart-3)" fill-opacity="0.45" stroke="var(--chart-3)" stroke-width="0.8">
+                ${Array.from({length: 4}).map((_, r) => Array.from({length: 12}).map((_, c) =>
+                  `<rect x="${16 + c*19.2}" y="${38 + r*14}" width="16" height="11" rx="2" class="anim-pulse" style="animation-delay:${(r+c)*0.08}s"/>`
+                ).join('')).join('')}
+              </g>
+              <rect x="16" y="94" width="228" height="12" rx="3" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)"/>
+              <text x="130" y="104" text-anchor="middle" font-size="10" fill="var(--foreground)">共享 L2 Cache / HBM 高速接口</text>
+            </svg>
+          `
+        },
+        {
+          title: 'NPU / TPU（AI 专用加速）',
+          tag: '极致能效比专家',
+          desc: '围绕矩阵乘法和注意力机制定制硬件（如脉动阵列），砍掉图形管线与通用包袱，每瓦特算力远高于通用芯片。',
+          svg: `
+            <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="248" height="108" rx="10" fill="var(--card)" stroke="var(--border)"/>
+              <rect x="16" y="16" width="150" height="88" rx="6" fill="var(--chart-4)" fill-opacity="0.16" stroke="var(--chart-4)" stroke-width="1.5"/>
+              <text x="91" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">脉动阵列 MXU</text>
+              <line x1="28" y1="54" x2="154" y2="54" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+              <line x1="28" y1="74" x2="154" y2="74" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+              <line x1="28" y1="92" x2="154" y2="92" stroke="var(--chart-4)" stroke-width="2" class="anim-dash-fast"/>
+              <rect x="176" y="16" width="68" height="42" rx="5" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)"/>
+              <text x="210" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">片上 SRAM</text>
+              <rect x="176" y="64" width="68" height="40" rx="5" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)"/>
+              <text x="210" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">DMA / 量化</text>
+            </svg>
+          `
+        }
+      ];
+
+      byId('arch-compare-grid').innerHTML = cards.map(c => `
+        <div class="mini-card" style="gap:10px;padding:15px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h3 style="font-size:13.5px;font-weight:700;">${c.title}</h3>
+            <span class="pill pill-muted">${c.tag}</span>
+          </div>
+          <div class="svg-box" style="background:var(--card);">${c.svg}</div>
+          <p class="mini-desc" style="font-size:12.5px;">${c.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMemoryHierarchy() {
+      const tiers = [
+        { name: '寄存器 (Register File)', lat: '~1 周期', energy: '~1 pJ/op', pct: 8, c: 'var(--success)' },
+        { name: '片上共享 SRAM / Shared Mem', lat: '~20 周期', energy: '~5 pJ/op', pct: 16, c: 'var(--chart-1)' },
+        { name: 'L2 Cache（片上全局缓存）', lat: '~200 周期', energy: '~20 pJ/op', pct: 32, c: 'var(--chart-2)' },
+        { name: 'HBM3e（2.5D 高带宽显存）', lat: '~400+ 周期', energy: '~60–100 pJ/op', pct: 56, c: 'var(--chart-3)' },
+        { name: '跨卡 NVLink / 机柜互联', lat: '微秒级', energy: '~150+ pJ/op', pct: 76, c: 'var(--warning)' },
+        { name: '片外 DDR5 / PCIe 远端内存', lat: '数百纳秒+', energy: '~200–600 pJ/op', pct: 98, c: 'var(--error)' }
+      ];
+      byId('memory-hierarchy').innerHTML = tiers.map(t => `
+        <div class="hier-row">
+          <div style="font-weight:600;color:var(--foreground);">${t.name}</div>
+          <div class="bar-track hier-bar">
+            <div class="bar-fill" style="width:calc(${t.pct}% - 6px);background:${t.c};opacity:0.86;"></div>
+          </div>
+          <div class="mono" style="text-align:right;font-size:11.5px;color:var(--muted-foreground);white-space:nowrap;">${t.lat}</div>
+          <div class="mono" style="text-align:right;font-size:12px;font-weight:600;color:var(--foreground);white-space:nowrap;">${t.energy}</div>
+        </div>
+      `).join('');
+    }
+
+    const SYS_STATES = [
+      { explain: '初始状态：权重矩阵 W = [[2,1],[1,3]] 提前驻留在 4 个 PE（按行对应 W₀₀, W₀₁ / W₁₀, W₁₁），输入激活值 X 准备从左侧逐拍注入。', active: [], xIn: ['', ''], yOut: [['?', '?'], ['?', '?']] },
+      { explain: 'Cycle 1：x₀₀=1 进入 PE(0,0)，计算 1×2=2 并向下传递部分和 p₀₀=2；同时 x₀₀ 继续向右流向下一列。', active: ['0-0'], xIn: ['x₀₀=1', ''], yOut: [['2+', '?'], ['?', '?']] },
+      { explain: 'Cycle 2：x₀₀=1 到达 PE(0,1) 算出 1×1=1；x₀₁=2 到达 PE(1,0) 并叠加 2×1=2，汇总得到 Y₀₀ = 2 + 2 = 4！同时 x₁₀=3 进入 PE(0,0)。', active: ['0-0', '0-1', '1-0'], xIn: ['x₁₀=3', 'x₀₁=2'], yOut: [['4', '1+'], ['6+', '?']] },
+      { explain: 'Cycle 3：PE(1,1) 累加得到 Y₀₁ = 1 + 2×3 = 7；同时 PE(1,0) 叠加得到 Y₁₀ = 6 + 4×1 = 10！', active: ['0-1', '1-0', '1-1'], xIn: ['', 'x₁₁=4'], yOut: [['4', '7'], ['10', '3+']] },
+      { explain: 'Cycle 4（完成）：PE(1,1) 算出 Y₁₁ = 3 + 4×3 = 15。整个 2×2 矩阵乘法在 4 拍内流水完成，最终输出 Y = [[4, 7], [10, 15]]！', active: ['1-1'], xIn: ['', ''], yOut: [['4', '7'], ['10', '15']] }
+    ];
+
+    function renderSystolic() {
+      const st = SYS_STATES[sysCycle];
+      const W = [[2, 1], [1, 3]];
+      const isActive = (r, c) => st.active.includes(`${r}-${c}`);
+      const cellFill = (r, c) => isActive(r, c) ? 'var(--primary)' : 'var(--card)';
+      const cellStroke = (r, c) => isActive(r, c) ? 'var(--primary)' : 'var(--border)';
+      const textFill = (r, c) => isActive(r, c) ? 'var(--primary-foreground)' : 'var(--foreground)';
+
+      byId('sys-cycle-badge').textContent = `Cycle ${sysCycle}`;
+      byId('sys-explain').textContent = st.explain;
+      byId('sys-result-box').textContent = `Y = [[${st.yOut[0][0]}, ${st.yOut[0][1]}], [${st.yOut[1][0]}, ${st.yOut[1][1]}]]`;
+
+      byId('systolic-svg-wrap').innerHTML = `
+        <svg viewBox="0 0 560 222" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <text x="64" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)">输入 X (激活值流)</text>
+          <rect x="20" y="54" width="88" height="38" rx="8" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)"/>
+          <text x="64" y="78" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--foreground)">${st.xIn[0] || '行 0 待机'}</text>
+          <rect x="20" y="132" width="88" height="38" rx="8" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)"/>
+          <text x="64" y="156" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--foreground)">${st.xIn[1] || '行 1 待机'}</text>
+          <line x1="108" y1="73" x2="178" y2="73" stroke="var(--chart-2)" stroke-width="2.5" class="anim-dash-fast"/>
+          <line x1="278" y1="73" x2="332" y2="73" stroke="var(--chart-2)" stroke-width="2.5" class="anim-dash-fast"/>
+          <line x1="108" y1="151" x2="178" y2="151" stroke="var(--chart-2)" stroke-width="2.5" class="anim-dash-fast"/>
+          <line x1="278" y1="151" x2="332" y2="151" stroke="var(--chart-2)" stroke-width="2.5" class="anim-dash-fast"/>
+          <line x1="228" y1="106" x2="228" y2="124" stroke="var(--chart-4)" stroke-width="2.5" class="anim-dash-fast"/>
+          <line x1="382" y1="106" x2="382" y2="124" stroke="var(--chart-4)" stroke-width="2.5" class="anim-dash-fast"/>
+          ${[0, 1].map(r => [0, 1].map(c => {
+            const x = 178 + c * 154;
+            const y = 46 + r * 78;
+            return `
+              <g class="pe-cell">
+                <rect x="${x}" y="${y}" width="100" height="58" rx="10" fill="${cellFill(r,c)}" stroke="${cellStroke(r,c)}" stroke-width="2"/>
+                <text x="${x+50}" y="${y+24}" text-anchor="middle" font-size="12" font-weight="700" fill="${textFill(r,c)}">PE(${r},${c})</text>
+                <text x="${x+50}" y="${y+44}" text-anchor="middle" font-size="11" font-family="monospace" fill="${textFill(r,c)}">W=${W[r][c]} · MAC</text>
+              </g>
+            `;
+          }).join('')).join('')}
+          <rect x="178" y="190" width="100" height="24" rx="6" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)"/>
+          <text x="228" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">列0: ${st.yOut[0][0]}, ${st.yOut[1][0]}</text>
+          <rect x="332" y="190" width="100" height="24" rx="6" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)"/>
+          <text x="382" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">列1: ${st.yOut[0][1]}, ${st.yOut[1][1]}</text>
+          <text x="498" y="72" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">→ 激活值水平流</text>
+          <text x="498" y="96" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">↓ 部分和垂直累加</text>
+          <text x="498" y="120" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">● 权重原地驻留</text>
+        </svg>
+      `;
+    }
+
+    function startSysLoop() {
+      if (sysTimer) clearInterval(sysTimer);
+      sysTimer = setInterval(() => {
+        if (!sysPlaying || animationsPaused || byId('view-ai').classList.contains('hidden')) return;
+        sysCycle = (sysCycle + 1) % SYS_STATES.length;
+        renderSystolic();
+      }, 1700);
+    }
+
+    function renderMemoryWall() {
+      const mode = byId('mem-mode-select').value;
+      const showDdr = mode === 'compare' || mode === 'ddr';
+      const showHbm = mode === 'compare' || mode === 'hbm';
+      byId('memory-wall-svg').innerHTML = `
+        <svg viewBox="0 0 760 ${showDdr && showHbm ? 210 : 115}" style="min-width:600px;width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          ${showDdr ? `
+            <g transform="translate(0, 12)">
+              <text x="16" y="18" font-size="12" font-weight="600" fill="var(--foreground)">传统外接 DDR（~80 GB/s）· 算力利用率约 15%（严重饥饿）</text>
+              <rect x="16" y="30" width="140" height="54" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5"/>
+              <text x="86" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">DDR5 内存条</text>
+              <text x="86" y="72" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">走线长 · 位宽窄</text>
+              <line x1="156" y1="57" x2="480" y2="57" stroke="var(--warning)" stroke-width="4" stroke-dasharray="10 26" style="animation: dashFlow 2.6s linear infinite"/>
+              <text x="318" y="46" text-anchor="middle" font-size="11" fill="var(--warning)">狭窄公路 · 缓慢输送数据包</text>
+              <rect x="480" y="30" width="260" height="54" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="610" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU 算力核心（大部分时间在等）</text>
+              <rect x="500" y="61" width="220" height="12" rx="6" fill="var(--content)"/>
+              <rect x="500" y="61" width="38" height="12" rx="6" fill="var(--warning)"/>
+            </g>
+          ` : ''}
+          ${showHbm ? `
+            <g transform="translate(0, ${showDdr ? 110 : 12})">
+              <text x="16" y="18" font-size="12" font-weight="600" fill="var(--foreground)">HBM3e + CoWoS 2.5D（~4.8–8 TB/s）· 算力利用率 75%–90%</text>
+              <rect x="16" y="30" width="140" height="54" rx="8" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="86" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">HBM3e 3D 堆叠</text>
+              <text x="86" y="72" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">1024-bit × 8 颗</text>
+              <line x1="156" y1="45" x2="480" y2="45" stroke="var(--success)" stroke-width="4" class="anim-dash-fast"/>
+              <line x1="156" y1="57" x2="480" y2="57" stroke="var(--primary)" stroke-width="4" class="anim-dash-fast" style="animation-duration:0.6s"/>
+              <line x1="156" y1="69" x2="480" y2="69" stroke="var(--success)" stroke-width="4" class="anim-dash-fast"/>
+              <text x="318" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="var(--success)">硅中介层超级高速 · 持续洪流</text>
+              <rect x="480" y="30" width="260" height="54" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="610" y="51" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">GPU Tensor Core 高效满载</text>
+              <rect x="500" y="61" width="220" height="12" rx="6" fill="var(--content)"/>
+              <rect x="500" y="61" width="188" height="12" rx="6" fill="var(--success)"/>
+            </g>
+          ` : ''}
+        </svg>
+      `;
+    }
+
+    // ===================== 视图 3: 甘特图与成本曲线 =====================
+    function renderGantt() {
+      const cfg = CHIP_TIMELINES[activeChip];
+      byId('gantt-summary').innerHTML = `
+        <div class="mini-card">
+          <div class="metric-k">当前方案</div>
+          <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${cfg.name}</div>
+        </div>
+        <div class="mini-card">
+          <div class="metric-k">端到端总周期</div>
+          <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${cfg.total}</div>
+        </div>
+        <div class="mini-card">
+          <div class="metric-k">光掩模 / 认证特征</div>
+          <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${cfg.maskCost} · ${cfg.cert}</div>
+        </div>
+      `;
+
+      const step = cfg.max <= 18 ? 4 : cfg.max <= 30 ? 7 : 8;
+      const ticks = [];
+      for (let m = 0; m < cfg.max; m += step) ticks.push(`M${m}`);
+      ticks.push(`M${cfg.max}`);
+
+      const rulerHtml = `
+        <div class="gantt-ruler">
+          <div>阶段</div>
+          <div class="ruler-ticks">${ticks.map(t => `<span>${t}</span>`).join('')}</div>
+          <div style="text-align:right;">耗时</div>
+        </div>
+      `;
+
+      byId('gantt-chart').innerHTML = rulerHtml + cfg.bars.map(b => {
+        const s = getStage(b.id);
+        const color = PHASE_META[s.phase].color;
+        const leftPct = (b.start / cfg.max) * 100;
+        const widthPct = Math.max((b.dur / cfg.max) * 100, 4);
+        return `
+          <div class="gantt-row">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.id}. ${s.short}</div>
+            <div class="gantt-track" title="M${b.start} → M${(b.start + b.dur).toFixed(1)}（${b.dur} 个月）">
+              <div class="gantt-bar" style="left:${leftPct}%;width:${widthPct}%;background:${color};opacity:0.9;"></div>
+            </div>
+            <div class="mono tabular" style="text-align:right;color:var(--muted-foreground);">${b.dur} 月</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCostCurve() {
+      const pts = [
+        { label: '架构阶段', sub: '改文档/模型', mult: '1×', h: 20, c: 'var(--chart-1)' },
+        { label: 'RTL 验证', sub: '改代码重仿真', mult: '5×', h: 46, c: 'var(--chart-2)' },
+        { label: '后端签核', sub: '重跑 P&R/ECO', mult: '20×', h: 78, c: 'var(--chart-2)' },
+        { label: '流片 Respin', sub: '重制光罩/等3月', mult: '200×', h: 128, c: 'var(--warning)' },
+        { label: '集群上市后', sub: '召回/算力停摆', mult: '1000×+', h: 168, c: 'var(--error)' }
+      ];
+      byId('cost-curve').innerHTML = `
+        <svg viewBox="0 0 700 250" style="min-width:560px;width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="186" x2="664" y2="186" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <line x1="36" y1="130" x2="664" y2="130" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="36" y1="74" x2="664" y2="74" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+          ${pts.map((p, i) => {
+            const x = 68 + i * 124;
+            const y = 186 - p.h;
+            return `
+              <rect x="${x}" y="${y}" width="68" height="${p.h}" rx="8" fill="${p.c}" fill-opacity="0.86"/>
+              <text x="${x + 34}" y="${y - 9}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">${p.mult}</text>
+              <text x="${x + 34}" y="208" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${p.label}</text>
+              <text x="${x + 34}" y="226" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${p.sub}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    // ===================== 视图 4: 产业分工矩阵 =====================
+    function renderIndustryTable() {
+      const rows = [
+        ['1. 产品定义', '●', '—', '—', '—', '◐'],
+        ['2. 架构设计', '●', '◐', '—', '—', '—'],
+        ['3. 前端 RTL & 验证', '●', '◐', '—', '—', '—'],
+        ['4. 后端 & 流片签核', '●', '●', '◐', '—', '—'],
+        ['5. 晶圆制造', '—', '—', '●', '—', '—'],
+        ['6. CP 测试 & CoWoS 封装', '—', '—', '●', '●', '—'],
+        ['7. FT/SLT 终测 & 认证', '◐', '—', '—', '●', '—'],
+        ['8. 点亮与 CUDA/SDK 开发', '●', '◐', '—', '—', '◐'],
+        ['9. 整机/AI 集群量产', '◐', '—', '—', '—', '●']
+      ];
+      byId('industry-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>芯片阶段</th>
+            <th class="td-center">Fabless 设计</th>
+            <th class="td-center">EDA / IP</th>
+            <th class="td-center">Foundry 晶圆厂</th>
+            <th class="td-center">OSAT 封测厂</th>
+            <th class="td-center">OEM / 云厂商</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td style="font-weight:600;">${r[0]}</td>
+              ${r.slice(1).map(v => `
+                <td class="td-center" style="font-size:15px;font-weight:700;color:${v === '●' ? 'var(--primary)' : v === '◐' ? 'var(--warning)' : 'var(--muted-foreground)'};opacity:${v === '—' ? '0.35' : '1'};">${v}</td>
+              `).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    // ===================== 视图 5: 术语速查 =====================
+    function renderGlossary() {
+      const cats = ['全部', 'AI / GPU', '定义与架构', '前后端设计', '制造与封测', '集成与量产'];
+      byId('glossary-filters').innerHTML = cats.map(c => `
+        <button type="button" data-cat="${c}" class="btn ${activeGlossaryCat === c ? 'btn-primary' : ''}">${c}</button>
+      `).join('');
+
+      byId('glossary-filters').querySelectorAll('button[data-cat]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeGlossaryCat = b.dataset.cat;
+          renderGlossary();
+        });
+      });
+
+      const q = byId('glossary-search').value.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(item => {
+        const matchCat = activeGlossaryCat === '全部' || item.cat === activeGlossaryCat;
+        const matchQ = !q || item.term.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      byId('glossary-match-badge').textContent = `${filtered.length} / ${GLOSSARY.length}`;
+      byId('glossary-grid').innerHTML = filtered.length
+        ? filtered.map(item => `
+            <div class="glossary-card">
+              <div class="glossary-head">
+                <span class="glossary-term">${item.term}</span>
+                <span class="glossary-cat">${item.cat}</span>
+              </div>
+              <p class="glossary-desc">${item.desc}</p>
+            </div>
+          `).join('')
+        : `<div class="empty-state">未找到匹配「${q}」的术语，请尝试其他关键词或切换分类。</div>`;
+    }
+
+    // ===================== 事件绑定 =====================
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        byId('play-btn').textContent = '▶ 自动演示';
+      }
+    }
+
+    byId('theme-toggle-btn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    byId('toggle-anim-btn').addEventListener('click', () => {
+      animationsPaused = !animationsPaused;
+      document.body.classList.toggle('pause-anim', animationsPaused);
+      byId('toggle-anim-btn').textContent = animationsPaused ? '▶ 恢复动图' : '⏸ 暂停动图';
+    });
+
+    byId('reset-progress-btn').addEventListener('click', () => {
+      if (completedTasks.size === 0) return;
+      completedTasks.clear();
+      persistTasks();
+      updateGlobalProgress();
+      renderPipeline();
+      renderStageDetail();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        stopAutoPlay();
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === target);
+        });
+        ['flow', 'ai', 'timeline', 'industry', 'glossary'].forEach(v => {
+          byId(`view-${v}`).classList.toggle('hidden', v !== target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRole = btn.dataset.role;
+        document.querySelectorAll('.role-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.role === activeRole);
+        });
+        renderPipeline();
+      });
+    });
+
+    byId('prev-btn').addEventListener('click', () => {
+      stopAutoPlay();
+      currentStageId = currentStageId <= 1 ? STAGES.length : currentStageId - 1;
+      renderPipeline();
+      renderStageDetail();
+    });
+    byId('next-btn').addEventListener('click', () => {
+      stopAutoPlay();
+      currentStageId = currentStageId >= STAGES.length ? 1 : currentStageId + 1;
+      renderPipeline();
+      renderStageDetail();
+    });
+    byId('play-btn').addEventListener('click', () => {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        byId('play-btn').textContent = '⏸ 停止演示';
+        autoPlayTimer = setInterval(() => {
+          currentStageId = currentStageId >= STAGES.length ? 1 : currentStageId + 1;
+          renderPipeline();
+          renderStageDetail();
+        }, 3600);
+      }
+    });
+
+    byId('sys-step-btn').addEventListener('click', () => {
+      sysPlaying = false;
+      byId('sys-play-btn').textContent = '▶ 自动播放';
+      sysCycle = (sysCycle + 1) % SYS_STATES.length;
+      renderSystolic();
+    });
+    byId('sys-play-btn').addEventListener('click', () => {
+      sysPlaying = !sysPlaying;
+      byId('sys-play-btn').textContent = sysPlaying ? '⏸ 暂停' : '▶ 自动播放';
+    });
+    byId('sys-reset-btn').addEventListener('click', () => {
+      sysCycle = 0;
+      renderSystolic();
+    });
+
+    byId('mem-mode-select').addEventListener('change', renderMemoryWall);
+
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChip = btn.dataset.chip;
+        document.querySelectorAll('.chip-btn').forEach(b => {
+          b.classList.toggle('btn-primary', b.dataset.chip === activeChip);
+        });
+        renderGantt();
+      });
+    });
+
+    byId('glossary-search').addEventListener('input', renderGlossary);
+
+    window.addEventListener('keydown', (e) => {
+      if (byId('view-flow').classList.contains('hidden')) return;
+      if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        stopAutoPlay();
+        currentStageId = currentStageId >= STAGES.length ? 1 : currentStageId + 1;
+        renderPipeline();
+        renderStageDetail();
+      } else if (e.key === 'ArrowLeft') {
+        stopAutoPlay();
+        currentStageId = currentStageId <= 1 ? STAGES.length : currentStageId - 1;
+        renderPipeline();
+        renderStageDetail();
+      }
+    });
+
+    // ===================== 初始化 =====================
+    applyTheme(safeLoad(STORAGE_KEY_THEME, 'light'));
+    renderPipeline();
+    renderStageDetail();
+    renderMacroDiagram();
+    renderArchCompare();
+    renderMemoryHierarchy();
+    renderSystolic();
+    startSysLoop();
+    renderMemoryWall();
+    renderGantt();
+    renderCostCurve();
+    renderIndustryTable();
+    renderGlossary();
+    updateGlobalProgress();
+  </script>
+</body>
+</html>

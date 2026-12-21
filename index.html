@@ -31,6 +31,10 @@ h1{font-size:clamp(28px,4.5vw,44px);line-height:1.18;margin:.25em 0 .35em}
 header.hero p{max-width:52em;color:#dce9f6;margin:.3em 0 0}
 .btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;padding:7px 14px;border-radius:9px;font-size:.86rem;cursor:pointer;text-decoration:none}
 .btn:hover{background:rgba(255,255,255,.2)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:.3em}
+.hero-bottom p{margin:0;flex:1 1 420px}
+.btn-guide{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600;color:#e0f2fe;background:rgba(98,168,255,.2);border:1px solid rgba(140,196,255,.45);text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.btn-guide:hover{background:rgba(98,168,255,.32);transform:translateY(-1px)}
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 18px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:.86rem;cursor:pointer;font-weight:600;transition:all .15s}
@@ -46,13 +50,17 @@ svg .t-sm{font-size:11.5px;fill:var(--muted)}
 svg .box{fill:var(--blue-soft);stroke:#4e87b5;stroke-width:1.5}
 svg .state{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
 svg .purple{fill:var(--purple-soft);stroke:#7c63c9;stroke-width:1.5}
+svg .chip{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.5}
 svg .edge{fill:none;stroke:var(--blue);stroke-width:1.8}
+svg a rect{transition:filter .15s}
+svg a:hover rect{filter:brightness(.97)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--blue)}
 .card-cat{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:6px;margin-bottom:10px}
 .cat-model{background:var(--purple-soft);color:var(--purple)}
 .cat-infra{background:var(--teal-soft);color:var(--teal)}
+.cat-chip{background:var(--amber-soft);color:var(--amber)}
 .cat-serve{background:var(--blue-soft);color:var(--blue)}
 .card h3{margin:0 0 8px;font-size:1.16rem;line-height:1.35}
 .card h3 a{color:var(--ink);text-decoration:none}
@@ -73,17 +81,20 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
       <div>
         <div class="eyebrow">Frontier_AI_learning_notes · 技术白皮书知识库</div>
         <h1>Frontier AI 全栈学习笔记目录</h1>
-        <p>覆盖前沿开源模型架构、多模态与世界模型、GPU 集群网络与存储底座、以及大模型 Web 全链路与企业私有化推理服务平台的系统化工程文档。</p>
       </div>
       <button class="btn" id="themeToggle" type="button">切换深色模式</button>
+    </div>
+    <div class="hero-bottom">
+      <p>覆盖前沿开源模型架构、多模态与世界模型、芯片设计与 GPU 集群网络存储底座、以及大模型 Web 全链路与企业私有化推理服务平台的系统化工程文档。</p>
+      <a class="btn-guide" href="./AI认知构建导览.html">🧭 AI 认知构建导览 →</a>
     </div>
   </header>
 
   <div class="toolbar">
     <div class="filters" id="filterBar">
-      <button class="pill active" data-cat="all" type="button">全部文档 (8)</button>
+      <button class="pill active" data-cat="all" type="button">全部文档 (9)</button>
       <button class="pill" data-cat="model" type="button">模型与前沿范式 (4)</button>
-      <button class="pill" data-cat="infra" type="button">集群网络与存储底座 (2)</button>
+      <button class="pill" data-cat="infra" type="button">芯片、集群与存储底座 (3)</button>
       <button class="pill" data-cat="serve" type="button">全链路推理与平台交付 (2)</button>
     </div>
     <div class="search-box">
@@ -93,9 +104,9 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
   <div class="map-card">
     <h2>AI 全栈技术知识图谱（点击任意节点直达对应白皮书）</h2>
-    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 210">
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 278">
       <defs><marker id="mArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
-      <!-- Top Layer: Serving & App -->
+      <!-- Layer 4: Serving & App -->
       <a href="./大模型Web请求到Token全链路综合技术文档.html">
         <rect class="box" x="120" y="18" width="340" height="46" rx="8"/>
         <text class="t-bold" x="290" y="38" text-anchor="middle">大模型 Web 请求到 Token 全链路</text>
@@ -106,7 +117,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
         <text class="t-bold" x="710" y="38" text-anchor="middle">本地私有化模型服务平台</text>
         <text class="t-sm" x="710" y="55" text-anchor="middle">零信任网关 · 多租户配额 · SGLang / MUSA</text>
       </a>
-      <!-- Middle Layer: Models -->
+      <!-- Layer 3: Models -->
       <a href="./前沿开源模型Transformer架构汇总.html">
         <rect class="purple" x="20" y="86" width="228" height="48" rx="8"/>
         <text class="t-bold" x="134" y="106" text-anchor="middle">前沿开源 Transformer 架构</text>
@@ -127,7 +138,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
         <text class="t-bold" x="866" y="106" text-anchor="middle">世界模型技术白皮书</text>
         <text class="t-sm" x="866" y="124" text-anchor="middle">物理仿真 · 隐空间预测 · 具身决策</text>
       </a>
-      <!-- Bottom Layer: Infra -->
+      <!-- Layer 2: Infra -->
       <a href="./AI集群建设与网络设计技术说明.html">
         <rect class="state" x="120" y="152" width="340" height="46" rx="8"/>
         <text class="t-bold" x="290" y="172" text-anchor="middle">AI 集群建设与网络设计</text>
@@ -138,10 +149,19 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
         <text class="t-bold" x="710" y="172" text-anchor="middle">从芯片到集群：存储技术全景</text>
         <text class="t-sm" x="710" y="189" text-anchor="middle">SRAM · HBM3e · CXL · GDS · 3FS/Lustre</text>
       </a>
-      <path class="edge" d="M290 152V134" marker-end="url(#mArr)"/>
-      <path class="edge" d="M710 152V134" marker-end="url(#mArr)"/>
-      <path class="edge" d="M290 86V68" marker-end="url(#mArr)"/>
-      <path class="edge" d="M710 86V68" marker-end="url(#mArr)"/>
+      <!-- Layer 1: Silicon & Hardware -->
+      <a href="./芯片设计及产品化全生命周期技术文档.html">
+        <rect class="chip" x="230" y="218" width="540" height="46" rx="8"/>
+        <text class="t-bold" x="500" y="238" text-anchor="middle">芯片设计及产品化全生命周期技术文档</text>
+        <text class="t-sm" x="500" y="255" text-anchor="middle">PPA 定义 · RTL 验证 · 流片 · EUV · CoWoS+HBM · 脉动阵列 · CUDA/生态 · 集群量产</text>
+      </a>
+      <!-- Dependency Edges -->
+      <path class="edge" d="M360 218 L290 200" marker-end="url(#mArr)"/>
+      <path class="edge" d="M640 218 L710 200" marker-end="url(#mArr)"/>
+      <path class="edge" d="M290 152V136" marker-end="url(#mArr)"/>
+      <path class="edge" d="M710 152V136" marker-end="url(#mArr)"/>
+      <path class="edge" d="M290 86V66" marker-end="url(#mArr)"/>
+      <path class="edge" d="M710 86V66" marker-end="url(#mArr)"/>
     </svg>
   </div>
 
@@ -186,9 +206,19 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
       <div class="card-foot"><span>18 章节 · 旗舰全景</span><a class="read-link" href="./世界模型技术白皮书.html">阅读全文 →</a></div>
     </article>
 
+    <article class="card" data-cat="infra" data-kw="chip gpu npu tpu soc rtl verilog tape-out euv cowos hbm chiplet systolic array cuda nvlink ppa sta dft 芯片 流片 封装">
+      <div>
+        <span class="card-cat cat-chip">芯片、集群与存储底座</span>
+        <h3><a href="./芯片设计及产品化全生命周期技术文档.html">芯片设计及产品化全生命周期技术文档</a></h3>
+        <p>完整覆盖从 PPA 产品定义、RTL 验证、后端流片、EUV 光刻制造、CoWoS+HBM 先进封装、终测认证到 CUDA 软件生态与超算集群量产的全流程动图与交互实验室。</p>
+        <div class="tags"><span class="tag">9 阶段全流程动图</span><span class="tag">脉动阵列实验室</span><span class="tag">CoWoS + HBM</span><span class="tag">36 词术语典</span></div>
+      </div>
+      <div class="card-foot"><span>5 大视图 · 交互指南</span><a class="read-link" href="./芯片设计及产品化全生命周期技术文档.html">阅读全文 →</a></div>
+    </article>
+
     <article class="card" data-cat="infra" data-kw="cluster network gpu roce infiniband fat-tree rail 光模块 集群 网络">
       <div>
-        <span class="card-cat cat-infra">集群网络与存储底座</span>
+        <span class="card-cat cat-infra">芯片、集群与存储底座</span>
         <h3><a href="./AI集群建设与网络设计技术说明.html">AI 集群建设与网络设计技术说明</a></h3>
         <p>从模型需求与 SLO 反推集群规模，详解 Scale-Up vs Scale-Out、Rail-Optimized 轨优化、RoCEv2 ECN/PFC 拥塞控制及交互式网络 BOM 计算器。</p>
         <div class="tags"><span class="tag">Rail-Optimized</span><span class="tag">RoCEv2 / IB</span><span class="tag">BOM 计算器</span></div>
@@ -198,7 +228,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
     <article class="card" data-cat="infra" data-kw="storage sram hbm ddr cxl nvme gds lustre 3fs checkpoint kv 存储">
       <div>
-        <span class="card-cat cat-infra">集群网络与存储底座</span>
+        <span class="card-cat cat-infra">芯片、集群与存储底座</span>
         <h3><a href="./从芯片到集群的存储技术全景.html">从芯片到集群：存储技术全景</a></h3>
         <p>沿着寄存器/SRAM → HBM3e/DDR5/CXL → 本地 NVMe → 并行文件系统与对象存储，剖析 AI 异步 Checkpoint 与推理 KV 多级卸载流水线。</p>
         <div class="tags"><span class="tag">存储金字塔</span><span class="tag">HBM &amp; CXL</span><span class="tag">GDS &amp; 压测矩阵</span></div>

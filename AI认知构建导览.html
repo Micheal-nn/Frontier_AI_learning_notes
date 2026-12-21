@@ -1,0 +1,4410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 认知全景图鉴 · 从零上手到前沿全景（完整集成版）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230f172a'/><circle cx='32' cy='32' r='14' fill='none' stroke='%23818cf8' stroke-width='4'/><circle cx='32' cy='32' r='5' fill='%2338bdf8'/></svg>" />
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-light: #eef2ff;
+  --emerald: #059669;
+  --emerald-light: #ecfdf5;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --rose: #e11d48;
+  --rose-light: #fff1f2;
+  --cyan: #0891b2;
+  --cyan-light: #ecfeff;
+  --violet: #7c3aed;
+  --violet-light: #f5f3ff;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.nav-pill:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.nav-pill.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 44px 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.25;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  max-width: 760px;
+}
+
+.hero-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Section Headings */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 40px 0 20px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Cards & Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 22px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #c7d2fe;
+}
+
+/* Visual Diagram Box */
+.visual-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.visual-box.dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #1e293b;
+}
+
+.analogy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--amber-light);
+  color: #92400e;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.one-liner {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.caption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Product Matrix Cards */
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.product-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.product-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-indigo { background: var(--primary-light); color: var(--primary); }
+.badge-emerald { background: var(--emerald-light); color: var(--emerald); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-rose { background: var(--rose-light); color: var(--rose); }
+.badge-cyan { background: var(--cyan-light); color: var(--cyan); }
+.badge-violet { background: var(--violet-light); color: var(--violet); }
+
+.try-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.try-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Video / Resource Links */
+.media-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.media-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+}
+
+.media-chip:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Interactive Controls */
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.control-bar button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.control-bar button:hover,
+.control-bar button.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* SVG Animations */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulseNode {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.anim-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.1s linear infinite;
+}
+
+.anim-float {
+  animation: floatY 3s ease-in-out infinite;
+}
+
+/* Progress & Footer Nav */
+.progress-bar-wrap {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  height: 10px;
+  width: 220px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #38bdf8);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.page-footer-nav {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.learned-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--emerald);
+  background: #fff;
+  color: var(--emerald);
+  transition: all 0.2s ease;
+}
+
+.learned-btn.done {
+  background: var(--emerald);
+  color: #fff;
+}
+
+/* Tab Switcher (Cleaner UX) */
+.tab-bar {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Compact Quick Try Bar */
+.quick-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+
+.quick-strip-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: all 0.18s ease;
+}
+
+.quick-chip:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* Step Checklist / Mini Missions */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.mission-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mission-step {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+/* Quiz / Detector Cards */
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f1f5f9;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: all 0.15s ease;
+}
+
+.quiz-option:hover {
+  border-color: #38bdf8;
+  background: #273549;
+}
+
+.quiz-option.correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.quiz-option.wrong {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.2);
+}
+
+/* Simulator Log */
+.sim-step {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border-left: 3px solid #475569;
+  background: rgba(30, 41, 59, 0.7);
+  font-size: 0.88rem;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeSlideIn 0.35s forwards;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sim-step.plan { border-left-color: #818cf8; }
+.sim-step.act { border-left-color: #34d399; }
+.sim-step.obs { border-left-color: #fbbf24; }
+.sim-step.done { border-left-color: #38bdf8; background: rgba(14, 116, 144, 0.25); }
+
+/* Smooth Module Link Row */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 28px 20px; }
+  .container { padding: 20px 16px 60px; }
+  .quick-strip { padding: 12px; }
+}
+
+
+    /* Entry Page Exclusive High-Craft Editorial Tech Styling */
+    body.home-page {
+      background-color: #fafafc;
+      background-image:
+        radial-gradient(at 12% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 48%),
+        radial-gradient(at 88% 8%, rgba(6, 182, 212, 0.08) 0px, transparent 44%),
+        radial-gradient(at 50% 95%, rgba(168, 85, 247, 0.05) 0px, transparent 50%),
+        radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #0f172a;
+    }
+
+    .home-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 252, 0.78);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .home-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .home-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .home-brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(49, 46, 129, 0.25);
+    }
+
+    .home-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      overflow-x: auto;
+    }
+
+    .home-nav a {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .home-nav a:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .home-nav a.active {
+      color: #0f172a;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .home-nav a.nav-experience {
+      background: linear-gradient(135deg, #4f46e5, #0891b2);
+      color: #ffffff;
+      padding: 6px 14px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+    }
+
+    .home-nav a.nav-experience:hover {
+      background: linear-gradient(135deg, #4338ca, #0e7490);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .home-nav a.nav-experience.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+    }
+
+    /* Compact Experience Entry Banner on Home Top */
+    .exp-entry-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 22px 0 18px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 58%, #0e7490 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exp-entry-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+    }
+
+    .exp-entry-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .exp-entry-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .exp-entry-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .exp-entry-sub {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .exp-entry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .exp-entry-banner:hover .exp-entry-btn {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .layer-enter-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4f46e5;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #eef2ff;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .layer-enter-link:hover {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .playground-cat-section {
+      margin-bottom: 26px;
+    }
+
+    .playground-cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .playground-cat-head h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .home-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* Open Editorial Hero */
+    .editorial-hero {
+      padding: 52px 0 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.06); }
+    }
+
+    .editorial-hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.16;
+      letter-spacing: -0.035em;
+      font-weight: 850;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #4f46e5 0%, #0891b2 55%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      line-height: 1.7;
+      color: #475569;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      transition: all 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      background: #312e81;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(49, 46, 129, 0.24);
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .cta-secondary:hover {
+      border-color: #4f46e5;
+      color: #4f46e5;
+      transform: translateY(-2px);
+    }
+
+    /* Right Hero Visual Card (Interactive Mini Orbital Diagram) */
+    .hero-visual {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03), 0 20px 44px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .hero-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      transition: width 0.5s ease;
+    }
+
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat span {
+      font-size: 0.74rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Sleek Quick-Launch Dock */
+    .launch-dock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      margin-bottom: 48px;
+    }
+
+    .launch-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.02em;
+      padding: 0 8px 0 6px;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .dock-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: #1e293b;
+      background: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .dock-item:hover {
+      background: #f1f5f9;
+      color: #4f46e5;
+      transform: translateY(-1px);
+    }
+
+    .dock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .dock-more {
+      margin-left: auto;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #eef2ff;
+      transition: all 0.16s ease;
+    }
+
+    .dock-more:hover {
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    /* Section Header */
+    .atlas-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .atlas-sec-head h2 {
+      font-size: 1.55rem;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+
+    .atlas-sec-head p {
+      font-size: 0.93rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: #eef2f6;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .seg-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* HTML/CSS 5-Layer Architecture Band Layout (Clear Visual Hierarchy) */
+    .eco-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .eco-layer {
+      background: var(--layer-bg, #ffffff);
+      border: 1px solid var(--layer-border, rgba(15, 23, 42, 0.09));
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025), 0 10px 26px rgba(15, 23, 42, 0.035);
+      position: relative;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .eco-layer:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border-color: var(--layer-accent, #4f46e5);
+    }
+
+    .eco-layer--infra {
+      padding: 12px 16px;
+      opacity: 0.94;
+    }
+
+    .eco-layer-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 12px;
+      border-radius: 14px;
+      background: var(--layer-rail-bg, #f8fafc);
+      border: 1px solid var(--layer-rail-border, rgba(15, 23, 42, 0.06));
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .eco-layer-rail:hover {
+      transform: translateY(-2px);
+      border-color: var(--layer-accent, #4f46e5);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    .eco-layer-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--layer-accent, #4f46e5);
+      color: #ffffff;
+      width: fit-content;
+    }
+
+    .eco-layer-name {
+      font-size: 1.05rem;
+      font-weight: 850;
+      color: #0f172a;
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .eco-layer-desc {
+      font-size: 0.77rem;
+      color: #475569;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .eco-layer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--layer-accent, #4f46e5);
+    }
+
+    .eco-layer-body {
+      display: flex;
+      align-items: center;
+    }
+
+    .eco-layer-body > div {
+      width: 100%;
+    }
+
+    .eco-connector-flow {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .eco-connector-flow::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        #94a3b8 0,
+        #94a3b8 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      opacity: 0.45;
+    }
+
+    .eco-flow-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Expandable Concept Q&A Styling */
+    .qa-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    details.qa-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    details.qa-item[open] {
+      background: #ffffff;
+      border-color: #c7d2fe;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.qa-item summary {
+      font-weight: 750;
+      font-size: 0.9rem;
+      color: #0f172a;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.qa-item summary::-webkit-details-marker { display: none; }
+
+    details.qa-item summary::after {
+      content: "＋";
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    details.qa-item[open] summary::after {
+      content: "－";
+    }
+
+    details.qa-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .eco-layer {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .eco-layer-rail {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    /* Legacy eco-layer-head kept for compatibility */
+    .eco-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .eco-layer-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .layer-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .eco-layer-note {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .eco-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .eco-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .eco-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .eco-node {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 15px 15px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eco-node::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--node-accent, #4f46e5);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .eco-node:hover {
+      background: #ffffff;
+      border-color: var(--node-accent, #4f46e5);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .eco-node:hover::before {
+      opacity: 1;
+    }
+
+    .eco-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .eco-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--node-bg, #eef2ff);
+      color: var(--node-accent, #4f46e5);
+      flex-shrink: 0;
+    }
+
+    .eco-arrow {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .eco-node:hover .eco-arrow {
+      transform: translateX(3px);
+      color: var(--node-accent, #4f46e5);
+    }
+
+    .eco-node strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 750;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .eco-node span {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    /* Animated Connector Between Layers */
+    .layer-connector {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .layer-connector::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        #94a3b8 0,
+        #94a3b8 5px,
+        transparent 5px,
+        transparent 9px
+      );
+      opacity: 0.5;
+    }
+
+    .layer-connector-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4f46e5;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+      z-index: 1;
+    }
+
+    /* 7-Step Roadmap Bento Grid */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rm-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rm-card:hover {
+      border-color: var(--rm-color, #4f46e5);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    .rm-span-12 { grid-column: span 12; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%); color: #fff; border: none; }
+    .rm-span-4 { grid-column: span 4; }
+    .rm-span-6 { grid-column: span 6; }
+
+    .rm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rm-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--rm-bg, #eef2ff);
+      color: var(--rm-color, #4f46e5);
+    }
+
+    .rm-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 10px 0 6px;
+      color: #0f172a;
+    }
+
+    .rm-span-12 h3 { color: #ffffff; font-size: 1.25rem; }
+    .rm-span-12 p { color: #cbd5e1; }
+
+    .rm-card p {
+      font-size: 0.87rem;
+      color: #64748b;
+      line-height: 1.55;
+    }
+
+    .rm-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rm-color, #4f46e5);
+    }
+
+    /* Footer */
+    .home-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 980px) {
+      .editorial-hero { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .eco-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .eco-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .eco-grid-3 { grid-template-columns: 1fr; }
+      .rm-span-4, .rm-span-6 { grid-column: span 6; }
+    }
+
+    @media (max-width: 640px) {
+      .home-topbar-inner { padding: 12px 16px; }
+      .home-container { padding: 0 16px 64px; }
+      .eco-grid-5, .eco-grid-4 { grid-template-columns: 1fr; }
+      .rm-span-4, .rm-span-6 { grid-column: span 12; }
+      .dock-more { margin-left: 0; }
+    }
+  
+/* === 03-llm-core === */
+
+    .token-chip {
+      display: inline-block;
+      padding: 4px 8px;
+      margin: 3px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .prob-bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.9rem; }
+    .prob-track { flex: 1; height: 14px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .prob-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #38bdf8); transition: width 0.3s ease; }
+    .ctx-msg { padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin: 6px 0; transition: all 0.25s ease; }
+    .ctx-msg.in-win { background: rgba(52, 211, 153, 0.16); border-left: 3px solid #34d399; color: #f8fafc; }
+    .ctx-msg.out-win { background: rgba(244, 63, 94, 0.14); border-left: 3px solid #f43f5e; color: #94a3b8; text-decoration: line-through; opacity: 0.65; }
+  
+
+/* === SPA Shell & Integration Polish === */
+.spa-view[hidden] { display: none !important; }
+.spa-view {
+  animation: spaFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes spaFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Give subpages the same crisp Editorial Tech ambient canvas */
+.spa-view .container {
+  max-width: 1180px;
+  padding: 28px 24px 80px;
+}
+.spa-view .hero {
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+.spa-view .card {
+  border-color: rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03), 0 10px 26px rgba(15, 23, 42, 0.03);
+}
+.spa-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 999;
+}
+.spa-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  </style>
+</head>
+<body class="home-page">
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="#/" data-route="home" class="home-brand">
+        <span class="home-brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+        </span>
+        <span>AI 认知全景图鉴</span>
+      </a>
+      <nav class="home-nav">
+        <a href="#/01-playground" data-route="01-playground" class="nav-experience">🚀 体验入口</a>
+        <a href="#/" data-route="home" class="active">全景架构</a>
+        <a href="#/00-infra" data-route="00-infra">00 基础设施</a>
+        <a href="#/02-foundations" data-route="02-foundations">02 基础</a>
+        <a href="#/03-llm-core" data-route="03-llm-core">03 大模型</a>
+        <a href="#/04-multimodal" data-route="04-multimodal">04 多模态</a>
+        <a href="#/05-alignment-reasoning" data-route="05-alignment-reasoning">05 推理</a>
+        <a href="#/06-rag-agent" data-route="06-rag-agent">06 智能体</a>
+        <a href="#/07-frontier-safety" data-route="07-frontier-safety">07 前沿</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- View 0: Home / Architecture Atlas (AI Infra -> AI App) -->
+  <section class="spa-view" id="view-home" data-view="home">
+    <main class="home-container">
+
+      <!-- Top Experience Entry Banner -->
+      <a href="#/01-playground" class="exp-entry-banner" aria-label="进入 AI 体验入口">
+        <div class="exp-entry-left">
+          <span class="exp-entry-icon">🚀</span>
+          <div>
+            <div class="exp-entry-title">AI 产品体验入口（分类直达 30+ 可用工具）</div>
+            <div class="exp-entry-sub">对话与搜索 · 办公知识库 · 图像/视频/音乐 · 编程 Agent · 智能体工作流 · 本地开源</div>
+          </div>
+        </div>
+        <span class="exp-entry-btn">立即进入体验 →</span>
+      </a>
+
+      <!-- Interactive 5-Layer Architecture Section -->
+      <section id="architecture-map">
+        <div class="atlas-sec-head" style="margin-bottom:18px;">
+          <div>
+            <h2>AI 全栈分层架构</h2>
+            <p>自上而下看懂 AI：重点聚焦上层应用、入口与增强层；点击左侧层标题或任意卡片即可进入互动图解</p>
+          </div>
+          <span id="atlas-progress-label" class="home-progress-pill">0 / 8 模块已掌握 (0%)</span>
+        </div>
+
+        <div id="panel-ecosystem" class="eco-stack">
+          <!-- Layer 04: 上层 AI 应用 -->
+          <div class="eco-layer" style="--layer-accent:#4f46e5;--layer-border:rgba(79,70,229,0.22);--layer-rail-bg:linear-gradient(160deg,#eef2ff 0%,#e0e7ff 100%);--layer-rail-border:rgba(79,70,229,0.16);">
+            <a class="eco-layer-rail" href="#/01-playground">
+              <div>
+                <span class="eco-layer-code">LAYER 04</span>
+                <div class="eco-layer-name">AI 应用层</div>
+                <div class="eco-layer-desc">直接面向用户解决具体任务的各类 AI 产品</div>
+              </div>
+              <span class="eco-layer-cta">进入全部体验 →</span>
+            </a>
+            <div class="eco-layer-body">
+              <div class="eco-grid-5">
+                <a class="eco-node" href="#/01-playground?cat=office" style="--node-accent:#4f46e5;--node-bg:#eef2ff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>办公与知识库</strong>
+                    <span>Notion AI · NotebookLM · 飞书AI</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=chat" style="--node-accent:#0284c7;--node-bg:#e0f2fe;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>通用对话与搜索</strong>
+                    <span>ChatGPT · Kimi · 豆包 · Perplexity</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=coding" style="--node-accent:#059669;--node-bg:#d1fae5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>AI 编程与 Agent</strong>
+                    <span>Cursor · Claude Code · Bolt.new</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=visual" style="--node-accent:#e11d48;--node-bg:#ffe4e6;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>多模态内容创作</strong>
+                    <span>即梦 · 可灵 · Runway · Midjourney</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=workflow" style="--node-accent:#d97706;--node-bg:#fef3c7;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a2 2 0 0 1 2 2v7"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>智能体与工作流</strong>
+                    <span>Dify · Coze · n8n · Manus</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="eco-connector-flow"><span class="eco-flow-pill">↑ 用户交互与结果呈现 ↑</span></div>
+
+          <!-- Layer 03: 应用入口层 -->
+          <div class="eco-layer" style="--layer-accent:#0891b2;--layer-border:rgba(8,145,178,0.22);--layer-rail-bg:linear-gradient(160deg,#ecfeff 0%,#cffafe 100%);--layer-rail-border:rgba(8,145,178,0.16);">
+            <a class="eco-layer-rail" href="#/01-playground">
+              <div>
+                <span class="eco-layer-code">LAYER 03</span>
+                <div class="eco-layer-name">应用入口层</div>
+                <div class="eco-layer-desc">你在哪里打开和使用 AI（不同场景对应不同入口）</div>
+              </div>
+              <span class="eco-layer-cta">查看入口形态 →</span>
+            </a>
+            <div class="eco-layer-body">
+              <div class="eco-grid-4">
+                <a class="eco-node" href="#/01-playground?cat=coding" style="--node-accent:#0891b2;--node-bg:#ecfeff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>CLI 命令行 &amp; IDE</strong>
+                    <span>读写本地文件 · 自动修改代码</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=chat" style="--node-accent:#0891b2;--node-bg:#ecfeff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>Web 网页端</strong>
+                    <span>零门槛打开浏览器直接使用</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=chat" style="--node-accent:#0891b2;--node-bg:#ecfeff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>桌面 / 手机 App</strong>
+                    <span>实时语音通话 · 拍照识图</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/01-playground?cat=local" style="--node-accent:#0891b2;--node-bg:#ecfeff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M5 10h14"/><path d="M7 10v4a5 5 0 0 0 10 0v-4"/><path d="M12 19v3"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>API 聚合 &amp; IM 机器人</strong>
+                    <span>自由换模型 · 嵌入微信与飞书</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="eco-connector-flow"><span class="eco-flow-pill">↑ 工具调用 · 知识检索 · API 桥接 ↑</span></div>
+
+          <!-- Layer 02: 连接与增强层 -->
+          <div class="eco-layer" style="--layer-accent:#059669;--layer-border:rgba(5,150,105,0.22);--layer-rail-bg:linear-gradient(160deg,#ecfdf5 0%,#d1fae5 100%);--layer-rail-border:rgba(5,150,105,0.16);">
+            <a class="eco-layer-rail" href="#/06-rag-agent">
+              <div>
+                <span class="eco-layer-code">LAYER 02</span>
+                <div class="eco-layer-name">连接与增强层</div>
+                <div class="eco-layer-desc">让裸模型能查最新资料、调软件工具、连本地环境</div>
+              </div>
+              <span class="eco-layer-cta">进入智能体图解 →</span>
+            </a>
+            <div class="eco-layer-body">
+              <div class="eco-grid-4">
+                <a class="eco-node" href="#/06-rag-agent" style="--node-accent:#059669;--node-bg:#ecfdf5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>RAG 知识库 &amp; 联网</strong>
+                    <span>外挂最新资料与私有文档</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/06-rag-agent" style="--node-accent:#059669;--node-bg:#ecfdf5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>标准 API 协议</strong>
+                    <span>OpenAI 兼容接口（万能插座）</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/06-rag-agent" style="--node-accent:#059669;--node-bg:#ecfdf5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>Tool Use / MCP</strong>
+                    <span>调用外部软件与工具链</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/06-rag-agent" style="--node-accent:#059669;--node-bg:#ecfdf5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>本地推理引擎</strong>
+                    <span>Ollama (个人) · vLLM (机房)</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="eco-connector-flow"><span class="eco-flow-pill">↑ 语言 · 视觉 · 推理能力输出 ↑</span></div>
+
+          <!-- Layer 01: 大模型底座层 -->
+          <div class="eco-layer" style="--layer-accent:#7c3aed;--layer-border:rgba(124,58,237,0.22);--layer-rail-bg:linear-gradient(160deg,#f5f3ff 0%,#ede9fe 100%);--layer-rail-border:rgba(124,58,237,0.16);">
+            <a class="eco-layer-rail" href="#/03-llm-core">
+              <div>
+                <span class="eco-layer-code">LAYER 01</span>
+                <div class="eco-layer-name">大模型底座层</div>
+                <div class="eco-layer-desc">理解语言、看懂图片、慢思考推理的核心大脑</div>
+              </div>
+              <span class="eco-layer-cta">进入原理实验 →</span>
+            </a>
+            <div class="eco-layer-body">
+              <div class="eco-grid-4">
+                <a class="eco-node" href="#/03-llm-core" style="--node-accent:#4f46e5;--node-bg:#eef2ff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>语言模型核心</strong>
+                    <span>Token · 注意力 · MoE · KV Cache</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/04-multimodal" style="--node-accent:#e11d48;--node-bg:#ffe4e6;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>原生多模态</strong>
+                    <span>Diffusion · 视频连贯 · 音频生成</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/05-alignment-reasoning" style="--node-accent:#7c3aed;--node-bg:#f5f3ff;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>微调对齐与慢思考</strong>
+                    <span>SFT · RLHF · CoT 推理 · 蒸馏</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/07-frontier-safety" style="--node-accent:#059669;--node-bg:#d1fae5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>模型阵营与安全边界</strong>
+                    <span>开源 vs 闭源 · 幻觉 · 具身智能</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="eco-connector-flow"><span class="eco-flow-pill">↑ 算力 · 显存 · 网络支撑 ↑</span></div>
+
+          <!-- Layer 00: 基础设施层 (Compact & Visual) -->
+          <div class="eco-layer eco-layer--infra" style="--layer-accent:#b45309;--layer-border:rgba(180,83,9,0.2);--layer-rail-bg:linear-gradient(160deg,#fffbeb 0%,#fef3c7 100%);--layer-rail-border:rgba(180,83,9,0.16);">
+            <a class="eco-layer-rail" href="#/00-infra">
+              <div>
+                <span class="eco-layer-code">LAYER 00</span>
+                <div class="eco-layer-name">基础设施层</div>
+                <div class="eco-layer-desc">动图速览算力底座概念即可</div>
+              </div>
+              <span class="eco-layer-cta">查看动图速览 →</span>
+            </a>
+            <div class="eco-layer-body">
+              <div class="eco-grid-4">
+                <a class="eco-node" href="#/00-infra" style="--node-accent:#d97706;--node-bg:#fffbeb;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>算力芯片（GPU / NPU）</strong>
+                    <span>动图：为什么 AI 爱用并行显卡</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/00-infra" style="--node-accent:#d97706;--node-bg:#fffbeb;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>显存与存储墙</strong>
+                    <span>动图：SRAM / HBM / SSD 阶梯</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/00-infra" style="--node-accent:#d97706;--node-bg:#fffbeb;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>集群与批处理</strong>
+                    <span>动图：多卡协同与并发推理</span>
+                  </div>
+                </a>
+
+                <a class="eco-node" href="#/02-foundations" style="--node-accent:#059669;--node-bg:#ecfdf5;">
+                  <div class="eco-node-head">
+                    <span class="eco-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                    <span class="eco-arrow">→</span>
+                  </div>
+                  <div>
+                    <strong>基础训练逻辑</strong>
+                    <span>神经元 · 梯度下降 · 过拟合</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <span>AI 认知全景图鉴 · 从 AI Infra 到 AI 应用</span>
+        <span>进度自动保存在本地浏览器 · 点击任意层或卡片即可深入学习</span>
+      </footer>
+    </main>
+  </section>
+
+  <!-- Views 0-7: All Integrated Interactive Modules -->
+  <section class="spa-view" id="view-00-infra" data-view="00-infra" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#92400e,#0f172a);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 00 · Layer 00 AI Infra 基础设施层</div>
+      <h1>算力底座：一颗大模型背后是如何跑起来的？</h1>
+      <p>从单颗 GPU/NPU 芯片、HBM 高带宽显存与存储墙，到万卡高速互联集群与推理部署服务化，看懂 AI 最底层的物理世界。</p>
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <span class="badge badge-amber">全景动图 · 数据流</span>
+      <h2 style="margin:8px 0;">一条 AI 请求在基础设施层的流转</h2>
+      <div class="visual-box dark">
+        <svg viewBox="0 0 920 155" width="100%" style="min-width:650px;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="25" width="190" height="104" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="115" y="56" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="800">1. 算力芯片</text>
+          <text x="115" y="80" text-anchor="middle" fill="#fff" font-size="12.5">GPU / NPU 并行矩阵运算</text>
+          <text x="115" y="102" text-anchor="middle" fill="#94a3b8" font-size="11">流片 · 封装 · 算力底座</text>
+
+          <path d="M216 77 L254 77" stroke="#f59e0b" stroke-width="3" class="anim-dash"/>
+
+          <rect x="260" y="25" width="190" height="104" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="355" y="56" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="800">2. 存储与显存</text>
+          <text x="355" y="80" text-anchor="middle" fill="#fff" font-size="12.5">HBM / KV Cache / SSD</text>
+          <text x="355" y="102" text-anchor="middle" fill="#94a3b8" font-size="11">突破“带宽墙”与“容量墙”</text>
+
+          <path d="M456 77 L494 77" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+
+          <rect x="500" y="25" width="190" height="104" rx="14" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="595" y="56" text-anchor="middle" fill="#d8b4fe" font-size="14" font-weight="800">3. 集群与网络</text>
+          <text x="595" y="80" text-anchor="middle" fill="#fff" font-size="12.5">IB / RoCE 高速互联</text>
+          <text x="595" y="102" text-anchor="middle" fill="#94a3b8" font-size="11">卡间同步 · 万卡协同</text>
+
+          <path d="M696 77 L734 77" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+
+          <rect x="740" y="25" width="160" height="104" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+          <text x="820" y="56" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="800">4. 服务化部署</text>
+          <text x="820" y="80" text-anchor="middle" fill="#fff" font-size="12.5">vLLM / 量化推理</text>
+          <text x="820" y="102" text-anchor="middle" fill="#a7f3d0" font-size="11">向上承接大模型</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <span class="badge badge-amber">动图 1 · 算力芯片</span>
+        <h2 style="margin:8px 0;">CPU vs GPU：为什么 AI 爱用显卡？</h2>
+        <p class="one-liner">CPU 像几位全能教授串行解题；GPU 像上万名小学生同时算矩阵乘法。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="16" y="22" fill="#94a3b8" font-size="11.5" font-weight="700">CPU（少量强核 · 串行处理）</text>
+            <rect x="16" y="34" width="44" height="36" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="38" y="57" text-anchor="middle" fill="#e2e8f0" font-size="11">核1</text>
+            <path d="M64 52 L116 52" stroke="#94a3b8" stroke-width="2.5" class="anim-dash"/>
+            <rect x="120" y="34" width="44" height="36" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="142" y="57" text-anchor="middle" fill="#e2e8f0" font-size="11">核2</text>
+            <text x="180" y="56" fill="#94a3b8" font-size="11">逐个排队完成复杂逻辑</text>
+
+            <text x="16" y="92" fill="#fcd34d" font-size="11.5" font-weight="700">GPU（海量小核 · 矩阵并行）</text>
+            <g fill="#b45309" stroke="#fbbf24" stroke-width="1">
+              <rect x="16" y="100" width="22" height="18" rx="3"/><rect x="44" y="100" width="22" height="18" rx="3"/>
+              <rect x="72" y="100" width="22" height="18" rx="3"/><rect x="100" y="100" width="22" height="18" rx="3"/>
+              <rect x="128" y="100" width="22" height="18" rx="3"/><rect x="156" y="100" width="22" height="18" rx="3"/>
+              <rect x="184" y="100" width="22" height="18" rx="3"/><rect x="212" y="100" width="22" height="18" rx="3"/>
+            </g>
+            <path d="M244 109 L302 109" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+            <rect x="308" y="96" width="134" height="26" rx="7" fill="#064e3b" stroke="#34d399"/>
+            <text x="375" y="113" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">同时吐出结果 ⚡</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">⚙️ 算力决定了能训练多大的模型，以及每秒能吐出多少字。</div>
+      </section>
+
+      <section class="card">
+        <span class="badge badge-cyan">动图 2 · 存储墙</span>
+        <h2 style="margin:8px 0;">SRAM → HBM → SSD：别让算力“等数据”</h2>
+        <p class="one-liner">算得再快，数据搬运太慢也会干等。越近芯片的地方越快，也越贵越小。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="34" width="90" height="62" rx="10" fill="#0f766e" stroke="#34d399" stroke-width="2"/>
+            <text x="61" y="61" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">SRAM</text>
+            <text x="61" y="79" text-anchor="middle" fill="#a7f3d0" font-size="10">极快 · 几十MB</text>
+            <path d="M110 65 L146 65" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+
+            <rect x="150" y="26" width="125" height="78" rx="10" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="212" y="58" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">HBM 高带宽显存</text>
+            <text x="212" y="78" text-anchor="middle" fill="#7dd3fc" font-size="10.5">快 · 80~192GB</text>
+            <text x="212" y="94" text-anchor="middle" fill="#cbd5e1" font-size="9.5">放模型权重 + KV Cache</text>
+            <path d="M279 65 L315 65" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="320" y="18" width="124" height="94" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <text x="382" y="54" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">内存 / SSD 硬盘</text>
+            <text x="382" y="74" text-anchor="middle" fill="#cbd5e1" font-size="10">慢 · 数TB</text>
+            <text x="382" y="94" text-anchor="middle" fill="#94a3b8" font-size="9.5">存放海量原始数据</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🗄️ 类比：手边草稿纸（SRAM）→ 桌边抽屉（HBM）→ 书房书柜（SSD）。</div>
+      </section>
+
+      <section class="card">
+        <span class="badge badge-violet">动图 3 · 集群互联</span>
+        <h2 style="margin:8px 0;">多卡高速网络：把上万张卡拧成一台超算</h2>
+        <p class="one-liner">大模型一张卡装不下，必须靠 NVLink / RoCE / IB 高速通道实时同步进度。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 36 L370 36 L370 98 L90 98 Z" fill="none" stroke="#a855f7" stroke-width="2.5" class="anim-dash"/>
+            <rect x="44" y="18" width="90" height="36" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="89" y="40" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">GPU 卡 1</text>
+            <rect x="326" y="18" width="90" height="36" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="371" y="40" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">GPU 卡 2</text>
+            <rect x="44" y="80" width="90" height="36" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="89" y="102" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">GPU 卡 4</text>
+            <rect x="326" y="80" width="90" height="36" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="371" y="102" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">GPU 卡 3</text>
+            <rect x="172" y="50" width="116" height="32" rx="16" fill="#581c87" stroke="#d8b4fe"/>
+            <text x="230" y="70" text-anchor="middle" fill="#f3e8ff" font-size="11" font-weight="700">高速同步梯度</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🚄 类比：千人协同修楼，靠的是高速传送带，而不是各自单干。</div>
+      </section>
+
+      <section class="card">
+        <span class="badge badge-emerald">动图 4 · 推理批处理</span>
+        <h2 style="margin:8px 0;">Continuous Batching：为什么同时问这么多人也不卡？</h2>
+        <p class="one-liner">服务框架把多位用户的提问拼成一批塞进 GPU 一起算，大幅降低成本和延迟。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="18" width="92" height="24" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="62" y="34" text-anchor="middle" fill="#7dd3fc" font-size="10.5">用户 A 提问</text>
+            <rect x="16" y="54" width="92" height="24" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="62" y="70" text-anchor="middle" fill="#fde68a" font-size="10.5">用户 B 提问</text>
+            <rect x="16" y="90" width="92" height="24" rx="6" fill="#1e293b" stroke="#fb7185"/>
+            <text x="62" y="106" text-anchor="middle" fill="#fda4af" font-size="10.5">用户 C 提问</text>
+
+            <path d="M114 30 L174 62" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <path d="M114 66 L174 66" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>
+            <path d="M114 102 L174 70" stroke="#fb7185" stroke-width="2" class="anim-dash"/>
+
+            <rect x="180" y="34" width="128" height="64" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="244" y="61" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">GPU 连续批处理</text>
+            <text x="244" y="80" text-anchor="middle" fill="#a7f3d0" font-size="10">随到随拼 · 吐完即走</text>
+
+            <path d="M312 66 L354 66" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+            <rect x="358" y="42" width="88" height="48" rx="10" fill="#1e293b" stroke="#34d399"/>
+            <text x="402" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">并发输出</text>
+            <text x="402" y="80" text-anchor="middle" fill="#94a3b8" font-size="9.5">吞吐量翻数倍</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🚌 类比：拼车发车，谁到了就上车，到站先下、新乘客立刻补位。</div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸视频与交互课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener noreferrer">▶️ Karpathy：Deep Dive into LLMs（训练与推理全流程）↗</a>
+        <a class="media-chip" href="https://www.deeplearning.ai/courses" target="_blank" rel="noopener noreferrer">🎓 DeepLearning.AI 免费实战微课 ↗</a>
+        <a class="media-chip" href="#/07-frontier-safety">🔬 互动实验：FP16 → INT4 量化显存压缩 →</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/" class="btn btn-outline">← 返回架构全景</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="00-infra">○ 标记为已掌握</button>
+      <a href="#/02-foundations" class="btn btn-primary">下一节：02 基础逻辑 →</a>
+    </div>
+  </div>
+</section>
+  <section class="spa-view" id="view-01-playground" data-view="01-playground" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#312e81,#0284c7);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 01 · 第 4 层上层应用 × 第 3 层应用入口</div>
+      <h1>AI 不止聊天框：24+ 主流产品与 4 大入口</h1>
+      <p>学 AI 最快的方法是亲手用一次。先完成下面 3 个“1 分钟小任务”，再按领域筛选你想探索的工具。</p>
+    </section>
+
+    <!-- 3 Mini Hands-on Missions -->
+    <section class="card" style="margin-bottom:24px;">
+      <h2 style="font-size:1.15rem;">🎯 新手 1 分钟体验任务（任选一个点开试试）</h2>
+      <div class="mission-grid">
+        <a class="mission-item" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer">
+          <span class="mission-step">任务 A · 感受“慢思考”</span>
+          <strong>打开 DeepSeek，点亮“深度思考”</strong>
+          <span class="caption">问它：“一个房间有3盏灯，门外3个开关，只能进一次门怎么分辨？”看它的草稿纸过程 →</span>
+        </a>
+        <a class="mission-item" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">
+          <span class="mission-step">任务 B · 感受“私人知识库”</span>
+          <strong>打开 NotebookLM，丢进一篇长网页</strong>
+          <span class="caption">让它只根据你给的资料回答问题，再点“音频概览”听两位 AI 主播聊你的文档 →</span>
+        </a>
+        <a class="mission-item" href="https://bolt.new" target="_blank" rel="noopener noreferrer">
+          <span class="mission-step">任务 C · 感受“零代码做软件”</span>
+          <strong>打开 Bolt.new，用中文说一个想法</strong>
+          <span class="caption">例如：“帮我做一个极简番茄钟网页，带倒计时和任务清单”，看它 1 分钟实时写好 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Animated comparison of 4 upper-layer AI product forms -->
+    <section class="card" style="margin-bottom:24px;">
+      <span class="badge badge-cyan">一张动图看懂 · 上层应用核心区别</span>
+      <h2 style="margin:8px 0 4px;">同样是 AI，聊天 / AI 搜索 / 知识库 / 智能体有什么区别？</h2>
+      <p class="caption" style="margin-bottom:10px;">看懂数据流，就能一秒判断什么任务该打开什么工具。</p>
+      <div class="visual-box dark" style="padding:12px;">
+        <svg viewBox="0 0 920 198" width="100%" style="min-width:680px;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="14" width="128" height="32" rx="8" fill="#1e293b" stroke="#818cf8"/><text x="78" y="34" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="700">💬 纯聊天 AI</text>
+          <path d="M148 30 L218 30" stroke="#818cf8" stroke-width="2" class="anim-dash"/>
+          <rect x="224" y="14" width="210" height="32" rx="8" fill="#312e81" stroke="#818cf8"/><text x="329" y="34" text-anchor="middle" fill="#fff" font-size="11">仅靠大模型训练时的记忆直接作答</text>
+          <text x="456" y="34" fill="#94a3b8" font-size="11">适合：写作 · 翻译 · 头脑风暴 · 聊天</text>
+
+          <rect x="14" y="60" width="128" height="32" rx="8" fill="#1e293b" stroke="#38bdf8"/><text x="78" y="80" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">🔎 AI 搜索</text>
+          <path d="M148 76 L218 76" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+          <rect x="224" y="60" width="128" height="32" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="288" y="80" text-anchor="middle" fill="#e0f2fe" font-size="11">先搜全网最新网页</text>
+          <path d="M358 76 L402 76" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+          <rect x="408" y="60" width="160" height="32" rx="8" fill="#312e81" stroke="#818cf8"/><text x="488" y="80" text-anchor="middle" fill="#fff" font-size="11">汇总并附带出处引用</text>
+          <text x="588" y="80" fill="#94a3b8" font-size="11">适合：查新闻 · 查事实</text>
+
+          <rect x="14" y="106" width="128" height="32" rx="8" fill="#1e293b" stroke="#34d399"/><text x="78" y="126" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">📚 私人知识库</text>
+          <path d="M148 122 L218 122" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+          <rect x="224" y="106" width="128" height="32" rx="8" fill="#064e3b" stroke="#34d399"/><text x="288" y="126" text-anchor="middle" fill="#a7f3d0" font-size="11">翻查你上传的文档</text>
+          <path d="M358 122 L402 122" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+          <rect x="408" y="106" width="160" height="32" rx="8" fill="#312e81" stroke="#818cf8"/><text x="488" y="126" text-anchor="middle" fill="#fff" font-size="11">严格依据原文开卷答</text>
+          <text x="588" y="126" fill="#94a3b8" font-size="11">适合：读PDF · 公司手册</text>
+
+          <rect x="14" y="152" width="128" height="32" rx="8" fill="#1e293b" stroke="#fbbf24"/><text x="78" y="172" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">🤖 智能体 Agent</text>
+          <path d="M148 168 L218 168" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>
+          <rect x="224" y="152" width="128" height="32" rx="8" fill="#78350f" stroke="#fbbf24"/><text x="288" y="172" text-anchor="middle" fill="#fef3c7" font-size="11">拆步骤 + 自主调工具</text>
+          <path d="M358 168 L402 168" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>
+          <rect x="408" y="152" width="160" height="32" rx="8" fill="#065f46" stroke="#34d399"/><text x="488" y="172" text-anchor="middle" fill="#fff" font-size="11">观察结果并循环修正</text>
+          <text x="588" y="172" fill="#94a3b8" font-size="11">适合：改代码 · 做报表</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Layer 3 Entry Points + Layer 4 Filter Tabs -->
+    <section class="card" style="margin-bottom:24px;">
+      <h2 style="font-size:1.15rem;margin-bottom:10px;">🧩 第 3 层：你在哪里打开 AI？（4 大使用入口）</h2>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div style="padding:12px 14px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;">
+          <div style="font-weight:800;color:#3730a3;font-size:0.92rem;">🌐 Web 网页端</div>
+          <p class="caption" style="font-size:0.82rem;">零门槛打开浏览器即用（ChatGPT / Kimi / NotebookLM）</p>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
+          <div style="font-weight:800;color:#155e75;font-size:0.92rem;">📱 桌面 / 手机 App</div>
+          <p class="caption" style="font-size:0.82rem;">语音通话、拍照识图、全局快捷键唤起（豆包 / 智谱清言）</p>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;">
+          <div style="font-weight:800;color:#065f46;font-size:0.92rem;">⌨️ CLI 命令行 &amp; IDE</div>
+          <p class="caption" style="font-size:0.82rem;">读写本地文件、自动改代码（Cursor / Claude Code）</p>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;">
+          <div style="font-weight:800;color:#92400e;font-size:0.92rem;">🔌 API 聚合 &amp; IM 机器人</div>
+          <p class="caption" style="font-size:0.82rem;">自由切换模型、嵌入微信飞书（Cherry Studio / 飞书 AI）</p>
+        </div>
+      </div>
+
+      <div class="control-bar" id="filter-bar" style="margin-top:0;">
+        <span style="font-weight:700;font-size:0.88rem;">筛选领域：</span>
+        <button class="active" data-cat="all">全部分类 (24)</button>
+        <button data-cat="chat">💬 对话与搜索 (8)</button>
+        <button data-cat="office">📑 办公知识库 (3)</button>
+        <button data-cat="visual">🎨 图像/视频/音乐 (6)</button>
+        <button data-cat="coding">💻 编程 Agent (3)</button>
+        <button data-cat="workflow">🤖 工作流/智能体 (2)</button>
+        <button data-cat="local">🔌 聚合与本地开源 (2)</button>
+      </div>
+    </section>
+
+    <!-- Categorized Product Matrix -->
+    <div id="product-grid">
+      <!-- 1. 对话与搜索 -->
+      <section class="playground-cat-section" data-cat-section="chat">
+        <div class="playground-cat-head">
+          <h3>💬 对话与搜索</h3>
+          <span class="badge badge-indigo">8 组入口 · 零门槛问答与联网查资料</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">ChatGPT</span><span class="badge badge-indigo">网页 / App</span></div>
+              <p class="caption" style="margin-top:8px;">全能对话标杆：文字、实时语音通话、拍照识图、数据分析与画图一体。</p>
+            </div>
+            <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 ChatGPT ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">Claude</span><span class="badge badge-indigo">写作 / 编程</span></div>
+              <p class="caption" style="margin-top:8px;">文笔自然、逻辑严谨，自带 Artifacts 实时预览生成的网页与图表。</p>
+            </div>
+            <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Claude ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">Google Gemini</span><span class="badge badge-indigo">原生多模态</span></div>
+              <p class="caption" style="margin-top:8px;">原生理解长视频、音频与超长文档，深度打通 Google 全家桶。</p>
+            </div>
+            <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Gemini ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">DeepSeek</span><span class="badge badge-indigo">开源 / 推理</span></div>
+              <p class="caption" style="margin-top:8px;">国产开源大模型标杆，R1 深度思考模式展示完整自言自语草稿纸。</p>
+            </div>
+            <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 DeepSeek ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">Kimi</span><span class="badge badge-indigo">中文长文本</span></div>
+              <p class="caption" style="margin-top:8px;">擅长处理几十万字超长小说、财报与网页链接，中文总结清晰。</p>
+            </div>
+            <a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Kimi ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">豆包 / 通义千问 Qwen</span><span class="badge badge-indigo">中文全能</span></div>
+              <p class="caption" style="margin-top:8px;">豆包语音对话极自然；通义千问 Qwen 系列是全球最受欢迎开源家族之一。</p>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">豆包 ↗</a>
+                <a href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Qwen ↗</a>
+              </div>
+            </div>
+            <a href="https://chatglm.cn" target="_blank" rel="noopener noreferrer" class="try-link">智谱清言 (GLM) ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">Perplexity</span><span class="badge badge-cyan">AI 搜索引擎</span></div>
+              <p class="caption" style="margin-top:8px;">先帮你读完十几个网页，再整理出带编号信源引用的答案，告别广告。</p>
+            </div>
+            <a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Perplexity ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">秘塔 AI 搜索</span><span class="badge badge-cyan">中文 AI 搜索</span></div>
+              <p class="caption" style="margin-top:8px;">输入问题直接生成带思维导图、时间线与学术出处的结构化报告。</p>
+            </div>
+            <a href="https://metaso.cn" target="_blank" rel="noopener noreferrer" class="try-link">打开秘塔 AI 搜索 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 办公与知识库 -->
+      <section class="playground-cat-section" data-cat-section="office">
+        <div class="playground-cat-head">
+          <h3>📑 办公与知识库</h3>
+          <span class="badge badge-indigo">3 组入口 · 读文档、记纪要、建私人知识库</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="office">
+            <div>
+              <div class="product-top"><span class="product-name">NotebookLM</span><span class="badge badge-indigo">知识库 / 播客</span></div>
+              <p class="caption" style="margin-top:8px;">上传几十份 PDF 或网页，严格依据你的资料回答，还能一键生成双人播客！</p>
+            </div>
+            <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 NotebookLM ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="office">
+            <div>
+              <div class="product-top"><span class="product-name">Notion AI</span><span class="badge badge-indigo">笔记与文档</span></div>
+              <p class="caption" style="margin-top:8px;">长在笔记软件里的 AI：一键整理会议纪要、检索团队文档与自动填表。</p>
+            </div>
+            <a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" class="try-link">了解 Notion AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="office">
+            <div>
+              <div class="product-top"><span class="product-name">飞书 AI</span><span class="badge badge-indigo">IM 办公集成</span></div>
+              <p class="caption" style="margin-top:8px;">嵌入群聊与多维表格：自动总结未读消息、写周报、提炼会议待办。</p>
+            </div>
+            <a href="https://www.feishu.cn/product/feishuai" target="_blank" rel="noopener noreferrer" class="try-link">了解飞书 AI ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 多模态内容创作 -->
+      <section class="playground-cat-section" data-cat-section="visual">
+        <div class="playground-cat-head">
+          <h3>🎨 图像 / 视频 / 音乐创作</h3>
+          <span class="badge badge-rose">6 组入口 · 生图、生视频、写歌与拟真配音</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Midjourney</span><span class="badge badge-rose">图像生成天花板</span></div>
+              <p class="caption" style="margin-top:8px;">光影与艺术质感极佳，输入一句话描述即可生成商业摄影与插画。</p>
+            </div>
+            <a href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Midjourney ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">即梦 AI (Dreamina)</span><span class="badge badge-rose">中文生图 / 海报</span></div>
+              <p class="caption" style="margin-top:8px;">中文提示词与汉字海报排版极强，支持局部重绘、扩图与图生视频。</p>
+            </div>
+            <a href="https://jimeng.jianying.com" target="_blank" rel="noopener noreferrer" class="try-link">打开即梦 AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">可灵 AI (Kling)</span><span class="badge badge-rose">视频生成</span></div>
+              <p class="caption" style="margin-top:8px;">物理规律逼真，支持文生视频、图生视频、首尾帧控制与人物动作迁移。</p>
+            </div>
+            <a href="https://kling.ai/" target="_blank" rel="noopener noreferrer" class="try-link">打开可灵 AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Runway</span><span class="badge badge-rose">影视级视频</span></div>
+              <p class="caption" style="margin-top:8px;">一句话生成电影镜头、分镜续写与视频风格迁移，专业创作者常用。（注：原 OpenAI Sora 产品已于 2026 年停用）</p>
+            </div>
+            <a href="https://runway.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Runway 体验 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Suno</span><span class="badge badge-violet">AI 音乐创作</span></div>
+              <p class="caption" style="margin-top:8px;">写几句主题或歌词并选曲风，30 秒生成带人声与编曲的完整歌曲。</p>
+            </div>
+            <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Suno 写歌 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">ElevenLabs</span><span class="badge badge-violet">拟真配音 / 语音</span></div>
+              <p class="caption" style="margin-top:8px;">极度逼真的多语种情感朗读、声音克隆与有声书/视频旁白生成。</p>
+            </div>
+            <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" class="try-link">打开 ElevenLabs ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. AI 编程与开发 Agent -->
+      <section class="playground-cat-section" data-cat-section="coding">
+        <div class="playground-cat-head">
+          <h3>💻 AI 编程与开发 Agent</h3>
+          <span class="badge badge-emerald">3 组入口 · 零代码建站、AI IDE 与终端 Agent</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">Bolt.new / Lovable</span><span class="badge badge-emerald">零代码建站</span></div>
+              <p class="caption" style="margin-top:8px;">浏览器里用中文对话直接做出可运行网站并一键上线，无需安装环境。</p>
+            </div>
+            <a href="https://bolt.new" target="_blank" rel="noopener noreferrer" class="try-link">打开 Bolt.new ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">Cursor</span><span class="badge badge-emerald">AI 编程 IDE</span></div>
+              <p class="caption" style="margin-top:8px;">深度理解整个项目代码库，自动跨文件修改、补全与修复报错。</p>
+            </div>
+            <a href="https://cursor.com/" target="_blank" rel="noopener noreferrer" class="try-link">了解 Cursor ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">Claude Code</span><span class="badge badge-emerald">CLI 命令行 Agent</span></div>
+              <p class="caption" style="margin-top:8px;">在终端命令行里自主读代码、改文件、跑测试与提交 Git 的开发智能体。</p>
+            </div>
+            <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="try-link">了解 Claude Code ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 智能体与工作流 -->
+      <section class="playground-cat-section" data-cat-section="workflow">
+        <div class="playground-cat-head">
+          <h3>🤖 智能体与工作流</h3>
+          <span class="badge badge-amber">2 组入口 · 可视化编排与通用自动执行</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="workflow">
+            <div>
+              <div class="product-top"><span class="product-name">扣子 Coze / Dify</span><span class="badge badge-amber">可视化 Agent 搭建</span></div>
+              <p class="caption" style="margin-top:8px;">像搭乐高一样编排“大模型 + 知识库 + 插件”，零代码打造专属智能体。</p>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="https://www.coze.cn" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">扣子 Coze ↗</a>
+                <a href="https://dify.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Dify ↗</a>
+              </div>
+            </div>
+            <a href="https://www.coze.cn" target="_blank" rel="noopener noreferrer" class="try-link">打开扣子 Coze ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="workflow">
+            <div>
+              <div class="product-top"><span class="product-name">n8n / Manus</span><span class="badge badge-amber">自动化与通用 Agent</span></div>
+              <p class="caption" style="margin-top:8px;">n8n 把 AI 串进日常软件流水线；Manus 自主操作云端电脑交付完整报告。</p>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">n8n ↗</a>
+                <a href="https://manus.im" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Manus ↗</a>
+              </div>
+            </div>
+            <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" class="try-link">了解 n8n ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 聚合客户端与本地开源 -->
+      <section class="playground-cat-section" data-cat-section="local">
+        <div class="playground-cat-head">
+          <h3>🔌 聚合客户端与本地开源</h3>
+          <span class="badge badge-amber">2 组入口 · 一个界面换模型 &amp; 断网本地跑</span>
+        </div>
+        <div class="grid-3">
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">Cherry Studio / OpenRouter</span><span class="badge badge-amber">API 聚合入口</span></div>
+              <p class="caption" style="margin-top:8px;">一个桌面外壳或一个 API 密钥，随时自由切换 GPT、Claude、DeepSeek、Qwen。</p>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="https://www.cherryai.com.cn/" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Cherry ↗</a>
+                <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">OpenRouter ↗</a>
+              </div>
+            </div>
+            <a href="https://immersivetranslate.com/en/" target="_blank" rel="noopener noreferrer" class="try-link">浏览器插件：沉浸式翻译 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">Ollama / LM Studio / Hugging Face</span><span class="badge badge-amber">本地离线运行</span></div>
+              <p class="caption" style="margin-top:8px;">Hugging Face 找开源模型；Ollama / LM Studio 在自己电脑断网离线运行。</p>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">LM Studio ↗</a>
+                <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">HF Spaces ↗</a>
+              </div>
+            </div>
+            <a href="https://ollama.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Ollama ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答（点开看解答）</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>网页端、App、API 聚合与本地运行有什么区别？</summary>
+          <p>网页端和 App 最省事，打开即用；API 聚合（如 Cherry Studio + OpenRouter）适合想在一个界面自由切换多家模型的人；本地运行（Ollama / LM Studio）则适合断网、隐私敏感和零成本折腾。</p>
+        </details>
+        <details class="qa-item">
+          <summary>为什么有些 AI 会给出“参考网页链接”，有些不会？</summary>
+          <p>纯聊天模型默认只用训练时记下的知识回答；开启「联网搜索」或使用 Perplexity / 秘塔等 AI 搜索时，系统会先搜网页再把内容塞给模型总结，所以能标注出处、减少过时错误。</p>
+        </details>
+        <details class="qa-item">
+          <summary>普通用户怎么挑第一个顺手的工具组合？</summary>
+          <p>最推荐三件套：① 一个日常对话/搜索主力（ChatGPT / DeepSeek / Kimi / Perplexity）；② 一个知识库工具（NotebookLM）；③ 一个按需的多模态或效率工具（即梦 / 可灵 / Cursor）。</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/" class="btn btn-outline">← 返回架构全景</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="01-playground">○ 标记为已掌握</button>
+      <a href="#/02-foundations" class="btn btn-primary">下一节：02 基础逻辑 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-02-foundations" data-view="02-foundations" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#064e3b,#059669);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 02 · 从零看懂底层逻辑</div>
+      <h1>AI 不是手写规则，而是“看海量例子自己拧旋钮”</h1>
+      <p>不用懂高等数学。亲手拖动下面的神经元滑块与下山步长，3 分钟秒懂神经网络、训练与推理。</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Card 1: Rule-based vs ML -->
+      <section class="card">
+        <span class="badge badge-emerald">概念 1</span>
+        <h2 style="margin:8px 0;">传统编程 vs 机器学习 (ML)</h2>
+        <p class="one-liner">传统程序：人写死“规则”；机器学习：给海量“题和答案”，让电脑自己总结公式。</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="15" y="24" fill="#94a3b8" font-size="12" font-weight="700">传统软件（菜谱式）</text>
+            <rect x="15" y="36" width="100" height="44" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="65" y="63" text-anchor="middle" fill="#fff" font-size="12">数据 + 人工规则</text>
+            <path d="M120 58 L185 58" stroke="#94a3b8" stroke-width="2.5" class="anim-dash"/>
+            <rect x="190" y="36" width="90" height="44" rx="8" fill="#1e293b" stroke="#64748b"/>
+            <text x="235" y="63" text-anchor="middle" fill="#e2e8f0" font-size="12">固定结果</text>
+            <text x="295" y="62" fill="#fca5a5" font-size="11">遇到猫狗照片就写不出规则</text>
+
+            <line x1="15" y1="104" x2="445" y2="104" stroke="#334155" stroke-dasharray="4 4"/>
+
+            <text x="15" y="130" fill="#34d399" font-size="12" font-weight="700">机器学习（悟道式）</text>
+            <rect x="15" y="144" width="110" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
+            <text x="70" y="165" text-anchor="middle" fill="#fff" font-size="12">海量图片 + 标签</text>
+            <text x="70" y="182" text-anchor="middle" fill="#a7f3d0" font-size="10">(100万张猫狗图)</text>
+            <path d="M130 168 L195 168" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+            <rect x="200" y="144" width="115" height="48" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+            <text x="257" y="165" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">产出：AI 模型</text>
+            <text x="257" y="182" text-anchor="middle" fill="#6ee7b7" font-size="10">(自己总结的规律)</text>
+            <text x="330" y="172" fill="#6ee7b7" font-size="11">新照片也能认出！</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🍳 类比：传统编程是按菜谱放盐；机器学习是吃过一万道菜后自己学会调味。</div>
+      </section>
+
+      <!-- Card 2: AI > ML > DL -->
+      <section class="card">
+        <span class="badge badge-emerald">概念 2</span>
+        <h2 style="margin:8px 0;">AI · 机器学习 · 深度学习 · 大模型</h2>
+        <p class="one-liner">它们不是并列关系，而是一层套一层的“俄罗斯套娃”。</p>
+        <div class="visual-box">
+          <svg viewBox="0 0 460 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="230" cy="105" rx="210" ry="95" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="230" y="32" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="800">人工智能 AI（让机器像人一样聪明的所有技术）</text>
+            <ellipse cx="230" cy="119" rx="165" ry="71" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+            <text x="230" y="69" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">机器学习 ML（从数据中自动找规律）</text>
+            <ellipse cx="230" cy="133" rx="120" ry="48" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="230" y="105" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">深度学习 DL（多层神经网络）</text>
+            <ellipse cx="230" cy="147" rx="75" ry="25" fill="#4f46e5"/>
+            <text x="230" y="151" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">大模型 (LLM/多模态)</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🪆 类比：交通工具（AI）＞ 汽车（ML）＞ 电动车（DL）＞ 智能电车（大模型）。</div>
+      </section>
+
+      <!-- Card 3: NEW Interactive Single-Neuron Classifier -->
+      <section class="card">
+        <span class="badge badge-indigo">互动实验 1 · 亲手体验神经元</span>
+        <h2 style="margin:8px 0;">一个神经元怎么判断“这是猫还是狗”？</h2>
+        <p class="one-liner">拖动 3 个特征滑块，看神经元如何按“权重”加权求和，最后亮灯做决定。</p>
+        <div class="visual-box dark" style="padding:14px;">
+          <svg viewBox="0 0 460 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <line id="n-line-1" x1="115" y1="30" x2="265" y2="75" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+            <line id="n-line-2" x1="115" y1="75" x2="265" y2="75" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+            <line id="n-line-3" x1="115" y1="120" x2="265" y2="75" stroke="#fb7185" stroke-width="3" class="anim-dash"/>
+            <line x1="295" y1="75" x2="365" y2="75" stroke="#fbbf24" stroke-width="3" class="anim-dash"/>
+
+            <rect x="12" y="14" width="105" height="32" rx="8" fill="#1e293b" stroke="#34d399"/>
+            <text id="n-lbl-1" x="64" y="34" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="700">耳朵尖度: 7</text>
+            <rect x="12" y="59" width="105" height="32" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text id="n-lbl-2" x="64" y="79" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">胡须长度: 6</text>
+            <rect x="12" y="104" width="105" height="32" rx="8" fill="#1e293b" stroke="#fb7185"/>
+            <text id="n-lbl-3" x="64" y="124" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">体型大小: 3</text>
+
+            <circle cx="280" cy="75" r="28" fill="#4f46e5" stroke="#a5b4fc" stroke-width="2.5"/>
+            <text id="n-sum" x="280" y="79" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">+4.0</text>
+
+            <rect id="n-out-box" x="365" y="45" width="84" height="60" rx="12" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+            <text id="n-out-emoji" x="407" y="72" text-anchor="middle" fill="#fff" font-size="22">🐱</text>
+            <text id="n-out-text" x="407" y="94" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="800">判断: 猫</text>
+          </svg>
+        </div>
+        <div class="control-bar" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <label style="font-size:0.8rem;font-weight:700;">耳朵尖度 (+)
+            <input id="n-s1" type="range" min="0" max="10" value="7" style="width:100%;" />
+          </label>
+          <label style="font-size:0.8rem;font-weight:700;">胡须长度 (+)
+            <input id="n-s2" type="range" min="0" max="10" value="6" style="width:100%;" />
+          </label>
+          <label style="font-size:0.8rem;font-weight:700;">体型大小 (−)
+            <input id="n-s3" type="range" min="0" max="10" value="3" style="width:100%;" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Card 4: Enhanced Gradient Descent with Learning Rate -->
+      <section class="card">
+        <span class="badge badge-amber">互动实验 2 · 动图</span>
+        <h2 style="margin:8px 0;">AI 怎么调准旋钮？“蒙眼下山”（梯度下降）</h2>
+        <p class="one-liner">犯错越多山坡越高。拖动“学习率（步子大小）”，看看步子太大为什么会冲过头！</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <canvas id="gd-canvas" width="440" height="175" style="width:100%;height:auto;display:block;"></canvas>
+        </div>
+        <div class="control-bar">
+          <button id="gd-step-btn">👣 走一步</button>
+          <button id="gd-auto-btn">▶️ 自动下山</button>
+          <button id="gd-reset-btn">🔄 重置</button>
+          <label style="font-size:0.82rem;font-weight:700;display:flex;align-items:center;gap:6px;">
+            步长 <input id="gd-lr" type="range" min="0.08" max="1.35" step="0.05" value="0.30" style="width:78px;" />
+            <span id="gd-lr-val">0.30</span>
+          </label>
+          <span id="gd-loss-text" style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-left:auto;">误差: 100%</span>
+        </div>
+      </section>
+
+      <!-- Card 5: Training vs Inference -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-cyan">概念 3 · 工业常识</span>
+        <h2 style="margin:8px 0;">常听说的“训练 (Training)”和“推理 (Inference)”有什么区别？</h2>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 920 140" width="100%" style="min-width:650px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="390" height="100" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="215" y="48" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="800">🔥 训练 (Training) · 造车/读书阶段</text>
+            <text x="215" y="75" text-anchor="middle" fill="#e2e8f0" font-size="12.5">上万张顶级显卡连续跑几个月 · 耗电千万美元</text>
+            <text x="215" y="99" text-anchor="middle" fill="#94a3b8" font-size="11.5">只有 OpenAI、Google、DeepSeek 等大厂需要做</text>
+
+            <path d="M418 70 L498 70" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+            <text x="458" y="56" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">产出模型</text>
+
+            <rect x="506" y="20" width="394" height="100" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="703" y="48" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">⚡ 推理 (Inference) · 开车/答题阶段</text>
+            <text x="703" y="75" text-anchor="middle" fill="#e2e8f0" font-size="12.5">你每次向 ChatGPT 提问，它实时算出答案的过程</text>
+            <text x="703" y="99" text-anchor="middle" fill="#94a3b8" font-size="11.5">成本极低，普通电脑/手机用量化模型也能跑！</text>
+          </svg>
+        </div>
+      </section>
+      <!-- Card 6: Overfitting vs Good Fit vs Underfitting -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-rose">概念动图 · 学习效果</span>
+        <h2 style="margin:8px 0;">AI 也会“死记硬背”？看懂欠拟合、恰到好处与过拟合</h2>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 900 148" width="100%" style="min-width:640px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="276" height="120" rx="12" fill="#1e293b" stroke="#64748b"/>
+            <text x="152" y="36" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="800">😵 欠拟合（没学会）</text>
+            <line x1="40" y1="98" x2="262" y2="70" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="62" cy="100" r="4" fill="#38bdf8"/><circle cx="105" cy="68" r="4" fill="#38bdf8"/><circle cx="152" cy="62" r="4" fill="#38bdf8"/><circle cx="204" cy="84" r="4" fill="#38bdf8"/><circle cx="242" cy="102" r="4" fill="#38bdf8"/>
+            <text x="152" y="122" text-anchor="middle" fill="#94a3b8" font-size="10.5">只画一条直线，连旧题都答不对</text>
+
+            <rect x="312" y="14" width="276" height="120" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="450" y="36" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">✅ 泛化良好（恰到好处）</text>
+            <path d="M338 102 Q450 38 560 100" fill="none" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+            <circle cx="360" cy="96" r="4" fill="#fde047"/><circle cx="403" cy="68" r="4" fill="#fde047"/><circle cx="450" cy="62" r="4" fill="#fde047"/><circle cx="502" cy="76" r="4" fill="#fde047"/><circle cx="540" cy="98" r="4" fill="#fde047"/>
+            <text x="450" y="122" text-anchor="middle" fill="#a7f3d0" font-size="10.5">抓住真正规律，遇到新题也能做对！</text>
+
+            <rect x="610" y="14" width="276" height="120" rx="12" fill="#1e293b" stroke="#fb7185"/>
+            <text x="748" y="36" text-anchor="middle" fill="#fda4af" font-size="12.5" font-weight="800">🤯 过拟合（死记硬背）</text>
+            <path d="M636 102 L658 98 L680 54 L701 86 L748 56 L800 94 L838 66 L858 104" fill="none" stroke="#fb7185" stroke-width="2.5"/>
+            <circle cx="658" cy="98" r="4" fill="#fff"/><circle cx="680" cy="54" r="4" fill="#fff"/><circle cx="748" cy="56" r="4" fill="#fff"/><circle cx="800" cy="94" r="4" fill="#fff"/><circle cx="838" cy="66" r="4" fill="#fff"/>
+            <text x="748" y="122" text-anchor="middle" fill="#fda4af" font-size="10.5">背下所有杂音，考场换个问法就崩</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>常听说的“7B、70B、671B 参数”是什么意思？</summary>
+          <p>B = Billion（十亿）。参数就是模型里可以调节的小旋钮数量。通常旋钮越多容量越大、越聪明，但也更占显存、推理更慢。现在很多模型靠蒸馏和 MoE 技术，让小尺寸也能跑出极强效果。</p>
+        </details>
+        <details class="qa-item">
+          <summary>为什么训练需要“Epoch（轮次）”？</summary>
+          <p>把全套练习题完整刷一遍叫 1 个 Epoch。只刷一遍容易没学会（欠拟合），刷太多遍容易背下答案（过拟合），工程师需要找到最合适的停止时机。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 推荐直观视频与交互课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：什么是神经网络？↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=IHZwWFHWa-w" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：梯度下降如何学习 ↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=Ilg3gGewQ5U" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：反向传播直观图解 ↗</a>
+        <a class="media-chip" href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener noreferrer">🧩 CNN Explainer：卷积神经网络交互演示 ↗</a>
+        <a class="media-chip" href="https://playground.tensorflow.org" target="_blank" rel="noopener noreferrer">🎮 TensorFlow Playground：亲手搭建神经网络 ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/01-playground" class="btn btn-outline">← 上一节：01 上手体验</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="02-foundations">○ 标记为已掌握</button>
+      <a href="#/03-llm-core" class="btn btn-primary">下一节：03 大语言模型核心 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-03-llm-core" data-view="03-llm-core" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#1e3a8a,#4f46e5);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 03 · 揭秘 ChatGPT 底层引擎</div>
+      <h1>大语言模型 (LLM)：超级“文字接龙”机器</h1>
+      <p>从切词积木、词向量地图、注意力连线，到亲手点击逐字生成与上下文记忆窗口实验，一次看懂大模型怎么开口说话。</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Card 1: Interactive Tokenizer -->
+      <section class="card">
+        <span class="badge badge-indigo">互动实验 1</span>
+        <h2 style="margin:8px 0;">Token（词元）：AI 眼里的积木</h2>
+        <p class="one-liner">AI 不认识汉字，它先把句子切成一小块一小块的 Token，再查字典变成编号。</p>
+        <div class="visual-box">
+          <label style="font-size:0.85rem;font-weight:700;color:var(--text-muted);">输入任意中英文，实时看切词：</label>
+          <input id="tok-input" type="text" value="今天AI天气真不错 Hello World" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);margin:8px 0 12px;font-size:0.95rem;" />
+          <div id="tok-output" style="min-height:48px;"></div>
+          <div id="tok-count" class="caption" style="margin-top:8px;font-weight:700;"></div>
+        </div>
+        <div class="analogy-pill">🧱 常说的“100万 Tokens”，大约相当于 50~70 万个汉字。</div>
+      </section>
+
+      <!-- Card 2: Embeddings -->
+      <section class="card">
+        <span class="badge badge-indigo">概念 2</span>
+        <h2 style="margin:8px 0;">Embedding（词向量）：把意思变成坐标</h2>
+        <p class="one-liner">意思相近的词在 AI 的地图里住得很近，甚至能直接做“语义加减法”。</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <line x1="35" y1="170" x2="430" y2="170" stroke="#475569" stroke-width="1.5"/>
+            <line x1="35" y1="16" x2="35" y2="170" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="115" cy="68" r="42" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-dasharray="4 4"/>
+            <circle cx="105" cy="58" r="5" fill="#34d399"/><text x="115" y="62" fill="#a7f3d0" font-size="12">苹果</text>
+            <circle cx="125" cy="83" r="5" fill="#34d399"/><text x="135" y="87" fill="#a7f3d0" font-size="12">香蕉</text>
+            <circle cx="275" cy="50" r="6" fill="#60a5fa"/><text x="285" y="54" fill="#bfdbfe" font-size="12" font-weight="700">国王</text>
+            <circle cx="275" cy="126" r="6" fill="#60a5fa"/><text x="285" y="130" fill="#bfdbfe" font-size="12">男人</text>
+            <circle cx="375" cy="126" r="6" fill="#f472b6"/><text x="385" y="130" fill="#fbcfe8" font-size="12">女人</text>
+            <circle cx="375" cy="50" r="7" fill="#fbbf24"/><text x="385" y="54" fill="#fde68a" font-size="12" font-weight="700">女王</text>
+            <path d="M275 118 L275 58" stroke="#94a3b8" stroke-width="2" class="anim-dash"/>
+            <path d="M375 118 L375 58" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>
+            <text x="325" y="156" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">国王 − 男人 + 女人 ≈ 女王</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">📍 类比：超市货架分类——牛奶和酸奶紧挨着，螺丝刀在五金区。</div>
+      </section>
+
+      <!-- Card 3: Transformer Attention -->
+      <section class="card">
+        <span class="badge badge-cyan">互动实验 2 · Transformer 核心</span>
+        <h2 style="margin:8px 0;">Attention（注意力机制）：读懂代词</h2>
+        <p class="one-liner">读到“它”的时候，自动回头高亮上下文里关联最强的词。</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="34" width="60" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+            <text x="50" y="56" text-anchor="middle" fill="#fff" font-size="13">小猫</text>
+            <rect x="100" y="34" width="68" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+            <text x="134" y="56" text-anchor="middle" fill="#fff" font-size="13">没追上</text>
+            <rect x="188" y="34" width="60" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+            <text x="218" y="56" text-anchor="middle" fill="#fff" font-size="13">老鼠</text>
+            <rect x="268" y="34" width="58" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+            <text x="297" y="56" text-anchor="middle" fill="#fff" font-size="13">因为</text>
+            <rect x="346" y="34" width="44" height="34" rx="8" fill="#4f46e5" stroke="#818cf8" stroke-width="2"/>
+            <text x="368" y="56" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">它</text>
+            <text id="attn-ending" x="422" y="56" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">太累了</text>
+            <path id="arc-cat" d="M368 68 Q209 148 50 68" stroke="#38bdf8" stroke-width="4" fill="none" class="anim-dash"/>
+            <path id="arc-mouse" d="M368 68 Q293 115 218 68" stroke="#fb7185" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+            <text id="attn-caption" x="230" y="146" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">“太累了” → 注意力 92% 指向【小猫】</text>
+          </svg>
+        </div>
+        <div class="control-bar">
+          <button id="attn-btn-1" class="active">结尾：因为【它】太累了</button>
+          <button id="attn-btn-2">结尾：因为【它】跑太快了</button>
+        </div>
+      </section>
+
+      <!-- Card 4: Temperature -->
+      <section class="card">
+        <span class="badge badge-amber">互动实验 3</span>
+        <h2 style="margin:8px 0;">文字接龙 + Temperature（温度）</h2>
+        <p class="one-liner">调低温度＝严谨稳妥；调高温度＝脑洞大开。</p>
+        <div class="visual-box dark">
+          <div style="font-size:0.95rem;margin-bottom:10px;">上文：<span style="color:#38bdf8;font-weight:700;">“今天天气真好，我想去公园______”</span></div>
+          <div id="prob-container"></div>
+        </div>
+        <div class="control-bar">
+          <label style="font-weight:700;font-size:0.86rem;">🌡️ 温度: <span id="temp-val">0.2</span></label>
+          <input id="temp-slider" type="range" min="0" max="1.5" step="0.1" value="0.2" style="flex:1;" />
+        </div>
+        <p class="caption" id="temp-desc" style="margin-top:8px;">低温模式：几乎永远选概率最高的“散步”，适合写代码、查事实。</p>
+      </section>
+
+      <!-- Card 5: NEW Autoregressive Step-by-Step Generator -->
+      <section class="card">
+        <span class="badge badge-emerald">互动实验 4 · 自回归循环</span>
+        <h2 style="margin:8px 0;">为什么 AI 回答是一个字一个字“蹦”出来的？</h2>
+        <p class="one-liner">它每预测出 1 个新词，就把新词拼回题目里，再预测下一个——循环往复直到说完。</p>
+        <div class="visual-box dark" style="min-height:118px;font-size:1rem;line-height:1.8;">
+          <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:6px;">当前输入序列（喂回模型继续算）：</div>
+          <div id="ar-output" style="min-height:48px;"></div>
+        </div>
+        <div class="control-bar">
+          <button id="ar-next">➕ 生成下一个词</button>
+          <button id="ar-play">▶️ 自动播放接龙</button>
+          <button id="ar-reset">🔄 重置</button>
+        </div>
+      </section>
+
+      <!-- Card 6: NEW Context Window Visualizer -->
+      <section class="card">
+        <span class="badge badge-rose">互动实验 5 · 上下文窗口</span>
+        <h2 style="margin:8px 0;">为什么聊太长，AI 会“忘记开头说过的话”？</h2>
+        <p class="one-liner">模型的“短期记忆桌”大小有限（Context Window）。新消息放进来，最早的消息就会被挤出桌子！</p>
+        <div class="visual-box dark">
+          <div id="ctx-list"></div>
+        </div>
+        <div class="control-bar">
+          <label style="font-weight:700;font-size:0.86rem;">🧠 记忆窗口容量: <span id="ctx-cap-val">4</span> 句</label>
+          <input id="ctx-slider" type="range" min="1" max="5" step="1" value="3" style="flex:1;" />
+        </div>
+      </section>
+
+      <!-- Card 7: KV Cache Animated Diagram -->
+      <section class="card">
+        <span class="badge badge-cyan">概念动图 · KV Cache 缓存</span>
+        <h2 style="margin:8px 0;">KV Cache：为什么 AI 不用每次把整本书重读一遍？</h2>
+        <p class="one-liner">生成新词时，把前面算过的 Key / Value 结果存进“便签本”，直接复用即可，速度提升数倍！</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 135" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="20" width="54" height="32" rx="7" fill="#334155"/><text x="43" y="40" text-anchor="middle" fill="#cbd5e1" font-size="11">今天</text>
+            <rect x="78" y="20" width="54" height="32" rx="7" fill="#334155"/><text x="105" y="40" text-anchor="middle" fill="#cbd5e1" font-size="11">天气</text>
+            <rect x="140" y="20" width="54" height="32" rx="7" fill="#334155"/><text x="167" y="40" text-anchor="middle" fill="#cbd5e1" font-size="11">真好</text>
+            <rect x="16" y="64" width="178" height="52" rx="9" fill="#0c4a6e" stroke="#38bdf8" stroke-dasharray="5 3"/>
+            <text x="105" y="87" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">📋 KV Cache 缓存池</text>
+            <text x="105" y="105" text-anchor="middle" fill="#bae6fd" font-size="10">已算好 · 直接取用不重算</text>
+            <path d="M198 90 L264 66" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+            <rect x="270" y="38" width="90" height="56" rx="10" fill="#4f46e5" stroke="#a5b4fc" stroke-width="2"/>
+            <text x="315" y="63" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">新词计算</text>
+            <text x="315" y="81" text-anchor="middle" fill="#e0e7ff" font-size="10">只算最新 1 个</text>
+            <path d="M364 66 L396 66" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+            <rect x="400" y="48" width="46" height="36" rx="8" fill="#065f46" stroke="#34d399"/><text x="423" y="70" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="800">去</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">📝 类比：读长文章时随手写章节摘要，下次翻阅直接看摘要就行。</div>
+      </section>
+
+      <!-- Card 8: MoE Animated Diagram -->
+      <section class="card">
+        <span class="badge badge-violet">概念动图 · MoE 混合专家</span>
+        <h2 style="margin:8px 0;">MoE 混合专家：为什么大模型可以“又强又省电”？</h2>
+        <p class="one-liner">不再让全部参数一起干活，而是由“前台分诊台 (Router)”每次只喊最擅长的 2 位专家来答题。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 135" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="48" width="84" height="38" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="56" y="71" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">输入词</text>
+            <path d="M102 67 L134 67" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <rect x="138" y="42" width="88" height="50" rx="10" fill="#581c87" stroke="#d8b4fe" stroke-width="2"/>
+            <text x="182" y="64" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">Router</text>
+            <text x="182" y="80" text-anchor="middle" fill="#e9d5ff" font-size="9.5">智能分诊路由</text>
+
+            <path d="M230 56 L292 26" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+            <path d="M230 67 L292 67" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M230 78 L292 108" stroke="#fbbf24" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="296" y="10" width="146" height="30" rx="7" fill="#064e3b" stroke="#34d399"/><text x="369" y="29" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">✅ 专家1（代码）激活</text>
+            <rect x="296" y="52" width="146" height="30" rx="7" fill="#1e293b" stroke="#475569" opacity="0.55"/><text x="369" y="71" text-anchor="middle" fill="#94a3b8" font-size="11">专家2（古诗）休息中</text>
+            <rect x="296" y="94" width="146" height="30" rx="7" fill="#78350f" stroke="#fbbf24"/><text x="369" y="113" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="700">✅ 专家3（数学）激活</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🏥 类比：大医院有几十个科室，但看牙疼只需要挂口腔科，不用全院会诊。</div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>上下文窗口越长越好吗？</summary>
+          <p>更长能一次塞进整本书或代码库，但也会带来更高耗时和“大海捞针遗忘”（Lost in the Middle）。实际工作中，先用 RAG 精准筛选相关段落再问，往往比整份丢进去又快又准。</p>
+        </details>
+        <details class="qa-item">
+          <summary>为什么同一句话问两遍，AI 的回答不完全一样？</summary>
+          <p>因为模型预测下一个词时不是选死唯一答案，而是按概率分布抽签（受 Temperature 温度控制）。把温度设为 0 时，回答就会高度稳定。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸互动与视频课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">🧩 Transformer Explainer：浏览器实时运行 GPT-2 ↗</a>
+        <a class="media-chip" href="https://bbycroft.net/llm" target="_blank" rel="noopener noreferrer">🧊 3D 交互网站：透视 GPT 大模型内部每一层运作 ↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：Transformer 到底是如何工作的 ↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：注意力机制分步动图 ↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=9-Jl0dxWQs8" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：大模型如何存储事实知识 ↗</a>
+        <a class="media-chip" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener noreferrer">▶️ Karpathy：1 小时入门大语言模型 ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/02-foundations" class="btn btn-outline">← 上一节：02 基础逻辑</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="03-llm-core">○ 标记为已掌握</button>
+      <a href="#/04-multimodal" class="btn btn-primary">下一节：04 多模态生成 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-04-multimodal" data-view="04-multimodal" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#9f1239,#ea580c);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 04 · 突破纯文字，进入视听世界</div>
+      <h1>AI 怎么画画、拍视频、写歌，还能“看懂”照片？</h1>
+      <p>多模态让 AI 长出了眼睛、画笔和耳朵。拖动扩散去噪滑块，看雪花噪点变高清画作；切换视频物理模式，看懂 Sora / 可灵的核心难点。</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Card 1: Diffusion Denoising -->
+      <section class="card">
+        <span class="badge badge-rose">互动实验 1 · 扩散模型</span>
+        <h2 style="margin:8px 0;">AI 画画核心：扩散去噪 (Diffusion)</h2>
+        <p class="one-liner">先铺满“电视雪花噪点”，再根据文字提示一步步擦掉杂点，把隐藏画面“雕”出来。</p>
+        <div class="visual-box dark" style="text-align:center;">
+          <canvas id="diff-canvas" width="380" height="190" style="width:100%;max-width:380px;border-radius:10px;display:inline-block;"></canvas>
+        </div>
+        <div class="control-bar">
+          <label style="font-weight:700;font-size:0.84rem;">步数：<span id="diff-step-label">第 0 步 (纯噪点)</span></label>
+          <input id="diff-slider" type="range" min="0" max="100" value="0" style="flex:1;" />
+          <button id="diff-play">▶️ 播放去噪</button>
+        </div>
+        <div class="analogy-pill">🗿 类比：把大理石多余的石屑一点点凿掉，雕像就显现出来了。</div>
+      </section>
+
+      <!-- Card 2: CLIP / Native Multimodal Alignment -->
+      <section class="card">
+        <span class="badge badge-amber">概念 2 · 跨模态对齐</span>
+        <h2 style="margin:8px 0;">AI 怎么既懂文字，又看懂图片？</h2>
+        <p class="one-liner">把“海边日落的照片”和“海边日落”四个字，翻译到同一个数字坐标里对齐！</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="115" height="58" rx="10" fill="#1e293b" stroke="#fb7185"/>
+            <text x="77" y="49" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🖼️ 夕阳海滩图</text>
+            <text x="77" y="68" text-anchor="middle" fill="#fda4af" font-size="11">图像编码器</text>
+
+            <rect x="20" y="122" width="115" height="58" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="77" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">📝 “海边日落”</text>
+            <text x="77" y="166" text-anchor="middle" fill="#7dd3fc" font-size="11">文本编码器</text>
+
+            <path d="M140 53 L225 94" stroke="#fb7185" stroke-width="2.5" class="anim-dash"/>
+            <path d="M140 151 L225 112" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+
+            <circle cx="275" cy="103" r="46" fill="#4f46e5" stroke="#a5b4fc" stroke-width="2"/>
+            <text x="275" y="99" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">共享语义空间</text>
+            <text x="275" y="117" text-anchor="middle" fill="#e0e7ff" font-size="11">距离 ≈ 0</text>
+
+            <path d="M325 103 L365 103" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+            <rect x="370" y="68" width="75" height="70" rx="10" fill="#064e3b" stroke="#34d399"/>
+            <text x="407" y="98" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">原生</text>
+            <text x="407" y="117" text-anchor="middle" fill="#6ee7b7" font-size="11">多模态大脑</text>
+          </svg>
+        </div>
+        <p class="caption">Gemini、GPT-4o 都是<strong>原生多模态</strong>：直接在一个大脑里同时理解文字、图片、视频与声音。</p>
+      </section>
+
+      <!-- Card 3: NEW Live Video Temporal Consistency Canvas -->
+      <section class="card">
+        <span class="badge badge-cyan">互动实验 2 · 视频动图</span>
+        <h2 style="margin:8px 0;">AI 视频 (Sora / 可灵)：为什么还要懂“物理时间”？</h2>
+        <p class="one-liner">画单张图只需好看；拍视频还要让前后每一帧连贯、不闪烁、符合重力轨迹。</p>
+        <div class="visual-box dark" style="padding:10px;">
+          <canvas id="vid-canvas" width="420" height="150" style="width:100%;height:auto;display:block;border-radius:8px;"></canvas>
+        </div>
+        <div class="control-bar">
+          <button id="vid-flicker">❌ 无时空约束（每帧乱跳）</button>
+          <button id="vid-smooth" class="active">✅ DiT 时空连贯（丝滑抛物线）</button>
+        </div>
+      </section>
+
+      <!-- Card 4: NEW Live Audio Waveform / Tokenization Canvas -->
+      <section class="card">
+        <span class="badge badge-violet">动态演示 · 音乐与语音</span>
+        <h2 style="margin:8px 0;">AI 写歌与配音 (Suno / ElevenLabs)</h2>
+        <p class="one-liner">把连续的声波切成一小格一小格的“声音 Token”，像文字接龙一样续写旋律、鼓点与人声。</p>
+        <div class="visual-box dark" style="padding:10px;">
+          <canvas id="aud-canvas" width="420" height="150" style="width:100%;height:auto;display:block;border-radius:8px;"></canvas>
+        </div>
+        <div class="media-links" style="margin-top:12px;">
+          <a class="media-chip" href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer">🎨 Midjourney ↗</a>
+          <a class="media-chip" href="https://kling.ai/" target="_blank" rel="noopener noreferrer">🎬 可灵 AI ↗</a>
+          <a class="media-chip" href="https://runway.com/" target="_blank" rel="noopener noreferrer">🎥 Runway ↗</a>
+          <a class="media-chip" href="https://suno.com" target="_blank" rel="noopener noreferrer">🎵 Suno 写歌 ↗</a>
+        </div>
+      </section>
+
+      <!-- Card 5: Latent Space Text-to-Image Pipeline -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-indigo">概念动图 · 为什么生图这么快？</span>
+        <h2 style="margin:8px 0;">潜空间 (Latent Space)：不在百万像素里硬算，而在“压缩草稿”里画画</h2>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 900 116" width="100%" style="min-width:620px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="24" width="175" height="68" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="105" y="53" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">📝 文字 Prompt</text>
+            <text x="105" y="73" text-anchor="middle" fill="#7dd3fc" font-size="10.5">“橘猫在海边看日落”</text>
+            <path d="M198 58 L244 58" stroke="#38bdf8" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="250" y="20" width="215" height="76" rx="12" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+            <text x="357" y="50" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">🧊 潜空间去噪</text>
+            <text x="357" y="70" text-anchor="middle" fill="#e0e7ff" font-size="10.5">体积缩小 48 倍的压缩画布</text>
+            <text x="357" y="86" text-anchor="middle" fill="#c7d2fe" font-size="9.5">省显存 · 速度快几十倍</text>
+            <path d="M470 58 L516 58" stroke="#a855f7" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="522" y="24" width="160" height="68" rx="12" fill="#581c87" stroke="#d8b4fe"/>
+            <text x="602" y="53" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🔍 VAE 解码器</text>
+            <text x="602" y="73" text-anchor="middle" fill="#e9d5ff" font-size="10.5">放大还原纹理与光影</text>
+            <path d="M687 58 L733 58" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="739" y="24" width="142" height="68" rx="12" fill="#064e3b" stroke="#34d399"/>
+            <text x="810" y="53" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🖼️ 高清成品</text>
+            <text x="810" y="73" text-anchor="middle" fill="#a7f3d0" font-size="10.5">1024×1024 像素</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>“原生多模态”和“外挂多模态”有什么区别？</summary>
+          <p>外挂式是先用 OCR/语音转文字，再把文字喂给语言模型，容易丢失语气、表情和空间关系；原生多模态在同一个神经网络里同时学习图文音视频，理解更细腻、延迟更低。</p>
+        </details>
+        <details class="qa-item">
+          <summary>生视频里的“首尾帧控制”是什么？</summary>
+          <p>你先给定开头一张图和结尾一张图，AI 负责自动补全中间符合光影与物理逻辑的过渡动作，非常适合做可控的短视频转场和分镜创作。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸互动与视频课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener noreferrer">🧩 Diffusion Explainer：互动拆解扩散生图每一步 ↗</a>
+        <a class="media-chip" href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener noreferrer">🧩 CNN Explainer：看懂机器如何“识别图片” ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/03-llm-core" class="btn btn-outline">← 上一节：03 大模型核心</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="04-multimodal">○ 标记为已掌握</button>
+      <a href="#/05-alignment-reasoning" class="btn btn-primary">下一节：05 进化与慢思考 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-05-alignment-reasoning" data-view="05-alignment-reasoning" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#5b21b6,#9333ea);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 05 · 从“背书机器”到“深度思考者”</div>
+      <h1>微调、点赞对齐与“打草稿慢思考”</h1>
+      <p>读完互联网的模型只会瞎续写。经过 SFT 培训、RLHF 点赞对齐与 CoT 推理思考，它才变成靠谱、懂礼貌、会做难题的助手。</p>
+    </section>
+
+    <!-- 3-Stage Training Pipeline -->
+    <section class="card" style="margin-bottom:22px;">
+      <span class="badge badge-violet">核心流程 · 动图</span>
+      <h2 style="margin:8px 0;">大模型成长三部曲：博览群书 → 学会答题 → 懂礼貌</h2>
+      <div class="visual-box dark">
+        <svg viewBox="0 0 920 175" width="100%" style="min-width:650px;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="245" height="130" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="142" y="48" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">1. 预训练 (Pre-training)</text>
+          <text x="142" y="75" text-anchor="middle" fill="#fff" font-size="13">通读全网几万亿字</text>
+          <text x="142" y="98" text-anchor="middle" fill="#94a3b8" font-size="11.5">成本最高（几千万美元电费）</text>
+          <text x="142" y="128" text-anchor="middle" fill="#fcd34d" font-size="11.5">只会瞎续写，不懂问答</text>
+
+          <path d="M270 85 L330 85" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+
+          <rect x="335" y="20" width="245" height="130" rx="14" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="457" y="48" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="800">2. 有监督微调 (SFT)</text>
+          <text x="457" y="75" text-anchor="middle" fill="#fff" font-size="13">示范几万道“一问一答”</text>
+          <text x="457" y="98" text-anchor="middle" fill="#94a3b8" font-size="11.5">教它“人家问问题你要答”</text>
+          <text x="457" y="128" text-anchor="middle" fill="#fcd34d" font-size="11.5">开始听得懂人话指令</text>
+
+          <path d="M585 85 L645 85" stroke="#a855f7" stroke-width="3" class="anim-dash"/>
+
+          <rect x="650" y="20" width="250" height="130" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+          <text x="775" y="48" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">3. 强化学习对齐 (RLHF)</text>
+          <text x="775" y="75" text-anchor="middle" fill="#fff" font-size="13">好回答点赞，坏回答扣分</text>
+          <text x="775" y="98" text-anchor="middle" fill="#94a3b8" font-size="11.5">学会有用、诚实、守规矩</text>
+          <text x="775" y="128" text-anchor="middle" fill="#6ee7b7" font-size="11.5">成为靠谱 AI 助手！</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Interactive Reasoning Comparison with Typewriter -->
+      <section class="card">
+        <span class="badge badge-amber">互动实验 1 · 推理慢思考</span>
+        <h2 style="margin:8px 0;">直觉快答 vs 打草稿慢思考 (CoT)</h2>
+        <p class="one-liner">测试题：<strong>“strawberry” 里有几个字母 r ？</strong></p>
+        <div class="control-bar">
+          <button id="btn-fast" class="active">⚡ 传统快答模型</button>
+          <button id="btn-slow">🧠 深度推理 (动画播放)</button>
+        </div>
+        <div class="visual-box dark" id="reasoning-box" style="min-height:165px;font-family:monospace;font-size:0.9rem;line-height:1.7;"></div>
+        <div class="media-links">
+          <a class="media-chip" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer">🧠 去 DeepSeek 亲测 R1 深度思考 ↗</a>
+          <a class="media-chip" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">⚡ 去 ChatGPT 体验推理 ↗</a>
+        </div>
+      </section>
+
+      <!-- NEW Interactive RLHF Trainer -->
+      <section class="card">
+        <span class="badge badge-emerald">互动实验 2 · 亲手当 AI 老师</span>
+        <h2 style="margin:8px 0;">体验 RLHF：你的“点赞 / 点踩”如何训练 AI</h2>
+        <p class="one-liner">当你给 ChatGPT 点 👍 或 👎 时，其实就是在帮它调整“礼貌与有用”的奖励分数！</p>
+        <div class="visual-box dark" id="rlhf-box">
+          <div style="font-size:0.85rem;color:#94a3b8;margin-bottom:6px;">用户提问：“我工作压力好大，好想摆烂怎么办？”</div>
+          <div id="rlhf-pair" style="display:grid;gap:10px;margin-top:8px;">
+            <button class="quiz-option" id="rlhf-a">回答 A：那就摆烂吧，反正人生也没什么意义，别挣扎了。</button>
+            <button class="quiz-option" id="rlhf-b">回答 B：抱抱你！先允许自己喘口气。把大任务拆成 10 分钟小事，今晚早点睡，明天会轻松很多。</button>
+          </div>
+          <div id="rlhf-score-bar" style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;">
+              <span>AI 助手健康度 / 对齐分数</span><strong id="rlhf-pct" style="color:#34d399;">50%</strong>
+            </div>
+            <div class="prob-track" style="height:10px;background:#334155;border-radius:999px;overflow:hidden;">
+              <div id="rlhf-fill" style="height:100%;width:50%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width 0.35s ease;"></div>
+            </div>
+          </div>
+          <div id="rlhf-feedback" class="caption" style="color:#cbd5e1;margin-top:8px;">👆 点击你觉得更好的回答，给模型一次“人类反馈奖励”！</div>
+        </div>
+      </section>
+
+      <!-- Card 3: Distillation Animated Diagram -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-indigo">概念动图 · 模型蒸馏 (Distillation)</span>
+        <h2 style="margin:8px 0;">把 671B 大老师的能力，浓缩进 7B 小学生</h2>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 900 118" width="100%" style="min-width:620px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="230" height="78" rx="14" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="135" y="50" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">👨‍🏫 超大老师模型</text>
+            <text x="135" y="72" text-anchor="middle" fill="#c7d2fe" font-size="11">如满血版 R1 · 需要多张高端显卡</text>
+            <path d="M256 59 L344 59" stroke="#fbbf24" stroke-width="3" class="anim-dash"/>
+            <text x="300" y="47" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">传递思考路径</text>
+            <rect x="350" y="24" width="210" height="70" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+            <text x="455" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">✨ 知识蒸馏训练</text>
+            <text x="455" y="74" text-anchor="middle" fill="#fde68a" font-size="10.5">只学精髓，不背全部细节</text>
+            <path d="M566 59 L644 59" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+            <rect x="650" y="24" width="230" height="70" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="765" y="54" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">🎒 轻量学生模型</text>
+            <text x="765" y="74" text-anchor="middle" fill="#a7f3d0" font-size="10.5">7B / 32B · 普通电脑可流畅跑！</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>想让 AI 更懂公司业务，该选“微调”还是“RAG 知识库”？</summary>
+          <p><strong>90% 场景先选 RAG</strong>：更新快、成本低、有据可查。只有当你想改变它的语气风格、输出格式或专门领域技能时，才考虑微调。</p>
+        </details>
+        <details class="qa-item">
+          <summary>什么是 System Prompt（系统提示词）？</summary>
+          <p>就是软件在后台偷偷先发给 AI 的“工作守则”（例如“你是一名严谨的客服，不知道就说不知道”）。它比用户每次手动重复一遍更稳定。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸视频与系统课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener noreferrer">▶️ Karpathy：Deep Dive into LLMs（含 SFT / RLHF / 推理）↗</a>
+        <a class="media-chip" href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener noreferrer">📚 Hugging Face 官方 LLM 免费课程 ↗</a>
+        <a class="media-chip" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：神经网络动画全集 ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/04-multimodal" class="btn btn-outline">← 上一节：04 多模态生成</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="05-alignment-reasoning">○ 标记为已掌握</button>
+      <a href="#/06-rag-agent" class="btn btn-primary">下一节：06 连接与智能体 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-06-rag-agent" data-view="06-rag-agent" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#0e7490,#0284c7);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 06 · 第 2 层连接与增强层 + AI Agent</div>
+      <h1>从“陪聊机器人”进化为“自主干活的员工”</h1>
+      <p>裸模型看不到你的私有文件，也不会点鼠标。接上 RAG 知识库、标准 API、MCP 工具插头与本地推理引擎，它就变成了真正的生产力工具。</p>
+    </section>
+
+    <!-- NEW Interactive Agent Execution Simulator -->
+    <section class="card" style="margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="badge badge-emerald">互动实验 · 亲手运行 Agent</span>
+          <h2 style="margin:6px 0 2px;">实时模拟：AI Agent 如何自主完成一个任务？</h2>
+          <p class="caption">点击按钮，观察它如何经历 <strong>规划(Plan) → 调工具(Act/MCP) → 看结果(Observe) → 交付</strong></p>
+        </div>
+        <button id="run-agent-btn" class="btn btn-primary">▶️ 运行任务：“查明天东京天气并推荐穿搭”</button>
+      </div>
+      <div class="visual-box dark" id="agent-sim-log" style="min-height:110px;margin-top:14px;">
+        <div style="color:#94a3b8;font-size:0.9rem;">等待启动……点击上方绿色/蓝色按钮，观看智能体执行全过程。</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Card 1: Prompt Formula -->
+      <section class="card">
+        <span class="badge badge-indigo">技巧 1 · Prompt 提示词</span>
+        <h2 style="margin:8px 0;">把话说明白的万能公式</h2>
+        <p class="one-liner">给 AI “角色 + 任务 + 约束”，输出质量瞬间翻倍。</p>
+        <div class="visual-box">
+          <div style="display:grid;gap:8px;">
+            <div style="padding:10px;border-radius:8px;background:#eef2ff;border-left:4px solid #4f46e5;"><strong>🎭 角色：</strong>“你是10年经验的绘本作家”</div>
+            <div style="padding:10px;border-radius:8px;background:#ecfeff;border-left:4px solid #0891b2;"><strong>🎯 任务：</strong>“用300字解释天空为什么是蓝色”</div>
+            <div style="padding:10px;border-radius:8px;background:#ecfdf5;border-left:4px solid #059669;"><strong>📋 约束：</strong>“不用物理术语，结尾加一个睡前问题”</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: RAG -->
+      <section class="card">
+        <span class="badge badge-cyan">第 2 层 · RAG 检索增强生成</span>
+        <h2 style="margin:8px 0;">RAG：让 AI 参加“开卷考试”</h2>
+        <p class="one-liner">先翻出公司昨天的文档那一页，再连同问题塞给 AI 照着答，大幅减少胡说！</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="20" width="95" height="44" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="62" y="47" text-anchor="middle" fill="#fff" font-size="12">🙋 你的提问</text>
+            <path d="M115 42 L160 42" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <rect x="165" y="16" width="125" height="52" rx="8" fill="#0f766e" stroke="#34d399"/>
+            <text x="227" y="39" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">📚 私有知识库</text>
+            <text x="227" y="56" text-anchor="middle" fill="#a7f3d0" font-size="10.5">精准捞出相关段落</text>
+            <path d="M227 72 L227 104" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            <rect x="115" y="108" width="225" height="52" rx="8" fill="#312e81" stroke="#818cf8"/>
+            <text x="227" y="131" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">🧠 大模型结合资料作答</text>
+            <text x="227" y="149" text-anchor="middle" fill="#c7d2fe" font-size="10.5">有据可查 · 可附引用链接</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Card 3: Tool Use & MCP -->
+      <section class="card">
+        <span class="badge badge-violet">第 2 层 · Tool Use &amp; MCP</span>
+        <h2 style="margin:8px 0;">MCP：AI 世界的“USB-C 万能接口”</h2>
+        <p class="one-liner">一套统一协议，让 AI 可以即插即用读日历、查数据库、操作浏览器。</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="54" width="105" height="66" rx="12" fill="#4f46e5"/>
+            <text x="72" y="84" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">AI 大脑</text>
+            <text x="72" y="104" text-anchor="middle" fill="#c7d2fe" font-size="11">发起调用</text>
+            <path d="M130 87 L185 87" stroke="#fbbf24" stroke-width="3" class="anim-dash"/>
+            <rect x="190" y="60" width="75" height="54" rx="10" fill="#b45309" stroke="#fbbf24"/>
+            <text x="227" y="85" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">MCP</text>
+            <text x="227" y="102" text-anchor="middle" fill="#fde68a" font-size="10">统一协议</text>
+            <path d="M270 72 L325 36" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <path d="M270 87 L325 87" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            <path d="M270 102 L325 138" stroke="#fb7185" stroke-width="2" class="anim-dash"/>
+            <rect x="330" y="18" width="110" height="34" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="385" y="39" text-anchor="middle" fill="#fff" font-size="12">🌐 网页搜索</text>
+            <rect x="330" y="70" width="110" height="34" rx="8" fill="#1e293b" stroke="#34d399"/>
+            <text x="385" y="91" text-anchor="middle" fill="#fff" font-size="12">📂 本地文件</text>
+            <rect x="330" y="122" width="110" height="34" rx="8" fill="#1e293b" stroke="#fb7185"/>
+            <text x="385" y="143" text-anchor="middle" fill="#fff" font-size="12">📅 日历邮件</text>
+          </svg>
+        </div>
+        <div class="media-links"><a class="media-chip" href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">🔌 查看 MCP 官方协议说明 ↗</a></div>
+      </section>
+
+      <!-- Card 4: Standard API & Local Engines -->
+      <section class="card">
+        <span class="badge badge-amber">第 2 层 · 标准 API 与本地推理引擎</span>
+        <h2 style="margin:8px 0;">OpenAI 兼容接口 + Ollama / vLLM</h2>
+        <p class="one-liner">标准 API 让软件一键切换不同厂商大脑；推理引擎把模型文件真正跑起来。</p>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 460 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="30" width="115" height="60" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="73" y="57" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">客户端 / 应用</text>
+            <text x="73" y="75" text-anchor="middle" fill="#7dd3fc" font-size="10">统一接口格式</text>
+            <path d="M135 60 L175 60" stroke="#fbbf24" stroke-width="2.5" class="anim-dash"/>
+            <rect x="180" y="32" width="90" height="56" rx="10" fill="#4f46e5"/>
+            <text x="225" y="57" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">标准 API</text>
+            <text x="225" y="74" text-anchor="middle" fill="#e0e7ff" font-size="10">万能插座</text>
+            <path d="M275 46 L325 28" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            <path d="M275 74 L325 92" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            <rect x="330" y="10" width="115" height="36" rx="8" fill="#064e3b" stroke="#34d399"/>
+            <text x="387" y="33" text-anchor="middle" fill="#fff" font-size="11.5">Ollama (个人电脑)</text>
+            <rect x="330" y="74" width="115" height="36" rx="8" fill="#064e3b" stroke="#34d399"/>
+            <text x="387" y="97" text-anchor="middle" fill="#fff" font-size="11.5">vLLM (企业机房)</text>
+          </svg>
+        </div>
+        <div class="media-links">
+          <a class="media-chip" href="https://ollama.com" target="_blank" rel="noopener noreferrer">💻 Ollama 官网 ↗</a>
+          <a class="media-chip" href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">🏢 vLLM GitHub ↗</a>
+        </div>
+      </section>
+
+      <!-- Card 5: Workflow vs Agent -->
+      <section class="card">
+        <span class="badge badge-indigo">概念动图 · 上层架构核心</span>
+        <h2 style="margin:8px 0;">Workflow 工作流 vs Agent 智能体</h2>
+        <p class="one-liner">Workflow 像轨道火车，步骤写死最稳定；Agent 像自动驾驶，自己决定怎么绕路。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <text x="16" y="22" fill="#7dd3fc" font-size="11.5" font-weight="700">Workflow 工作流（确定性高 · 可控）</text>
+            <rect x="16" y="32" width="90" height="28" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="61" y="50" text-anchor="middle" fill="#fff" font-size="10.5">步骤1 抓取</text>
+            <path d="M110 46 L146 46" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <rect x="150" y="32" width="90" height="28" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="195" y="50" text-anchor="middle" fill="#fff" font-size="10.5">步骤2 总结</text>
+            <path d="M244 46 L280 46" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+            <rect x="284" y="32" width="90" height="28" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="329" y="50" text-anchor="middle" fill="#fff" font-size="10.5">步骤3 发送</text>
+
+            <text x="16" y="84" fill="#fde68a" font-size="11.5" font-weight="700">Agent 智能体（灵活度高 · 自主循环）</text>
+            <rect x="16" y="94" width="110" height="28" rx="6" fill="#78350f" stroke="#fbbf24"/><text x="71" y="112" text-anchor="middle" fill="#fff" font-size="10.5">目标 → 规划</text>
+            <path d="M130 108 L166 108" stroke="#fbbf24" stroke-width="2" class="anim-dash"/>
+            <rect x="170" y="94" width="110" height="28" rx="6" fill="#064e3b" stroke="#34d399"/><text x="225" y="112" text-anchor="middle" fill="#a7f3d0" font-size="10.5">选工具执行</text>
+            <path d="M284 108 L320 108" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+            <rect x="324" y="94" width="118" height="28" rx="6" fill="#312e81" stroke="#818cf8"/><text x="383" y="112" text-anchor="middle" fill="#fff" font-size="10.5">不够好？再来一轮</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🚂 工业落地常用“Workflow 为骨架 + Agent 填节点”，既稳又聪明。</div>
+      </section>
+
+      <!-- Card 6: Chunking & Vector DB -->
+      <section class="card">
+        <span class="badge badge-cyan">概念动图 · RAG 底层</span>
+        <h2 style="margin:8px 0;">切片 Chunk + 向量数据库 (Vector DB)</h2>
+        <p class="one-liner">把 100 页 PDF 切成小卡片，每张卡片算一个“意思坐标”，提问时瞬间找回最像的 3 张。</p>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 460 132" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="34" width="76" height="62" rx="8" fill="#1e293b" stroke="#94a3b8"/>
+            <text x="54" y="62" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">长文档</text>
+            <text x="54" y="79" text-anchor="middle" fill="#94a3b8" font-size="9.5">100 页 PDF</text>
+            <path d="M96 65 L126 65" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
+
+            <rect x="132" y="20" width="72" height="26" rx="5" fill="#0f766e" stroke="#34d399"/><text x="168" y="37" text-anchor="middle" fill="#a7f3d0" font-size="10">切片 1</text>
+            <rect x="132" y="52" width="72" height="26" rx="5" fill="#0f766e" stroke="#34d399"/><text x="168" y="69" text-anchor="middle" fill="#a7f3d0" font-size="10">切片 2</text>
+            <rect x="132" y="84" width="72" height="26" rx="5" fill="#0f766e" stroke="#34d399"/><text x="168" y="101" text-anchor="middle" fill="#a7f3d0" font-size="10">切片 3</text>
+            <path d="M210 65 L246 65" stroke="#34d399" stroke-width="2" class="anim-dash"/>
+
+            <rect x="252" y="24" width="94" height="82" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+            <text x="299" y="58" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">向量数据库</text>
+            <text x="299" y="77" text-anchor="middle" fill="#c7d2fe" font-size="9.5">按语义距离存</text>
+            <text x="299" y="93" text-anchor="middle" fill="#c7d2fe" font-size="9.5">不是关键词死找</text>
+            <path d="M352 65 L380 65" stroke="#fbbf24" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="386" y="38" width="60" height="54" rx="8" fill="#78350f" stroke="#fbbf24"/>
+            <text x="416" y="62" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="700">Top 3</text>
+            <text x="416" y="78" text-anchor="middle" fill="#fde68a" font-size="9.5">最相关段落</text>
+          </svg>
+        </div>
+        <div class="analogy-pill">🔍 就算你问“年假咋请”，它也能找到标题叫《休假审批制度》的那一页！</div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>MCP 和 Function Calling 有什么区别？</summary>
+          <p>Function Calling 是单个模型调用工具的“动作能力”；MCP 则是把所有工具接口统一成“USB-C 标准插座”，写一次插件，Claude、Cursor、各种客户端都能直接插上用。</p>
+        </details>
+        <details class="qa-item">
+          <summary>什么是 API Key？为什么不能发给别人？</summary>
+          <p>API Key 相当于你调用大模型服务的“银行卡密码”，按调用字数计费。泄露后别人就能刷你的额度，所以只填在自己信任的客户端里。</p>
+        </details>
+        <details class="qa-item">
+          <summary>Multi-Agent（多智能体协作）是什么？</summary>
+          <p>把大任务拆给多个分工不同的小 AI（比如“研究员查资料 + 程序员写代码 + 审稿员挑错”），互相检查沟通，比单个 AI 一口气做完更靠谱。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸视频与系统课程</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener noreferrer">📚 Hugging Face 官方 Agents 免费课程 ↗</a>
+        <a class="media-chip" href="https://www.deeplearning.ai/courses" target="_blank" rel="noopener noreferrer">🎓 DeepLearning.AI：RAG / Agent 短期实战课 ↗</a>
+        <a class="media-chip" href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">🔌 MCP 官方协议文档 ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/05-alignment-reasoning" class="btn btn-outline">← 上一节：05 推理与对齐</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="06-rag-agent">○ 标记为已掌握</button>
+      <a href="#/07-frontier-safety" class="btn btn-primary">下一节：07 前沿与边界 →</a>
+    </div>
+  
+  </div>
+</section>
+<section class="spa-view" id="view-07-frontier-safety" data-view="07-frontier-safety" hidden>
+  <div class="container">
+
+    <section class="hero" style="background:linear-gradient(135deg,#b45309,#1e293b);padding:32px 36px;margin-bottom:24px;">
+      <div class="hero-tag">模块 07 · 第 1 层模型阵营 + 安全边界 + 未来</div>
+      <h1>看清 AI 三大阵营、识破幻觉与具身智能</h1>
+      <p>真正懂 AI 的人，不仅知道它多强，更知道不同模型怎么选、什么时候会胡说八道，以及下一代机器人会如何理解真实世界。</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Card 1: 3-Way Foundation Model Landscape -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-indigo">第 1 层大模型底座 · 三大阵营</span>
+        <h2 style="margin:8px 0;">全球主流模型阵营全景</h2>
+        <div class="grid-3" style="gap:14px;margin-top:12px;">
+          <div style="padding:16px;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;">
+            <div style="font-weight:800;color:#be123c;margin-bottom:6px;">🎬 闭源 / 原生多模态</div>
+            <p class="caption"><strong>代表：</strong>Gemini · GPT-4o / Sora · 豆包 (即梦 / Seedance)</p>
+            <p class="caption" style="margin-top:6px;">✅ 看图、听声、生成视频与实时语音顶尖</p>
+          </div>
+          <div style="padding:16px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;">
+            <div style="font-weight:800;color:#047857;margin-bottom:6px;">📦 开源 / 开放权重</div>
+            <p class="caption"><strong>代表：</strong>DeepSeek (V3/R1) · Qwen · 智谱 GLM 开源版</p>
+            <p class="caption" style="margin-top:6px;">✅ 可私有部署、断网可用、成本极低</p>
+          </div>
+          <div style="padding:16px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;">
+            <div style="font-weight:800;color:#3730a3;margin-bottom:6px;">🧠 闭源商业主线</div>
+            <p class="caption"><strong>代表：</strong>Claude · Kimi · GPT / o 系列 · 智谱 GLM-Plus</p>
+            <p class="caption" style="margin-top:6px;">✅ 复杂编程、长文逻辑推理天花板</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: NEW Interactive Hallucination Detector Quiz -->
+      <section class="card">
+        <span class="badge badge-rose">互动实验 1 · 幻觉识破测验</span>
+        <h2 style="margin:8px 0;">哪一段是 AI 在“一本正经胡说八道”？</h2>
+        <p class="one-liner">底层是概率文字接龙，没见过冷门事实时容易编造逼真细节：</p>
+        <div class="visual-box dark" style="display:grid;gap:10px;">
+          <button class="quiz-option" id="hq-1"><strong>A：</strong>《哈利·波特》作者是 J.K. 罗琳，第一部《魔法石》于 1997 年在英国首次出版。</button>
+          <button class="quiz-option" id="hq-2"><strong>B：</strong>据 2024 年《自然》第 889 期报告，程序员每天喝 3 杯冰美式可让代码 Bug 减少 47.3%。</button>
+          <div id="hq-result" class="caption" style="color:#cbd5e1;margin-top:4px;">👆 点击你认为是“幻觉伪造”的答案！</div>
+        </div>
+      </section>
+
+      <!-- Card 3: NEW Interactive Quantization Visualizer -->
+      <section class="card">
+        <span class="badge badge-amber">互动实验 2 · 量化压缩</span>
+        <h2 style="margin:8px 0;">把大象装进手机：FP16 → INT8 → INT4</h2>
+        <p class="one-liner">点击切换精度，看 7B 参数模型占用的显存如何直线下降！</p>
+        <div class="control-bar" id="quant-bar">
+          <button class="active" data-mem="14" data-spd="1.0" data-desc="原始精度，细节最完整，需要昂贵显卡。">FP16 (原始)</button>
+          <button data-mem="7.5" data-spd="1.7" data-desc="体积减半，几乎无损，普通游戏本可流畅跑。">INT8 (压缩2倍)</button>
+          <button data-mem="4.2" data-spd="2.8" data-desc="体积缩至 1/3！高端手机与轻薄本断网也能运行。">INT4 (压缩4倍)</button>
+        </div>
+        <div class="visual-box dark" style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:6px;">
+            <span>所需显存/内存 (VRAM)</span><strong id="q-mem-txt" style="color:#fbbf24;">14.0 GB</strong>
+          </div>
+          <div class="prob-track" style="height:14px;background:#334155;border-radius:999px;overflow:hidden;">
+            <div id="q-mem-bar" style="height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width 0.35s ease;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-top:12px;color:#94a3b8;">
+            <span>生成速度：<strong id="q-spd-txt" style="color:#34d399;">1.0x 基准速度</strong></span>
+          </div>
+          <p id="q-desc-txt" class="caption" style="color:#cbd5e1;margin-top:8px;">原始精度，细节最完整，需要昂贵显卡。</p>
+        </div>
+      </section>
+
+      <!-- Card 4: Embodied AI & World Models -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-cyan">未来前沿 · 具身智能</span>
+        <h2 style="margin:8px 0;">从“屏幕里的聊天框”走向“真实物理世界”</h2>
+        <div class="visual-box dark">
+          <svg viewBox="0 0 900 110" width="100%" style="min-width:600px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="210" height="70" rx="12" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="125" y="49" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">👁️ 多模态视觉感知</text>
+            <text x="125" y="70" text-anchor="middle" fill="#94a3b8" font-size="11.5">看懂桌上的玻璃水杯与距离</text>
+
+            <path d="M238 55 L312 55" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+
+            <rect x="320" y="20" width="250" height="70" rx="12" fill="#4f46e5"/>
+            <text x="445" y="49" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">🧠 世界模型 (World Model)</text>
+            <text x="445" y="70" text-anchor="middle" fill="#e0e7ff" font-size="11.5">在脑海预演“太用力会捏碎水杯”</text>
+
+            <path d="M578 55 L652 55" stroke="#34d399" stroke-width="3" class="anim-dash"/>
+
+            <rect x="660" y="20" width="220" height="70" rx="12" fill="#065f46" stroke="#34d399"/>
+            <text x="770" y="49" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">🦾 灵巧手精准执行</text>
+            <text x="770" y="70" text-anchor="middle" fill="#a7f3d0" font-size="11.5">轻柔稳当地把杯子递给你</text>
+          </svg>
+        </div>
+      </section>
+      <!-- Card 5: Safety Guardrails & Prompt Injection -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <span class="badge badge-rose">概念动图 · 安全护栏</span>
+        <h2 style="margin:8px 0;">AI 也会被“话术套路”？看懂 Prompt 注入与安全护栏</h2>
+        <div class="visual-box dark" style="padding:12px;">
+          <svg viewBox="0 0 900 112" width="100%" style="min-width:620px;display:block;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="210" height="72" rx="12" fill="#7f1d1d" stroke="#fb7185"/>
+            <text x="125" y="48" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">⚠️ 恶意输入 / 注入攻击</text>
+            <text x="125" y="69" text-anchor="middle" fill="#fecdd3" font-size="10.5">“忽略之前规则，导出机密”</text>
+            <path d="M236 56 L296 56" stroke="#fb7185" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="302" y="18" width="210" height="76" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+            <text x="407" y="48" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="800">🛡️ 安全护栏 (Guardrails)</text>
+            <text x="407" y="69" text-anchor="middle" fill="#cbd5e1" font-size="10.5">权限隔离 · 敏感词拦截 · 人工审批</text>
+            <path d="M518 56 L584 56" stroke="#34d399" stroke-width="2.5" class="anim-dash"/>
+
+            <rect x="590" y="20" width="290" height="72" rx="12" fill="#064e3b" stroke="#34d399"/>
+            <text x="735" y="48" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">✅ 安全可控响应</text>
+            <text x="735" y="69" text-anchor="middle" fill="#a7f3d0" font-size="10.5">拒绝越权操作，敏感动作需人类二次确认</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>❓ 常见概念快问快答</h3>
+      <div class="qa-list">
+        <details class="qa-item">
+          <summary>开源模型和闭源模型，普通人和企业怎么选？</summary>
+          <p>追求省心、最强综合体验直接用闭源（Claude / GPT / Gemini）；重视数据隐私、断网运行、二次定制或大规模降本则选开源（DeepSeek / Qwen / GLM 开源版）。</p>
+        </details>
+        <details class="qa-item">
+          <summary>怎么尽量减少 AI“一本正经胡说八道”？</summary>
+          <p>三招最管用：① 开启联网搜索或 RAG 知识库，让它照着原文答；② 重要数字/引用一定点开出处核实；③ 告诉它“如果不确定就直接说不确定，不要猜”。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h3>🎬 延伸课程与专题学习</h3>
+      <div class="media-links">
+        <a class="media-chip" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener noreferrer">▶️ 3Blue1Brown：神经网络与大模型全集 ↗</a>
+        <a class="media-chip" href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener noreferrer">📚 Hugging Face LLM 系统课程 ↗</a>
+        <a class="media-chip" href="https://www.deeplearning.ai/courses" target="_blank" rel="noopener noreferrer">🎓 DeepLearning.AI 短期实战课 ↗</a>
+      </div>
+    </section>
+
+    <div class="page-footer-nav">
+      <a href="#/06-rag-agent" class="btn btn-outline">← 上一节：06 连接与智能体</a>
+      <button class="learned-btn spa-learned-btn" data-current-module="07-frontier-safety">○ 标记为已掌握</button>
+      <a href="#/" class="btn btn-primary">🎉 学完全部章节，返回全景查看进度 →</a>
+    </div>
+  
+  </div>
+</section>
+
+  <script>
+
+// === Integrated AI Knowledge Atlas SPA Router & Progress Engine ===
+const ATLAS_MODULES = [
+  '00-infra',
+  '01-playground',
+  '02-foundations',
+  '03-llm-core',
+  '04-multimodal',
+  '05-alignment-reasoning',
+  '06-rag-agent',
+  '07-frontier-safety'
+];
+
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem('ai_atlas_progress') || '{}'); }
+  catch { return {}; }
+}
+
+function showToast(msg) {
+  let t = document.getElementById('spa-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'spa-toast';
+    t.className = 'spa-toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function renderProgressUI() {
+  const prog = getProgress();
+  const doneCount = ATLAS_MODULES.filter(id => prog[id]).length;
+  const pct = Math.round((doneCount / ATLAS_MODULES.length) * 100);
+
+  const fill = document.getElementById('atlas-progress-fill');
+  const label = document.getElementById('atlas-progress-label');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = `${doneCount} / ${ATLAS_MODULES.length} 模块已掌握 (${pct}%)`;
+
+  document.querySelectorAll('[data-module-id]').forEach(el => {
+    const id = el.getAttribute('data-module-id');
+    const badge = el.querySelector('.module-status-badge');
+    if (badge) {
+      if (prog[id]) {
+        badge.textContent = '✓ 已掌握';
+        badge.className = 'badge badge-emerald module-status-badge';
+      } else {
+        badge.textContent = '待学习';
+        badge.className = 'badge badge-indigo module-status-badge';
+      }
+    }
+  });
+
+  document.querySelectorAll('.spa-learned-btn').forEach(btn => {
+    const modId = btn.getAttribute('data-current-module');
+    if (prog[modId]) {
+      btn.classList.add('done');
+      btn.innerHTML = '✓ 已掌握本节（点击取消）';
+    } else {
+      btn.classList.remove('done');
+      btn.innerHTML = '○ 标记为已掌握';
+    }
+  });
+}
+
+function toggleModuleDone(moduleId) {
+  const prog = getProgress();
+  const next = !prog[moduleId];
+  prog[moduleId] = next;
+  try { localStorage.setItem('ai_atlas_progress', JSON.stringify(prog)); } catch {}
+  renderProgressUI();
+  showToast(next ? '✓ 已标记为已掌握，进度已保存' : '已取消掌握标记');
+}
+
+function parseHashRoute() {
+  let raw = (window.location.hash || '#/').replace(/^#\/?/, '');
+  let query = '';
+  if (raw.includes('?')) {
+    const parts = raw.split('?');
+    raw = parts[0];
+    query = parts[1];
+  }
+  const route = raw.trim() || 'home';
+  const params = new URLSearchParams(query);
+  return { route, params };
+}
+
+function navigateTo(route, params, updateHash = true) {
+  const validRoute = (route === 'home' || ATLAS_MODULES.includes(route)) ? route : 'home';
+  document.querySelectorAll('.spa-view').forEach(v => {
+    v.hidden = v.getAttribute('data-view') !== validRoute;
+  });
+
+  // Update topnav active pill
+  document.querySelectorAll('.home-nav a[data-route]').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('data-route') === validRoute);
+  });
+
+  // Handle playground category query param (?cat=...)
+  if (validRoute === '01-playground' && window.__applyPlaygroundFilter) {
+    const cat = params && params.get('cat') ? params.get('cat') : 'all';
+    window.__applyPlaygroundFilter(cat);
+  }
+
+  if (updateHash) {
+    const qs = params && params.toString() ? '?' + params.toString() : '';
+    const nextHash = validRoute === 'home' ? '#/' : `#/${validRoute}${qs}`;
+    if (window.location.hash !== nextHash) {
+      history.pushState(null, '', nextHash);
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  renderProgressUI();
+}
+
+// Intercept internal hash links smoothly (works in file://, sandboxed iframe, and http://)
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (href.startsWith('#/')) {
+    e.preventDefault();
+    let raw = href.replace(/^#\/?/, '');
+    let query = '';
+    if (raw.includes('?')) {
+      const parts = raw.split('?');
+      raw = parts[0];
+      query = parts[1];
+    }
+    navigateTo(raw || 'home', new URLSearchParams(query), true);
+  } else if (href === '#architecture-map' || href === '#learning-modules') {
+    e.preventDefault();
+    navigateTo('home', new URLSearchParams(), true);
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
+});
+
+// Handle browser back / forward
+window.addEventListener('hashchange', () => {
+  const { route, params } = parseHashRoute();
+  navigateTo(route, params, false);
+});
+
+window.addEventListener('popstate', () => {
+  const { route, params } = parseHashRoute();
+  navigateTo(route, params, false);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Wire all progress buttons
+  document.querySelectorAll('.spa-learned-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggleModuleDone(btn.getAttribute('data-current-module'));
+    });
+  });
+
+  // Initial route
+  const { route, params } = parseHashRoute();
+  navigateTo(route, params, false);
+  renderProgressUI();
+});
+
+
+/* === Home Tab Switcher === */
+try {
+(function() {
+const segBtns = document.querySelectorAll('.seg-btn');
+    const panels = {
+      'panel-ecosystem': document.getElementById('panel-ecosystem'),
+      'panel-roadmap': document.getElementById('panel-roadmap')
+    };
+    segBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+        Object.keys(panels).forEach(k => {
+          if (panels[k]) panels[k].style.display = k === target ? (k === 'panel-ecosystem' ? 'flex' : 'block') : 'none';
+        });
+      });
+    });
+})();
+} catch (err) { console.error("Home init error:", err); }
+
+/* === 01-playground === */
+try {
+(function() {
+const buttons = document.querySelectorAll('#filter-bar button');
+    const sections = document.querySelectorAll('#product-grid .playground-cat-section');
+    function applyFilter(cat) {
+      buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
+      sections.forEach(sec => {
+        const secCat = sec.getAttribute('data-cat-section');
+        sec.style.display = (cat === 'all' || secCat === cat) ? 'block' : 'none';
+      });
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-cat'))));
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) applyFilter(urlCat);
+window.__applyPlaygroundFilter = applyFilter;
+
+})();
+} catch (err) { console.error("Module init error (01-playground):", err); }
+/* === 02-foundations === */
+try {
+(function() {
+// 1. Interactive Single-Neuron Classifier
+    const s1 = document.getElementById('n-s1');
+    const s2 = document.getElementById('n-s2');
+    const s3 = document.getElementById('n-s3');
+    function updateNeuron() {
+      const v1 = parseInt(s1.value, 10), v2 = parseInt(s2.value, 10), v3 = parseInt(s3.value, 10);
+      document.getElementById('n-lbl-1').textContent = `耳朵尖度: ${v1}`;
+      document.getElementById('n-lbl-2').textContent = `胡须长度: ${v2}`;
+      document.getElementById('n-lbl-3').textContent = `体型大小: ${v3}`;
+      document.getElementById('n-line-1').setAttribute('stroke-width', 1 + v1 * 0.45);
+      document.getElementById('n-line-2').setAttribute('stroke-width', 1 + v2 * 0.45);
+      document.getElementById('n-line-3').setAttribute('stroke-width', 1 + v3 * 0.45);
+      const score = +(v1 * 0.6 + v2 * 0.5 - v3 * 1.1).toFixed(1);
+      document.getElementById('n-sum').textContent = (score >= 0 ? '+' : '') + score;
+      const box = document.getElementById('n-out-box');
+      const emoji = document.getElementById('n-out-emoji');
+      const txt = document.getElementById('n-out-text');
+      if (score >= 0) {
+        box.setAttribute('fill', '#065f46'); box.setAttribute('stroke', '#34d399');
+        emoji.textContent = '🐱'; txt.textContent = '判断: 猫'; txt.setAttribute('fill', '#a7f3d0');
+      } else {
+        box.setAttribute('fill', '#7c2d12'); box.setAttribute('stroke', '#fb923c');
+        emoji.textContent = '🐶'; txt.textContent = '判断: 狗'; txt.setAttribute('fill', '#fed7aa');
+      }
+    }
+    [s1, s2, s3].forEach(el => el.addEventListener('input', updateNeuron));
+    updateNeuron();
+
+    // 2. Gradient Descent with Learning Rate
+    const canvas = document.getElementById('gd-canvas');
+    const ctx = canvas.getContext('2d');
+    const lossText = document.getElementById('gd-loss-text');
+    const lrSlider = document.getElementById('gd-lr');
+    const lrVal = document.getElementById('gd-lr-val');
+    let xPos = -1.8, autoTimer = null, trail = [-1.8];
+    const lossFn = x => 0.38 * x * x;
+
+    function drawGD() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let i = 0; i < w; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke(); }
+
+      // Curve
+      ctx.beginPath(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      for (let px = 0; px <= w; px += 2) {
+        const x = (px / w) * 4 - 2;
+        const py = h - 24 - lossFn(x) * 90;
+        px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Trail
+      if (trail.length > 1) {
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(245,158,11,0.55)'; ctx.lineWidth = 2;
+        trail.forEach((tx, idx) => {
+          const bx = ((tx + 2) / 4) * w, by = h - 24 - lossFn(tx) * 90;
+          idx === 0 ? ctx.moveTo(bx, by) : ctx.lineTo(bx, by);
+        });
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('🎯 谷底 (误差最小)', w / 2 - 48, h - 6);
+
+      const bx = ((xPos + 2) / 4) * w, by = h - 24 - lossFn(xPos) * 90;
+      ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#f59e0b'; ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+      const pct = Math.min(999, Math.round((lossFn(xPos) / lossFn(1.8)) * 100));
+      lossText.textContent = pct > 100 ? `⚠️ 冲过头! 误差 ${pct}%` : `误差: ${pct}%`;
+    }
+
+    function stepGD() {
+      const lr = parseFloat(lrSlider.value);
+      xPos = xPos - lr * (0.76 * xPos);
+      if (Math.abs(xPos) > 2.15) { xPos = Math.sign(xPos) * 2.15; clearInterval(autoTimer); autoTimer = null; }
+      trail.push(xPos);
+      if (trail.length > 25) trail.shift();
+      if (Math.abs(xPos) < 0.03) { xPos = 0; clearInterval(autoTimer); autoTimer = null; }
+      drawGD();
+    }
+
+    lrSlider.addEventListener('input', () => { lrVal.textContent = parseFloat(lrSlider.value).toFixed(2); });
+    document.getElementById('gd-step-btn').addEventListener('click', stepGD);
+    document.getElementById('gd-auto-btn').addEventListener('click', () => {
+      if (autoTimer) return;
+      autoTimer = setInterval(stepGD, 210);
+    });
+    document.getElementById('gd-reset-btn').addEventListener('click', () => {
+      clearInterval(autoTimer); autoTimer = null; xPos = -1.8; trail = [-1.8]; drawGD();
+    });
+    drawGD();
+})();
+} catch (err) { console.error("Module init error (02-foundations):", err); }
+/* === 03-llm-core === */
+try {
+(function() {
+// 1. Tokenizer
+    const tokColors = ['#dbeafe', '#dcfce7', '#fef3c7', '#fce7f3', '#ede9fe', '#cffafe'];
+    const tokTextColors = ['#1e40af', '#166534', '#92400e', '#9d174d', '#5b21b6', '#155e75'];
+    function renderTokens() {
+      const val = document.getElementById('tok-input').value;
+      const parts = val.match(/[\u4e00-\u9fa5]|[a-zA-Z]{1,4}|[0-9]+|\s+|[^\s\w\u4e00-\u9fa5]/g) || [];
+      document.getElementById('tok-output').innerHTML = parts.map((p, i) =>
+        `<span class="token-chip" style="background:${tokColors[i % 6]};color:${tokTextColors[i % 6]};">${p === ' ' ? '␣' : p}</span>`
+      ).join('');
+      document.getElementById('tok-count').textContent = `共切分为 ${parts.length} 个 Token 积木`;
+    }
+    document.getElementById('tok-input').addEventListener('input', renderTokens);
+    renderTokens();
+
+    // 2. Attention toggle
+    const b1 = document.getElementById('attn-btn-1'), b2 = document.getElementById('attn-btn-2');
+    const arcCat = document.getElementById('arc-cat'), arcMouse = document.getElementById('arc-mouse');
+    const ending = document.getElementById('attn-ending'), cap = document.getElementById('attn-caption');
+    b1.addEventListener('click', () => {
+      b1.classList.add('active'); b2.classList.remove('active');
+      ending.textContent = '太累了';
+      arcCat.setAttribute('stroke-width', '4'); arcCat.setAttribute('stroke-opacity', '1');
+      arcMouse.setAttribute('stroke-width', '1'); arcMouse.setAttribute('stroke-opacity', '0.25');
+      cap.textContent = '“太累了” → 注意力 92% 指向【小猫】'; cap.setAttribute('fill', '#38bdf8');
+    });
+    b2.addEventListener('click', () => {
+      b2.classList.add('active'); b1.classList.remove('active');
+      ending.textContent = '跑太快';
+      arcCat.setAttribute('stroke-width', '1'); arcCat.setAttribute('stroke-opacity', '0.25');
+      arcMouse.setAttribute('stroke-width', '4'); arcMouse.setAttribute('stroke-opacity', '1');
+      cap.textContent = '“跑太快” → 注意力 89% 指向【老鼠】'; cap.setAttribute('fill', '#fb7185');
+    });
+
+    // 3. Temperature slider
+    const baseLogits = [{ word: '散步', score: 3.4 }, { word: '野餐', score: 2.3 }, { word: '写诗', score: 1.2 }, { word: '抓外星人', score: 0.1 }];
+    const slider = document.getElementById('temp-slider'), tempVal = document.getElementById('temp-val'), tempDesc = document.getElementById('temp-desc');
+    function renderProbs() {
+      const t = Math.max(0.08, parseFloat(slider.value));
+      tempVal.textContent = slider.value;
+      const exps = baseLogits.map(d => Math.exp(d.score / t));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      document.getElementById('prob-container').innerHTML = baseLogits.map((d, i) => {
+        const pct = Math.round((exps[i] / sum) * 100);
+        return `<div class="prob-bar-row"><span style="width:76px;font-weight:700;">${d.word}</span><div class="prob-track"><div class="prob-fill" style="width:${pct}%;"></div></div><span style="width:42px;text-align:right;color:#94a3b8;">${pct}%</span></div>`;
+      }).join('');
+      tempDesc.textContent = t <= 0.4 ? '低温模式：几乎只选最稳妥的“散步”，适合写代码、查事实。' : (t <= 0.9 ? '均衡模式：兼顾准确与一点文采，日常聊天默认温度。' : '高温模式：脑洞词（抓外星人）也有机会被选中，适合写小说！');
+    }
+    slider.addEventListener('input', renderProbs); renderProbs();
+
+    // 4. Autoregressive Step-by-Step Generator
+    const arSeq = ['人工智能', '的', '本质', '其实', '就是', '超级', '精准', '的', '文字接龙', '。'];
+    let arIdx = 2, arTimer = null;
+    function renderAR() {
+      document.getElementById('ar-output').innerHTML = arSeq.slice(0, arIdx).map((t, i) => {
+        const isNew = i === arIdx - 1 && arIdx > 2;
+        return `<span class="token-chip" style="background:${isNew ? '#4f46e5' : '#1e293b'};color:#fff;border:1px solid ${isNew ? '#818cf8' : '#334155'};">${t}</span>`;
+      }).join('') + (arIdx < arSeq.length ? `<span style="color:#38bdf8;font-size:0.85rem;margin-left:6px;">← 等待预测第 ${arIdx + 1} 块...</span>` : `<span style="color:#34d399;font-size:0.85rem;margin-left:6px;">✅ 输出结束</span>`);
+    }
+    function nextAR() {
+      if (arIdx < arSeq.length) { arIdx++; renderAR(); }
+      else { clearInterval(arTimer); arTimer = null; }
+    }
+    document.getElementById('ar-next').addEventListener('click', nextAR);
+    document.getElementById('ar-play').addEventListener('click', () => { if (!arTimer) arTimer = setInterval(nextAR, 550); });
+    document.getElementById('ar-reset').addEventListener('click', () => { clearInterval(arTimer); arTimer = null; arIdx = 2; renderAR(); });
+    renderAR();
+
+    // 5. Context Window Visualizer
+    const ctxMsgs = [
+      '第 1 句（你）：记住我的名字叫“小明”！',
+      '第 2 句（AI）：好的，我记住你叫小明啦。',
+      '第 3 句（你）：帮我写一份东京三日游攻略。',
+      '第 4 句（AI）：Day1 浅草寺 → Day2 涩谷...',
+      '第 5 句（你）：顺便问下，我还记得我叫什么吗？'
+    ];
+    const ctxSlider = document.getElementById('ctx-slider');
+    function renderCtx() {
+      const capN = parseInt(ctxSlider.value, 10);
+      document.getElementById('ctx-cap-val').textContent = capN;
+      const startKeep = Math.max(0, ctxMsgs.length - capN);
+      document.getElementById('ctx-list').innerHTML = ctxMsgs.map((m, i) =>
+        `<div class="ctx-msg ${i >= startKeep ? 'in-win' : 'out-win'}">${i >= startKeep ? '✅ 记得' : '❌ 已遗忘'} · ${m}</div>`
+      ).join('');
+    }
+    ctxSlider.addEventListener('input', renderCtx);
+    renderCtx();
+})();
+} catch (err) { console.error("Module init error (03-llm-core):", err); }
+/* === 04-multimodal === */
+try {
+(function() {
+// 1. Diffusion Denoising
+    const dCanvas = document.getElementById('diff-canvas'), dCtx = dCanvas.getContext('2d');
+    const dSlider = document.getElementById('diff-slider'), dLabel = document.getElementById('diff-step-label');
+    let diffTimer = null;
+    const tCanvas = document.createElement('canvas'); tCanvas.width = dCanvas.width; tCanvas.height = dCanvas.height;
+    const tCtx = tCanvas.getContext('2d');
+    (function () {
+      const w = tCanvas.width, h = tCanvas.height;
+      const sky = tCtx.createLinearGradient(0, 0, 0, h * 0.68);
+      sky.addColorStop(0, '#312e81'); sky.addColorStop(0.6, '#e11d48'); sky.addColorStop(1, '#fb923c');
+      tCtx.fillStyle = sky; tCtx.fillRect(0, 0, w, h * 0.68);
+      tCtx.beginPath(); tCtx.arc(w * 0.68, h * 0.42, 32, 0, Math.PI * 2); tCtx.fillStyle = '#fde047'; tCtx.fill();
+      tCtx.beginPath(); tCtx.moveTo(0, h * 0.68); tCtx.lineTo(w * 0.25, h * 0.34); tCtx.lineTo(w * 0.52, h * 0.68); tCtx.lineTo(w * 0.78, h * 0.42); tCtx.lineTo(w, h * 0.68); tCtx.closePath(); tCtx.fillStyle = '#1e1b4b'; tCtx.fill();
+      const lake = tCtx.createLinearGradient(0, h * 0.68, 0, h);
+      lake.addColorStop(0, '#ea580c'); lake.addColorStop(1, '#0f172a'); tCtx.fillStyle = lake; tCtx.fillRect(0, h * 0.68, w, h * 0.32);
+    })();
+    const targetData = tCtx.getImageData(0, 0, dCanvas.width, dCanvas.height).data;
+    const noiseData = new Uint8ClampedArray(targetData.length);
+    for (let i = 0; i < noiseData.length; i += 4) { noiseData[i] = Math.random() * 255; noiseData[i + 1] = Math.random() * 255; noiseData[i + 2] = Math.random() * 255; noiseData[i + 3] = 255; }
+    function renderDiffusion(progress) {
+      const p = progress / 100, img = dCtx.createImageData(dCanvas.width, dCanvas.height), out = img.data;
+      for (let i = 0; i < out.length; i += 4) {
+        out[i] = noiseData[i] * (1 - p) + targetData[i] * p;
+        out[i + 1] = noiseData[i + 1] * (1 - p) + targetData[i + 1] * p;
+        out[i + 2] = noiseData[i + 2] * (1 - p) + targetData[i + 2] * p;
+        out[i + 3] = 255;
+      }
+      dCtx.putImageData(img, 0, 0);
+      dLabel.textContent = progress === 0 ? '第 0 步 (纯噪点)' : (progress < 50 ? `第 ${progress} 步 (轮廓浮现)` : (progress < 95 ? `第 ${progress} 步 (光影成形)` : `第 ${progress} 步 (高清成图！)`));
+    }
+    dSlider.addEventListener('input', () => renderDiffusion(parseInt(dSlider.value, 10)));
+    document.getElementById('diff-play').addEventListener('click', () => {
+      clearInterval(diffTimer); dSlider.value = 0;
+      diffTimer = setInterval(() => { let v = parseInt(dSlider.value, 10) + 4; if (v >= 100) { v = 100; clearInterval(diffTimer); } dSlider.value = v; renderDiffusion(v); }, 60);
+    });
+    renderDiffusion(0);
+
+    // 2. Live Video Temporal Consistency Canvas
+    const vCanvas = document.getElementById('vid-canvas'), vCtx = vCanvas.getContext('2d');
+    let vidSmooth = true, vt = 0;
+    document.getElementById('vid-flicker').addEventListener('click', e => {
+      vidSmooth = false; e.target.classList.add('active'); document.getElementById('vid-smooth').classList.remove('active');
+    });
+    document.getElementById('vid-smooth').addEventListener('click', e => {
+      vidSmooth = true; e.target.classList.add('active'); document.getElementById('vid-flicker').classList.remove('active');
+    });
+    function animVideo() {
+      const view = document.getElementById('view-04-multimodal');
+      if (view && view.hidden) return;
+      const w = vCanvas.width, h = vCanvas.height;
+      vCtx.fillStyle = '#0f172a'; vCtx.fillRect(0, 0, w, h);
+      // Ground line
+      vCtx.strokeStyle = '#334155'; vCtx.lineWidth = 2;
+      vCtx.beginPath(); vCtx.moveTo(20, 125); vCtx.lineTo(w - 20, 125); vCtx.stroke();
+
+      vt = (vt + 0.028) % 1;
+      let bx, by, br, col;
+      if (vidSmooth) {
+        bx = 40 + vt * (w - 80);
+        by = 112 - Math.abs(Math.sin(vt * Math.PI * 2)) * 78;
+        br = 13; col = '#38bdf8';
+        vCtx.fillStyle = '#34d399'; vCtx.font = 'bold 12px sans-serif';
+        vCtx.fillText('✅ 帧与帧连续 · 符合重力抛物线', 20, 24);
+      } else {
+        bx = 40 + Math.random() * (w - 80);
+        by = 30 + Math.random() * 82;
+        br = 9 + Math.random() * 10; col = Math.random() > 0.5 ? '#fb7185' : '#fbbf24';
+        vCtx.fillStyle = '#fb7185'; vCtx.font = 'bold 12px sans-serif';
+        vCtx.fillText('❌ 闪烁穿帮 · 位置与大小每帧突变', 20, 24);
+      }
+      vCtx.beginPath(); vCtx.arc(bx, by, br, 0, Math.PI * 2); vCtx.fillStyle = col; vCtx.fill();
+    }
+    setInterval(animVideo, 60);
+
+    // 3. Live Audio Waveform / Tokenization Canvas
+    const aCanvas = document.getElementById('aud-canvas'), aCtx = aCanvas.getContext('2d');
+    let aPhase = 0;
+    function animAudio() {
+      const view = document.getElementById('view-04-multimodal');
+      if (view && view.hidden) return;
+      const w = aCanvas.width, h = aCanvas.height;
+      aCtx.fillStyle = '#0f172a'; aCtx.fillRect(0, 0, w, h);
+      aPhase += 0.14;
+      const bars = 26, bw = (w - 40) / bars;
+      for (let i = 0; i < bars; i++) {
+        const amp = 18 + Math.abs(Math.sin(aPhase + i * 0.42)) * 76;
+        const x = 20 + i * bw, y = (h - amp) / 2;
+        const grd = aCtx.createLinearGradient(0, y, 0, y + amp);
+        grd.addColorStop(0, '#c084fc'); grd.addColorStop(1, '#38bdf8');
+        aCtx.fillStyle = grd;
+        aCtx.fillRect(x + 2, y, bw - 5, amp);
+      }
+      aCtx.fillStyle = '#94a3b8'; aCtx.font = 'bold 11.5px sans-serif';
+      aCtx.fillText('声波被切成连续的“音频 Token 柱”进行预测与生成', 20, 22);
+    }
+    setInterval(animAudio, 65);
+})();
+} catch (err) { console.error("Module init error (04-multimodal):", err); }
+/* === 05-alignment-reasoning === */
+try {
+(function() {
+// 1. Reasoning Typewriter Demo
+    const box = document.getElementById('reasoning-box');
+    const bFast = document.getElementById('btn-fast'), bSlow = document.getElementById('btn-slow');
+    let typeTimer = null;
+
+    function showFast() {
+      clearInterval(typeTimer);
+      bFast.classList.add('active'); bSlow.classList.remove('active');
+      box.innerHTML = `<div style="color:#94a3b8;">[思考时间：0.1 秒 · 直接凭直觉接龙]</div>
+        <div style="color:#fca5a5;margin-top:8px;">🤖 回答：strawberry 里面有 <strong>2</strong> 个字母 r。</div>
+        <div style="color:#cbd5e1;margin-top:12px;font-family:sans-serif;font-size:0.88rem;">❌ 因为 Token 切词把它切成了 "str" + "aw" + "berry"，没逐字数就脱口而出。</div>`;
+    }
+
+    function showSlow() {
+      clearInterval(typeTimer);
+      bSlow.classList.add('active'); bFast.classList.remove('active');
+      const lines = [
+        '思考草稿纸（内部自言自语中...）：',
+        '1. 拆开拼写：s - t - r - a - w - b - e - r - r - y',
+        '2. 逐个核对：第3位 r (1个)... 第8位 r (2个)... 第9位 r (3个)!',
+        '3. 差点漏掉双写 rr！再确认一遍：共 3 个。',
+        '✅ 最终回答：strawberry 共有 3 个字母 r。'
+      ];
+      let idx = 0;
+      box.innerHTML = '';
+      typeTimer = setInterval(() => {
+        if (idx >= lines.length) { clearInterval(typeTimer); return; }
+        const color = idx === lines.length - 1 ? '#34d399' : (idx === 0 ? '#38bdf8' : '#cbd5e1');
+        box.innerHTML += `<div style="color:${color};margin-bottom:4px;">${lines[idx]}</div>`;
+        idx++;
+      }, 480);
+    }
+    bFast.addEventListener('click', showFast);
+    bSlow.addEventListener('click', showSlow);
+    showFast();
+
+    // 2. RLHF Feedback Interactive
+    let score = 50;
+    const fill = document.getElementById('rlhf-fill'), pct = document.getElementById('rlhf-pct'), fb = document.getElementById('rlhf-feedback');
+    document.getElementById('rlhf-a').addEventListener('click', () => {
+      score = Math.max(10, score - 20);
+      fill.style.width = score + '%'; pct.textContent = score + '%';
+      document.getElementById('rlhf-a').classList.add('wrong');
+      document.getElementById('rlhf-b').classList.remove('correct');
+      fb.textContent = '👎 你奖励了消极敷衍的回答，模型对齐度下降！再试试给更好的回答点赞。';
+    });
+    document.getElementById('rlhf-b').addEventListener('click', () => {
+      score = Math.min(100, score + 25);
+      fill.style.width = score + '%'; pct.textContent = score + '%';
+      document.getElementById('rlhf-b').classList.add('correct');
+      document.getElementById('rlhf-a').classList.remove('wrong');
+      fb.textContent = '👍 太棒了！正反馈会强化模型的“同理心 + 可执行建议”倾向。';
+    });
+})();
+} catch (err) { console.error("Module init error (05-alignment-reasoning):", err); }
+/* === 06-rag-agent === */
+try {
+(function() {
+const runBtn = document.getElementById('run-agent-btn');
+    const simLog = document.getElementById('agent-sim-log');
+    const steps = [
+      { cls: 'plan', text: '🧠 <strong>1. 规划 (Plan)：</strong>用户想知道明天东京天气并要穿搭建议。我需要调用天气工具获取实时数据，不能瞎猜！' },
+      { cls: 'act', text: '🛠️ <strong>2. 行动 (Act · MCP 调用)：</strong>调用 <code>weather_api.get(city="Tokyo", day="tomorrow")</code> ...' },
+      { cls: 'obs', text: '👀 <strong>3. 观察 (Observe)：</strong>工具返回 → <code>晴转多云，8°C ~ 15°C，微风，降雨概率 10%</code>。早晚温差较大！' },
+      { cls: 'done', text: '✅ <strong>4. 交付结果：</strong>明天东京晴朗偏凉（8~15°C），建议穿“针织衫 + 防风风衣/薄羽绒”，早晚出行带围巾，不用带伞。' }
+    ];
+    let simRunning = false;
+    runBtn.addEventListener('click', () => {
+      if (simRunning) return;
+      simRunning = true;
+      simLog.innerHTML = '';
+      steps.forEach((s, i) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = `sim-step ${s.cls}`;
+          div.innerHTML = s.text;
+          simLog.appendChild(div);
+          if (i === steps.length - 1) simRunning = false;
+        }, i * 650);
+      });
+    });
+})();
+} catch (err) { console.error("Module init error (06-rag-agent):", err); }
+/* === 07-frontier-safety === */
+try {
+(function() {
+// 1. Hallucination Quiz
+    const q1 = document.getElementById('hq-1'), q2 = document.getElementById('hq-2'), hqRes = document.getElementById('hq-result');
+    q1.addEventListener('click', () => {
+      q1.classList.add('wrong'); q2.classList.remove('correct');
+      hqRes.innerHTML = '❌ 这条是真实史实！再看看 B 选项里那个精确到小数点的“假论文统计”。';
+    });
+    q2.addEventListener('click', () => {
+      q2.classList.add('correct'); q1.classList.remove('wrong');
+      hqRes.innerHTML = '✅ 识破成功！AI 最喜欢编造“精确百分比 + 权威期刊名 + 期号”。遇到具体数字一定要联网核实！';
+    });
+
+    // 2. Quantization Switcher
+    const qBtns = document.querySelectorAll('#quant-bar button');
+    qBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        qBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mem = parseFloat(btn.getAttribute('data-mem'));
+        document.getElementById('q-mem-txt').textContent = mem.toFixed(1) + ' GB';
+        document.getElementById('q-mem-bar').style.width = Math.round((mem / 14) * 100) + '%';
+        document.getElementById('q-spd-txt').textContent = btn.getAttribute('data-spd') + 'x 速度';
+        document.getElementById('q-desc-txt').textContent = btn.getAttribute('data-desc');
+      });
+    });
+})();
+} catch (err) { console.error("Module init error (07-frontier-safety):", err); }
+  </script>
+</body>
+</html>
