@@ -574,6 +574,132 @@ td, th {
   }
 }
 </style>
+
+<style id="storage-redesign-css">
+/* === 存储技术全景：基础设施架构白皮书精致 UI === */
+header.hero {
+  padding: clamp(32px, 5vw, 56px) clamp(26px, 4.5vw, 48px) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 52px rgba(14, 34, 56, 0.18) !important;
+  background:
+    radial-gradient(ellipse at 14% 20%, rgba(45, 212, 191, 0.2), transparent 46%),
+    radial-gradient(ellipse at 86% 82%, rgba(90, 163, 255, 0.22), transparent 48%),
+    linear-gradient(132deg, #0b1c2d 0%, #113850 56%, #0f4c5c 100%) !important;
+}
+.kpi-grid {
+  gap: 14px !important;
+  margin: 18px 0 6px !important;
+}
+.kpi-card {
+  border-top: 3px solid var(--teal) !important;
+  padding: 16px 19px !important;
+  box-shadow: 0 2px 12px rgba(14, 34, 56, 0.05) !important;
+}
+.kpi-card:nth-child(2) { border-top-color: var(--blue) !important; }
+.kpi-card:nth-child(3) { border-top-color: var(--amber) !important; }
+.kpi-card:nth-child(4) { border-top-color: #7c3aed !important; }
+
+/* 章节卡片与层次 */
+section {
+  padding: clamp(24px, 3.2vw, 34px) !important;
+  margin-top: 26px !important;
+  border-radius: 18px !important;
+}
+section h2 {
+  font-size: clamp(1.22rem, 1.9vw, 1.48rem) !important;
+  font-weight: 800 !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+}
+section h2 .sec-num {
+  font-family: ui-monospace, SFMono-Regular, monospace !important;
+  font-size: 0.78rem !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  background: var(--teal-soft) !important;
+  color: var(--teal) !important;
+  border: 1px solid rgba(13, 148, 136, 0.25) !important;
+}
+
+/* 语义化术语总览矩阵（term-group）重设计 */
+.term-group {
+  background: var(--panel-alt) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3px solid var(--blue) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  margin: 12px 0 !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+.term-group:nth-of-type(2) { border-top-color: var(--teal) !important; }
+.term-group:nth-of-type(3) { border-top-color: #7c3aed !important; }
+.term-group:nth-of-type(4) { border-top-color: var(--amber) !important; }
+.term-group:nth-of-type(5) { border-top-color: #64748b !important; }
+.term-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(14, 34, 56, 0.08);
+}
+.term-device, .term-interface, .term-system, .term-reliability, .term-other {
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  border: 1px solid rgba(14, 34, 56, 0.08) !important;
+  transition: transform 0.12s ease !important;
+}
+.term-device:hover, .term-interface:hover, .term-system:hover, .term-reliability:hover, .term-other:hover {
+  transform: translateY(-1px);
+}
+
+/* 普通内容卡片增强 */
+.card {
+  background: var(--panel-alt) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3px solid var(--blue) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+.card:nth-child(even) { border-top-color: var(--teal) !important; }
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(14, 34, 56, 0.08);
+}
+
+/* 点阵图解容器（确保浅色内联填充 SVG 在深浅色模式下都锐利可读） */
+figure {
+  background-color: #f8fafd !important;
+  background-image: radial-gradient(rgba(13, 148, 136, 0.12) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  padding: 16px 16px 0 !important;
+  margin: 20px 0 !important;
+  box-shadow: 0 4px 16px rgba(14, 34, 56, 0.05) !important;
+}
+[data-theme="dark"] figure {
+  background-color: #eef3f9 !important;
+  border-color: #3a5270 !important;
+}
+[data-theme="dark"] figure svg text { fill: #152c3f !important; }
+[data-theme="dark"] figure svg .t-sm { fill: #4d6478 !important; }
+figcaption {
+  margin: 12px -16px 0 !important;
+  padding: 11px 18px !important;
+  background: var(--panel-alt) !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--muted) !important;
+  font-size: 0.85rem !important;
+}
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+th {
+  font-size: 0.84rem !important;
+  letter-spacing: 0.01em;
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
