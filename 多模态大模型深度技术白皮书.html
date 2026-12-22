@@ -63,15 +63,66 @@ table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left;font-size:.92rem}
 th{background:var(--panel-alt);font-weight:700}
 tr:last-child td{border-bottom:none}
-svg{display:block;width:100%;min-width:720px;height:auto;background:var(--panel)}
-svg text{font:13.5px system-ui,-apple-system,"PingFang SC",sans-serif;fill:var(--ink)}
+svg{display:block;width:100%;min-width:680px;height:auto;background:var(--panel)}
+svg text{font:13px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
 svg .t-bold{font-weight:700}
-svg .t-sm{font-size:12px;fill:var(--muted)}
-svg .box{fill:var(--blue-soft);stroke:#4e7cc7;stroke-width:1.5}
-svg .state{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
-svg .reject{fill:var(--amber-soft);stroke:#c2721a;stroke-width:1.5}
-svg .edge{fill:none;stroke:var(--blue);stroke-width:2}
-figcaption{font-size:.88rem;color:var(--muted);padding:10px 16px;background:var(--panel-alt);border-top:1px solid var(--line)}
+svg .t-sm{font-size:11.8px;fill:var(--muted)}
+svg .box,svg .node-b{fill:var(--blue-soft);stroke:#4e7cc7;stroke-width:1.5}
+svg .state,svg .node{fill:var(--teal-soft);stroke:#2f8f7d;stroke-width:1.5}
+svg .reject,svg .node-o{fill:var(--amber-soft);stroke:#c2721a;stroke-width:1.5}
+svg .label{font-weight:700;font-size:13px;fill:var(--ink)}
+svg .detail{font-size:11.8px;fill:var(--muted)}
+svg .edge,svg .arr{fill:none;stroke:var(--blue);stroke-width:2}
+svg .dash{stroke-dasharray:6 5}
+svg marker path{fill:var(--blue)}
+figcaption{font-size:.87rem;color:var(--muted);padding:10px 16px;background:var(--panel-alt);border-top:1px solid var(--line);line-height:1.58}
+caption{caption-side:top;text-align:left;font-weight:700;font-size:.93rem;color:var(--ink);padding:11px 14px;background:var(--panel-alt);border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.lede{margin:18px 0 8px;padding:14px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);color:var(--ink);font-size:.96rem;line-height:1.72;box-shadow:var(--shadow)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
+.toolbar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 12px;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .15s}
+.toolbar button:hover{border-color:var(--blue);color:var(--blue)}
+.source{font-size:.82rem;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.callout .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.callout.warn .eyebrow{color:var(--amber)}
+.callout p{margin:0;line-height:1.68}
+.formula{margin:16px 0;padding:14px 18px;border-radius:11px;background:var(--panel-alt);border:1px solid var(--line);border-left:4px solid var(--blue);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.65;overflow-x:auto}
+.formula small{display:block;margin-top:8px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:.83rem;font-weight:400;color:var(--muted);line-height:1.6}
+.timeline{position:relative;margin:18px 0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--blue),var(--teal),var(--amber))}
+.timeline>div{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:11px 15px;background:var(--panel-alt);border:1px solid var(--line);border-radius:11px;transition:border-color .15s}
+.timeline>div:hover{border-color:var(--blue)}
+.timeline>div::before{content:"";position:absolute;left:-20px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--panel);box-shadow:0 0 0 2px var(--blue-soft)}
+.timeline time{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.timeline p{margin:0;font-size:.91rem;line-height:1.65}
+.type-block{margin:16px 0;padding:16px 20px;background:var(--panel-alt);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 12px 12px 0}
+.type-block:nth-of-type(3n+2){border-left-color:var(--teal)}
+.type-block:nth-of-type(3n){border-left-color:var(--amber)}
+.type-block h3{margin:0 0 8px;color:var(--ink)}
+.type-block .io{margin:0 0 10px}
+.type-block .io code{display:inline-block;padding:4px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:var(--blue);font-weight:700;font-size:.9rem}
+.type-block p{margin:8px 0 0;font-size:.93rem;line-height:1.68}
+.stack-figure{padding:16px 18px 0;background:var(--panel)}
+.stack-figure h4{margin:0 0 12px;font-size:.95rem;color:var(--ink);font-weight:700}
+.stack-grid{display:grid;grid-template-columns:repeat(var(--tracks,2),minmax(0,1fr));gap:14px;padding-bottom:14px}
+.stack-grid>div{background:var(--panel-alt);border:1px solid var(--line);border-radius:11px;padding:13px 14px;display:flex;flex-direction:column}
+.stack-grid h4{margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--blue)}
+.stack-track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:14px}
+.stack-track li{position:relative;padding:9px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);border-left:3.5px solid var(--blue);box-shadow:0 1px 3px rgba(19,31,56,.04)}
+.stack-track li:first-child{border-left-color:var(--teal)}
+.stack-track li:last-child{border-left-color:var(--amber)}
+.stack-track li:not(:last-child)::after{content:"↑";position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--blue);line-height:1}
+.stack-track li b{display:block;font-size:.87rem;color:var(--ink);line-height:1.35}
+.stack-track li small{display:block;margin-top:3px;font-size:.79rem;color:var(--muted);line-height:1.45}
+.stack-figure figcaption{margin:0 -18px}
+.figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.figure-pair figure{margin:0}
+.figure-pair svg{min-width:0}
+@media(max-width:900px){
+  .stack-grid{grid-template-columns:1fr!important}
+  .figure-pair{grid-template-columns:1fr}
+  .timeline>div{grid-template-columns:1fr;gap:6px}
+}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--panel-alt);padding:1px 5px;border-radius:4px}
 pre{white-space:pre-wrap;overflow:auto;padding:14px 16px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font-size:.87rem}
 .calc-box{background:var(--panel-alt);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
@@ -91,6 +142,494 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 }
 @media print{.topbar,.sidebar,.progress-bar{display:none}.layout{grid-template-columns:1fr;max-width:none;padding:0}}
 </style>
+
+<style id="unified-polish-css">
+
+/* === 统一主题色板（对齐 芯片设计及产品化全生命周期技术文档.html） === */
+:root {
+  --bg: #f3f6fb !important;
+  --panel: #ffffff !important;
+  --panel-alt: #f0f4fa !important;
+  --ink: #122235 !important;
+  --muted: #52657a !important;
+  --navy: #0e2238 !important;
+  --navy-2: #163d61 !important;
+  --blue: #135bbb !important;
+  --blue-soft: #e7f0fc !important;
+  --teal: #0d9488 !important;
+  --teal-soft: #e6f7f1 !important;
+  --amber: #c26506 !important;
+  --amber-soft: #fff5e6 !important;
+  --red: #dc2626 !important;
+  --red-soft: #feecec !important;
+  --line: #d3dee9 !important;
+  --code-bg: #0f2136 !important;
+  --code-ink: #eaf2fb !important;
+  --shadow: 0 1px 3px rgba(14, 34, 56, 0.06), 0 6px 20px rgba(14, 34, 56, 0.05) !important;
+  --radius: 16px !important;
+}
+[data-theme="dark"] {
+  --bg: #0b121c !important;
+  --panel: #121d2c !important;
+  --panel-alt: #182638 !important;
+  --ink: #e6eef8 !important;
+  --muted: #96abc2 !important;
+  --navy: #070d16 !important;
+  --navy-2: #0f2540 !important;
+  --blue: #5aa3ff !important;
+  --blue-soft: #162b47 !important;
+  --teal: #2dd4bf !important;
+  --teal-soft: #0e2e24 !important;
+  --amber: #fbbf24 !important;
+  --amber-soft: #2e220d !important;
+  --red: #f87171 !important;
+  --red-soft: #331618 !important;
+  --line: #253850 !important;
+  --code-bg: #09111b !important;
+  --code-ink: #dce8f5 !important;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+}
+header.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(90,163,255,.18), transparent 48%),
+    radial-gradient(ellipse at 85% 85%, rgba(45,212,191,.14), transparent 50%),
+    linear-gradient(132deg, var(--navy) 0%, var(--navy-2) 62%, #1d4d77 100%) !important;
+}
+header.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+header.hero > * { position: relative; z-index: 1; }
+.topbar {
+  background: rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+[data-theme="dark"] .topbar { background: rgba(18,29,44,.9) !important; }
+
+
+/* === 统一阅读进度条 === */
+.progress-bar, #progress-bar {
+  height: 3px !important;
+  background: linear-gradient(90deg, var(--blue, #135bbb), var(--teal, #0d9488), #7c3aed) !important;
+  z-index: 9999 !important;
+}
+
+/* === 统一顶部栏按钮 === */
+.topbar-actions .btn, .topbar-actions button {
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  transition: all 0.15s ease !important;
+}
+.topbar-actions .btn:hover, .topbar-actions button:hover {
+  transform: translateY(-1px);
+}
+
+/* === 统一 KPI 指标卡 === */
+.u-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+.u-kpi-card {
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: 0 2px 10px rgba(14,34,56,.05);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.u-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue, #135bbb);
+}
+.u-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted, #52657a);
+  letter-spacing: 0.02em;
+}
+.u-kpi-val {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--blue, #135bbb);
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.u-kpi-desc {
+  font-size: 0.81rem;
+  color: var(--muted, #52657a);
+  line-height: 1.45;
+}
+.kpi-card {
+  border-radius: 14px !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue, #135bbb) !important;
+}
+.kpi-card .k-val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 侧栏自定义滚动条 + 章节实时检索 === */
+.sidebar::-webkit-scrollbar, aside::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb, aside::-webkit-scrollbar-thumb {
+  background: var(--line, #d3dee9);
+  border-radius: 999px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover, aside::-webkit-scrollbar-thumb:hover {
+  background: var(--muted, #52657a);
+}
+.u-toc-search-wrap {
+  position: relative;
+  margin: 8px 0 10px;
+}
+.u-toc-search {
+  width: 100%;
+  padding: 7px 28px 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #d3dee9);
+  background: var(--panel-alt, #f0f4fa);
+  color: var(--ink, #122235);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.u-toc-search:focus {
+  border-color: var(--blue, #135bbb);
+  box-shadow: 0 0 0 3px var(--blue-soft, #e7f0fc);
+}
+.u-toc-search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 10px/1 ui-monospace, monospace;
+  color: var(--muted, #52657a);
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 4px;
+  padding: 2px 5px;
+  pointer-events: none;
+}
+.u-toc-meta {
+  font-size: 0.74rem;
+  color: var(--muted, #52657a);
+  margin: -4px 0 8px 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* === 章节卡片与排版细节 === */
+section {
+  scroll-margin-top: 84px !important;
+  border-radius: 16px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+section h2 {
+  letter-spacing: -0.01em;
+}
+.table-wrap, .wrap {
+  border-radius: 12px !important;
+}
+tbody tr {
+  transition: background-color 0.12s ease;
+}
+tbody tr:hover td {
+  background: rgba(19, 91, 187, 0.045);
+}
+[data-theme="dark"] tbody tr:hover td {
+  background: rgba(90, 163, 255, 0.08);
+}
+td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 代码块一键复制 === */
+.u-pre-wrap {
+  position: relative;
+}
+.u-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(15, 33, 54, 0.85);
+  backdrop-filter: blur(6px);
+  color: #e6eef8;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: all 0.15s ease;
+}
+.u-copy-btn:hover { opacity: 1; border-color: #5aa3ff; color: #ffffff; }
+.u-copy-btn.copied { background: #059669; border-color: #34d399; color: #fff; opacity: 1; }
+
+/* === 图表 / SVG 放大查看提示与灯箱 === */
+.u-zoomable {
+  position: relative;
+  cursor: zoom-in !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.u-zoomable:hover {
+  border-color: var(--blue, #135bbb) !important;
+  box-shadow: 0 4px 18px rgba(19, 91, 187, 0.12);
+}
+.u-zoom-hint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue, #135bbb);
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.u-zoomable:hover .u-zoom-hint { opacity: 0.96; }
+
+.u-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(7, 13, 22, 0.86);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.u-lightbox.open { display: flex; }
+.u-lb-toolbar {
+  width: min(1400px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #e6eef8;
+  font-size: 13px;
+}
+.u-lb-btns { display: flex; gap: 8px; }
+.u-lb-btn {
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u-lb-btn:hover { background: rgba(255,255,255,.24); }
+.u-lb-stage {
+  width: min(1400px, 100%);
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  text-align: center;
+}
+.u-lb-stage svg {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 720px;
+  height: auto !important;
+  transform-origin: top left;
+}
+.u-lb-stage img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.u-lb-stage text { fill: #122235 !important; }
+.u-lb-stage .t-sm, .u-lb-stage .note { fill: #4a5c70 !important; }
+
+/* === 底部全栈知识库互联导航 === */
+.u-kb-footer {
+  margin-top: 32px;
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 12px rgba(14,34,56,.05);
+}
+.u-kb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line, #d3dee9);
+}
+.u-kb-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--blue, #135bbb);
+}
+.u-kb-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink, #122235);
+  margin-top: 2px;
+}
+.u-kb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-kb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink, #122235);
+  background: var(--panel-alt, #f0f4fa);
+  border: 1px solid var(--line, #d3dee9);
+  transition: all 0.15s ease;
+}
+.u-kb-pill:hover { border-color: var(--blue, #135bbb); color: var(--blue, #135bbb); text-decoration: none; }
+.u-kb-pill.primary {
+  background: var(--blue, #135bbb);
+  border-color: var(--blue, #135bbb);
+  color: #ffffff;
+}
+.u-kb-pill.primary:hover { opacity: 0.92; color: #fff; }
+.u-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.u-kb-col h4 {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted, #52657a);
+  letter-spacing: 0.04em;
+}
+.u-kb-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.u-kb-link {
+  display: block;
+  font-size: 12.5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink, #122235);
+  background: var(--panel-alt, #f0f4fa);
+  border: 1px solid transparent;
+  transition: all 0.14s ease;
+}
+.u-kb-link:hover {
+  border-color: var(--blue, #135bbb);
+  color: var(--blue, #135bbb);
+  background: var(--blue-soft, #e7f0fc);
+  text-decoration: none;
+}
+.u-kb-link.current {
+  background: var(--blue-soft, #e7f0fc);
+  color: var(--blue, #135bbb);
+  border-color: var(--blue, #135bbb);
+  font-weight: 700;
+}
+
+/* === 右下角悬浮快捷操作按钮组（FAB） === */
+.u-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.u-fab a, .u-fab button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(14, 34, 56, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f0f6fc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font: 600 12.5px/1 system-ui, -apple-system, "PingFang SC", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(7, 13, 22, 0.28);
+  transition: all 0.15s ease;
+}
+.u-fab a:hover, .u-fab button:hover {
+  border-color: #5aa3ff;
+  color: #7bb6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+#uTopBtn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+#uTopBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .u-fab { right: 12px; bottom: 12px; gap: 6px; }
+  .u-fab a, .u-fab button { padding: 7px 10px; font-size: 12px; }
+  .u-fab .u-hide-sm { display: none; }
+}
+@media print {
+  .u-fab, .u-lightbox, .u-toc-search-wrap, .u-toc-meta, .u-copy-btn, .u-zoom-hint, .u-kb-footer {
+    display: none !important;
+  }
+  header.hero, header.hero-new {
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  section {
+    box-shadow: none !important;
+    break-inside: avoid-page;
+  }
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -106,7 +645,18 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
   <aside class="sidebar" aria-label="文档目录">
     <h3>白皮书导航</h3>
     <ul class="toc-list" id="tocList">
-      <li><a href="#mm-sec-1">00 /先看时间线：典型模型如何走到多模态统一</a></li><li><a href="#mm-sec-2">阅读辅助 /首次缩写速查</a></li><li><a href="#mm-sec-3">任务地图 /六种输入→输出范式：区别不在“能读图”三个字</a></li><li><a href="#mm-sec-4">01 /范式跃迁：问题定义与技术演进</a></li><li><a href="#mm-sec-5">02 /核心数学：从注意力到条件生成</a></li><li><a href="#mm-sec-6">03 /核心架构：逐层拆解与张量路径</a></li><li><a href="#mm-sec-7">04 /完整训练调优：数据 → 对齐 → 指令 → 验收</a></li><li><a href="#mm-sec-8">05 /模型谱系：从机制到场景选型</a></li><li><a href="#mm-sec-9">06 /推理部署：token、显存、延迟与故障</a></li><li><a href="#mm-sec-10">07 /评测、安全与开放问题</a></li><li><a href="#mm-sec-11">08 /架构师落地路线：最小实验到灰度运行</a></li><li><a href="#mm-sec-12">论文与出处</a></li>
+      <li><a href="#mm-sec-1">00｜发展时间线与里程碑</a></li>
+      <li><a href="#mm-sec-2">速查｜核心缩写对照</a></li>
+      <li><a href="#mm-sec-3">地图｜六大输入输出范式</a></li>
+      <li><a href="#mm-sec-4">01｜范式跃迁与问题定义</a></li>
+      <li><a href="#mm-sec-5">02｜核心数学与掩码机制</a></li>
+      <li><a href="#mm-sec-6">03｜核心架构与张量路径</a></li>
+      <li><a href="#mm-sec-7">04｜完整训练与对齐调优</a></li>
+      <li><a href="#mm-sec-8">05｜模型谱系与场景选型</a></li>
+      <li><a href="#mm-sec-9">06｜推理部署与显存估算</a></li>
+      <li><a href="#mm-sec-10">07｜评测、安全与开放问题</a></li>
+      <li><a href="#mm-sec-11">08｜架构师落地路线</a></li>
+      <li><a href="#mm-sec-12">附录｜论文与官方出处</a></li>
     </ul>
   </aside>
 
@@ -133,7 +683,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
     <p class="lede">先看<strong>什么时候出现了哪些关键架构</strong>，再按输入与输出模态分类：只理解并回答、生成图文混排、生成视频，及其带图像/视频条件的扩展。它们共享“跨模态对齐”的问题，却未必共享编码器、训练目标和输出解码器。</p>
 <div class="toolbar"><button type="button" onclick="window.print()">打印 / 导出 PDF</button><span class="source">示意图为本文重绘；数值若未注明来源均为公式推算或实验设计示例。</span></div>
 <article>
-    <section id="mm-sec-1"><h2><span class="sec-num">01</span>00 /先看时间线：典型模型如何走到多模态统一</h2><p>以下按<strong>论文首次公开的年/月</strong>排列，而非当前 PDF 修订日期；“里程碑”是本文选取的代表性设计节点，不是按性能排序，也不意味着后者全面取代前者。视觉理解和视觉生成两条线先并行发展，2023–2024 年出现图文混排与统一 token 路线。<a href="#ref1">[1]</a><a href="#ref15">[15]</a></p>
+    <section id="mm-sec-1"><h2><span class="sec-num">00</span>先看时间线：典型模型如何走到多模态统一</h2><p>以下按<strong>论文首次公开的年/月</strong>排列，而非当前 PDF 修订日期；“里程碑”是本文选取的代表性设计节点，不是按性能排序，也不意味着后者全面取代前者。视觉理解和视觉生成两条线先并行发展，2023–2024 年出现图文混排与统一 token 路线。<a href="#ref1">[1]</a><a href="#ref15">[15]</a></p>
 <div class="timeline" aria-label="多模态模型发展时间线">
 <div><time>2020</time><p><a href="#milestone-table">ViT</a>（Vision Transformer，视觉 Transformer）：把图像切为 patch 序列，形成后续视觉编码器基座。</p></div>
 <div><time>2021</time><p><a href="#milestone-table">CLIP</a>（Contrastive Language–Image Pre-training，对比式图文预训练）：大规模图文对比学习；<a href="#milestone-table">LDM</a>（Latent Diffusion Model，潜空间扩散模型）：降低图像生成成本。</p></div>
@@ -161,13 +711,13 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 <tr><td>2024/09</td><td>Emu3 · 离散统一</td><td>图像/文本/视频编码为离散 token，以统一 next-token 目标学习理解与生成。<a href="#ref21">[21]</a></td><td>所有任务质量或成本相同</td></tr>
 <tr><td>2024/10</td><td>Janus · 双视觉路径</td><td>理解编码与生成编码分流，复用一个自回归主干以缓解表示冲突。<a href="#ref22">[22]</a></td><td>所有混排/视频任务开箱可用</td></tr>
 <tr><td>2025/09</td><td>OneVision-1.5 · 训练体系</td><td>RICE（Region-Aware Cluster Discrimination，区域感知聚类判别）-ViT、中间训练、样本打包与可选 RL（Reinforcement Learning，强化学习），优化开放可复现训练。<a href="#ref10">[10]</a></td><td>升级为视频生成模型</td></tr>
-</tbody></table></div><p class="source">时间按原始 arXiv 提交月份。ViT/CLIP/BLIP/BLIP-2/LLaVA 等采用用户本地论文；LDM/Emu/VideoPoet/Chameleon/CogVideoX/Emu3/Janus 采用新增原始论文链接。左右路线并行，不是单一路径的线性“代际替换”。</p></section><section id="mm-sec-2"><h2><span class="sec-num">02</span>阅读辅助 /首次缩写速查</h2><p>模型名已在时间线首次出现处写出可确认的英文全称；以下缩写从本节起首次使用时直接给出全称。专有名称（如 Qwen、Emu）不是强行拆词的学术缩写。后文保留简写以免每个公式重复展开。</p>
+</tbody></table></div><p class="source">时间按原始 arXiv 提交月份。ViT/CLIP/BLIP/BLIP-2/LLaVA 等采用用户本地论文；LDM/Emu/VideoPoet/Chameleon/CogVideoX/Emu3/Janus 采用新增原始论文链接。左右路线并行，不是单一路径的线性“代际替换”。</p></section><section id="mm-sec-2"><h2><span class="sec-num">速查</span>阅读辅助：首次缩写对照</h2><p>模型名已在时间线首次出现处写出可确认的英文全称；以下缩写从本节起首次使用时直接给出全称。专有名称（如 Qwen、Emu）不是强行拆词的学术缩写。后文保留简写以免每个公式重复展开。</p>
 <div class="table-wrap"><table><thead><tr><th>类别</th><th>英文全称与文中含义</th></tr></thead><tbody>
 <tr><td>模型与任务</td><td><strong>LLM</strong> = Large Language Model（大语言模型）；<strong>MLLM</strong> = Multimodal Large Language Model（多模态大语言模型）；<strong>VLM</strong> = Vision-Language Model（视觉语言模型）；<strong>MoE</strong> = Mixture of Experts（混合专家）；<strong>SigLIP</strong> = Sigmoid Loss for Language Image Pre-Training（以 Sigmoid 损失预训练图文表征）；<strong>OCR</strong> = Optical Character Recognition（光学字符识别）；<strong>VQA</strong> = Visual Question Answering（视觉问答）；<strong>CLS</strong> = Classification token（分类词元）。</td></tr>
 <tr><td>算子与注意力</td><td><strong>Q/K/V</strong> = Query / Key / Value（查询/键/值）；<strong>MHA</strong> = Multi-Head Attention（多头注意力）；<strong>GQA</strong> = Grouped-Query Attention（分组查询注意力）；<strong>MQA</strong> = Multi-Query Attention（多查询共享键值注意力）；<strong>SDPA</strong> = Scaled Dot-Product Attention（缩放点积注意力）；<strong>KV</strong> = Key–Value（键值，常指注意力缓存）；<strong>MLP</strong> = Multi-Layer Perceptron（多层感知机）；<strong>FFN</strong> = Feed-Forward Network（前馈网络）；<strong>RMSNorm</strong> = Root Mean Square Normalization（均方根归一化）；<strong>GELU</strong> = Gaussian Error Linear Unit（高斯误差线性单元）；<strong>SwiGLU</strong> = Swish-Gated Linear Unit（门控激活）；<strong>DiT</strong> = Diffusion Transformer（扩散 Transformer）；<strong>AR</strong> = Autoregressive（自回归）。</td></tr>
 <tr><td>训练目标</td><td><strong>CE</strong> = Cross-Entropy（交叉熵）；<strong>SFT</strong> = Supervised Fine-Tuning（监督微调）；<strong>ITC</strong> = Image-Text Contrastive（图文对比）；<strong>ITM</strong> = Image-Text Matching（图文匹配）；<strong>ITG</strong> = Image-Grounded Text Generation（图像条件文本生成）；<strong>LoRA</strong> = Low-Rank Adaptation（低秩适配）；<strong>ZeRO</strong> = Zero Redundancy Optimizer（零冗余优化器）；<strong>FSDP</strong> = Fully Sharded Data Parallel（全分片数据并行）；<strong>DPO</strong> = Direct Preference Optimization（直接偏好优化）；<strong>GRPO</strong> = Group Relative Policy Optimization（组相对策略优化）。</td></tr>
 <tr><td>硬件与验收</td><td><strong>CPU</strong> = Central Processing Unit（中央处理器）；<strong>GPU</strong> = Graphics Processing Unit（图形处理器）；<strong>API</strong> = Application Programming Interface（应用程序接口）；<strong>FLOPs</strong> = Floating-Point Operations（浮点运算次数）；<strong>TTFT</strong> = Time to First Token（首词元时延）；<strong>E2E</strong> = End-to-End（端到端）；<strong>OOM</strong> = Out of Memory（内存不足）；<strong>IoU</strong> = Intersection over Union（交并比）；<strong>F1</strong> = F1 score（精确率与召回率的调和平均）；<strong>p50 / p95 / p99</strong> = 第 50 / 95 / 99 百分位（尾延迟或尾输入规模）。</td></tr>
-</tbody></table></div><p class="source">缩写有上下文：图文对比训练中的 KV 指 Key/Value 张量，部署章节中的 KV cache 则是逐层缓存它们；“LLM 有一条注意力路”不是架构定义，见后文对照。</p></section><section id="mm-sec-3"><span id="taxonomy"></span><h2><span class="sec-num">03</span>任务地图 /六种输入→输出范式：区别不在“能读图”三个字</h2>
+</tbody></table></div><p class="source">缩写有上下文：图文对比训练中的 KV 指 Key/Value 张量，部署章节中的 KV cache 则是逐层缓存它们；“LLM 有一条注意力路”不是架构定义，见后文对照。</p></section><section id="mm-sec-3"><span id="taxonomy"></span><h2><span class="sec-num">地图</span>六种输入→输出范式：区别不在“能读图”三个字</h2>
 <figure tabindex="0" aria-label="多模态六种输入输出范式全景图">
   <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 260">
     <text class="t-bold" x="480" y="26" text-anchor="middle">多模态六大输入 → 输出任务范式架构差异图</text>
@@ -194,7 +744,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
     <rect class="state" x="335" y="154" width="290" height="92" rx="10"/>
     <text class="t-bold" x="480" y="178" text-anchor="middle">5. 原生全模态 (Omni: 音/视/文实时)</text>
     <text class="t-sm" x="480" y="200" text-anchor="middle">流式音频 Codec + 双工全向语音合成</text>
-    <text class="t-sm" x="480" y="222" text-anchor="middle">难点：端到端 <300ms 延迟与随时打断</text>
+    <text class="t-sm" x="480" y="222" text-anchor="middle">难点：端到端 &lt;300ms 延迟与随时打断</text>
 
     <rect class="box" x="646" y="154" width="290" height="92" rx="10"/>
     <text class="t-bold" x="791" y="178" text-anchor="middle">6. 具身 VLA (Obs+Cmd → Action)</text>
@@ -249,7 +799,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 <div><h4>路线 B｜可生成视觉：Janus / Emu3</h4><ol class="stack-track"><li><b>文本 / 图像 / 视频条件</b><small>理解与生成的视觉路径可不同</small></li><li><b>视觉 tokenizer / 语义编码器</b><small>把输入转为特征或离散码</small></li><li><b>统一自回归主干</b><small>依据模态与任务预测目标 token</small></li><li><b>文字头 / 视觉解码器</b><small>还原像素必须有可重建的视觉路径</small></li></ol></div>
 <div><h4>路线 C｜组合生成：LLM + 生成器</h4><ol class="stack-track"><li><b>提示 / 原图 / 原视频</b><small>版权、范围与保真条件检查</small></li><li><b>LLM 理解、拆分镜头与布局</b><small>形成文本提示及区域 / 时间约束</small></li><li><b>图像或视频条件生成器</b><small>扩散 / flow 预测视觉潜变量</small></li><li><b>解码、核验并组织图文</b><small>防止旁白与画面不符</small></li></ol></div></div>
 <figcaption>图 0b｜<strong>每列由底向上读</strong>：输入 → 编码 → 融合或生成 → 输出。路线 B 的“可生成”只表明具备视觉输出路径，不能推断 Janus/Emu3 的所有视频与混排任务都已同等验证；路线 C 是工程组合，不是单篇论文宣称的统一模型。<a href="#ref12">[12]</a><a href="#ref21">[21]</a><a href="#ref22">[22]</a></figcaption></figure>
-<h3 id="taxonomy-principles">选择架构前要问的四个问题</h3><ol><li><strong>输出要求：</strong>新图片/视频是否必须生成？若是，仅有视觉 encoder + LLM 不够，必须有图像/视频 tokenizer + decoder 或扩散/flow 解码路径。</li><li><strong>保真约束：</strong>要不要保持输入人物、构图、文档字段、动作轨迹？有约束的编辑不同于无条件重画。</li><li><strong>时间与长度：</strong>视频的帧数、帧率、持续时间是否固定？理解侧主要消耗输入 token，生成侧还要付出时空潜变量建模和多步采样。</li><li><strong>输出耦合：</strong>文字、图片/视频是否必须在一次端到端解码中彼此引用？若否，分工明确的组合式流水线往往更易校验、缓存和回滚。</li></ol></section><section id="mm-sec-4"><h2><span class="sec-num">04</span>01 /范式跃迁：问题定义与技术演进</h2><p>给定图像 <code>I</code>、文本指令 <code>x</code>，理解型多模态模型学习条件分布 <code>p(y | I, x)</code>：视觉编码器把像素变成特征，连接器决定多少、以什么形式进入 LLM，LLM 以自回归方式输出文本。<strong>共享嵌入空间不等于完整的视觉理解</strong>：图文检索只需辨别整体语义，OCR、定位、图表问答还要求局部细节、几何位置和证据链。综述将架构、训练数据、评测与幻觉列为不同层面的问题。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
+<h3 id="taxonomy-principles">选择架构前要问的四个问题</h3><ol><li><strong>输出要求：</strong>新图片/视频是否必须生成？若是，仅有视觉 encoder + LLM 不够，必须有图像/视频 tokenizer + decoder 或扩散/flow 解码路径。</li><li><strong>保真约束：</strong>要不要保持输入人物、构图、文档字段、动作轨迹？有约束的编辑不同于无条件重画。</li><li><strong>时间与长度：</strong>视频的帧数、帧率、持续时间是否固定？理解侧主要消耗输入 token，生成侧还要付出时空潜变量建模和多步采样。</li><li><strong>输出耦合：</strong>文字、图片/视频是否必须在一次端到端解码中彼此引用？若否，分工明确的组合式流水线往往更易校验、缓存和回滚。</li></ol></section><section id="mm-sec-4"><h2><span class="sec-num">01</span>范式跃迁：问题定义与技术演进</h2><p>给定图像 <code>I</code>、文本指令 <code>x</code>，理解型多模态模型学习条件分布 <code>p(y | I, x)</code>：视觉编码器把像素变成特征，连接器决定多少、以什么形式进入 LLM，LLM 以自回归方式输出文本。<strong>共享嵌入空间不等于完整的视觉理解</strong>：图文检索只需辨别整体语义，OCR、定位、图表问答还要求局部细节、几何位置和证据链。综述将架构、训练数据、评测与幻觉列为不同层面的问题。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
 <h3 id="llm-vs-mllm">1.1 纯文本 LLM 与视觉语言模型：不是“一路对多路注意力”</h3><p><strong>注意力头的数量不等于输入模态的数量。</strong>纯文本 LLM 也有<strong>多层、多头</strong>因果自注意力：每个头各算一组 Q/K/V，头在同一层并行，再经输出投影汇合。Qwen2-VL 则在这个语言解码器前<strong>增加一套视觉编码器</strong>：视觉 patch 在 ViT 内通过多头自注意力交互；随后相邻 patch 合并并投影到语言维度；语言解码器对“文本嵌入 + 视觉嵌入”的同一序列做因果自注意力。视觉编码先于语言 prefill，而不是图像、文本各自有一个独立 LLM 同时给下一词投票。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p>
 <div class="table-wrap"><table><caption>相同注意力公式，不同输入契约与位置语义</caption><thead><tr><th>层面</th><th>纯文本 Qwen2 LLM</th><th>Qwen2-VL</th></tr></thead><tbody><tr><td>输入</td><td>离散文本 token → lookup 嵌入</td><td>文本 lookup；图像/视频需解码、patch 化、ViT 和 merger 后成为连续视觉嵌入</td></tr><tr><td>注意力</td><td>多头因果自注意力 + 前馈层，层层堆叠</td><td>视觉 ViT 内 patch 自注意力；语言侧仍是多头因果自注意力，不是“图像与文字各跑一个答案解码器”</td></tr><tr><td>位置</td><td>文本一维 RoPE（Rotary Position Embedding）</td><td>视觉 ViT 用二维 RoPE；语言侧 M-RoPE 表示时间/高/宽，文本三轴相同</td></tr><tr><td>代价与输出</td><td>由文本长度、并发与输出长度驱动；预测文本词表</td><td>增加视觉预处理、视觉编码、变长视觉 token 与 LLM prefill；仍只预测文本词表</td></tr></tbody></table></div>
 <p>只有某些<strong>其他设计</strong>会额外引入跨注意力：如 BLIP-2 的 Q-Former 用可学习 query 读取视觉特征；早期 Qwen-VL 也有位置感知 adapter。不要把“多模态必然多路 cross-attention”概括到 Qwen2-VL；“多头”（一层算子内部并行）和“多模态”（数据类型及其编码、融合）是正交概念。<a href="#ref6">[6]</a><a href="#ref11">[11]</a><a href="#ref23">[23]</a></p>
@@ -259,14 +809,96 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 <li><b>模态连接｜Q-Former / MLP / PatchMerger</b><small>将视觉特征压缩或映射到语言隐藏维度；三者是可选设计，并不串行。</small></li>
 <li><b>语言推理｜插入视觉位置 → 因果 decoder</b><small>视觉与文字共同构成已知前缀；各层用多头注意力与 FFN 更新隐藏状态。</small></li>
 <li><b>输出头｜词表 logits → 文字答案</b><small>结果需要可见证据验证；不具备独立的像素输出能力。</small></li>
-</ol><figcaption>图 1｜从底向上读，解释本章的<strong>图文→文</strong>路线。要生成新图或视频，必须切换到<a href="#taxonomy">任务地图</a>中的可重建视觉路径；单张图像不会只占一个 LLM token。<a href="#ref1">[1]</a><a href="#ref6">[6]</a><a href="#ref12">[12]</a></figcaption></figure></section><section id="mm-sec-5"><h2><span class="sec-num">05</span>02 /核心数学：从注意力到条件生成</h2><h3 id="chap2-1">2.1 注意力的“看见范围”由掩码决定</h3><p>在每个头内，查询 <code>Q</code> 与键 <code>K</code> 做点积，按 <code>√dₖ</code> 缩放，再由掩码 <code>M</code> 决定允许读取的位置，最后对值 <code>V</code> 求加权和。ViT 通常允许同一图像 patch 互相读取；语言 decoder 只能读取当前位置及之前的多模态前缀。两者数学算子相同，<strong>训练目标与可见性不同</strong>。某些模型采用窗口、稀疏或线性注意力，不应把一次全局 <code>n×n</code> 矩阵当作所有实现的固定成本。<a href="#ref4">[4]</a><a href="#ref12">[12]</a></p>
+</ol><figcaption>图 1｜从底向上读，解释本章的<strong>图文→文</strong>路线。要生成新图或视频，必须切换到<a href="#taxonomy">任务地图</a>中的可重建视觉路径；单张图像不会只占一个 LLM token。<a href="#ref1">[1]</a><a href="#ref6">[6]</a><a href="#ref12">[12]</a></figcaption></figure></section><section id="mm-sec-5"><h2><span class="sec-num">02</span>核心数学：从注意力到条件生成</h2>
+<figure tabindex="0" aria-label="视觉双向注意力掩码与语言因果掩码对比图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 920 250">
+    <text class="t-bold" x="460" y="26" text-anchor="middle">注意力“看见范围”对比：ViT 双向全连接 vs 多模态 LLM 因果前缀掩码</text>
+    <!-- Left: ViT Bidirectional 4x4 -->
+    <g transform="translate(80,50)">
+      <text class="label" x="108" y="14" text-anchor="middle">ViT 视觉编码器（双向可见）</text>
+      <text class="detail" x="-8" y="46" text-anchor="end">P1</text><text class="detail" x="-8" y="78" text-anchor="end">P2</text><text class="detail" x="-8" y="110" text-anchor="end">P3</text><text class="detail" x="-8" y="142" text-anchor="end">P4</text>
+      <g fill="var(--teal-soft)" stroke="#2f8f7d" stroke-width="1.2">
+        <rect x="4" y="26" width="48" height="28" rx="4"/><rect x="56" y="26" width="48" height="28" rx="4"/><rect x="108" y="26" width="48" height="28" rx="4"/><rect x="160" y="26" width="48" height="28" rx="4"/>
+        <rect x="4" y="58" width="48" height="28" rx="4"/><rect x="56" y="58" width="48" height="28" rx="4"/><rect x="108" y="58" width="48" height="28" rx="4"/><rect x="160" y="58" width="48" height="28" rx="4"/>
+        <rect x="4" y="90" width="48" height="28" rx="4"/><rect x="56" y="90" width="48" height="28" rx="4"/><rect x="108" y="90" width="48" height="28" rx="4"/><rect x="160" y="90" width="48" height="28" rx="4"/>
+        <rect x="4" y="122" width="48" height="28" rx="4"/><rect x="56" y="122" width="48" height="28" rx="4"/><rect x="108" y="122" width="48" height="28" rx="4"/><rect x="160" y="122" width="48" height="28" rx="4"/>
+      </g>
+      <text class="detail" x="106" y="172" text-anchor="middle">同图/同帧 patch 相互注意</text>
+    </g>
+    <!-- Right: Causal Prefix 6x6 -->
+    <g transform="translate(470,50)">
+      <text class="label" x="150" y="14" text-anchor="middle">LLM 解码器（因果下三角掩码）</text>
+      <text class="detail" x="-8" y="42" text-anchor="end">V1</text><text class="detail" x="-8" y="64" text-anchor="end">V2</text><text class="detail" x="-8" y="86" text-anchor="end">Q1</text><text class="detail" x="-8" y="108" text-anchor="end">Q2</text><text class="detail" x="-8" y="130" text-anchor="end">A1</text><text class="detail" x="-8" y="152" text-anchor="end">A2</text>
+      <g stroke-width="1">
+        <!-- Row 1 (V1) -->
+        <rect x="4" y="26" width="46" height="19" rx="3" fill="var(--teal-soft)" stroke="#2f8f7d"/>
+        <rect x="54" y="26" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="104" y="26" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="154" y="26" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="204" y="26" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="254" y="26" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <!-- Row 2 (V2) -->
+        <rect x="4" y="48" width="46" height="19" rx="3" fill="var(--teal-soft)" stroke="#2f8f7d"/><rect x="54" y="48" width="46" height="19" rx="3" fill="var(--teal-soft)" stroke="#2f8f7d"/>
+        <rect x="104" y="48" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="154" y="48" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="204" y="48" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="254" y="48" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <!-- Row 3 (Q1) -->
+        <rect x="4" y="70" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/><rect x="54" y="70" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/><rect x="104" y="70" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/>
+        <rect x="154" y="70" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="204" y="70" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="254" y="70" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <!-- Row 4 (Q2) -->
+        <rect x="4" y="92" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/><rect x="54" y="92" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/><rect x="104" y="92" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/><rect x="154" y="92" width="46" height="19" rx="3" fill="var(--blue-soft)" stroke="#4e7cc7"/>
+        <rect x="204" y="92" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <rect x="254" y="92" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <!-- Row 5 (A1) -->
+        <rect x="4" y="114" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="54" y="114" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="104" y="114" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="154" y="114" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="204" y="114" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/>
+        <rect x="254" y="114" width="46" height="19" rx="3" fill="var(--panel-alt)" stroke="var(--line)" opacity=".45"/>
+        <!-- Row 6 (A2) -->
+        <rect x="4" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="54" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="104" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="154" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="204" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/><rect x="254" y="136" width="46" height="19" rx="3" fill="var(--amber-soft)" stroke="#c2721a"/>
+      </g>
+      <text class="detail" x="150" y="172" text-anchor="middle">灰格为 −∞ 屏蔽；答案 A 读取全部视觉 V + 问题 Q</text>
+    </g>
+  </svg>
+  <figcaption>图 M4｜数学上都是同一个 <code>softmax(QKᵀ/√dₖ + M)V</code>，差异在于掩码矩阵 <code>M</code>：ViT 内部允许全图 patch 互看以聚合局部上下文；语言侧通过下三角掩码确保预测只依赖已知前缀（视觉 V 与历史文字 Q/A）。</figcaption>
+</figure><h3 id="chap2-1">2.1 注意力的“看见范围”由掩码决定</h3><p>在每个头内，查询 <code>Q</code> 与键 <code>K</code> 做点积，按 <code>√dₖ</code> 缩放，再由掩码 <code>M</code> 决定允许读取的位置，最后对值 <code>V</code> 求加权和。ViT 通常允许同一图像 patch 互相读取；语言 decoder 只能读取当前位置及之前的多模态前缀。两者数学算子相同，<strong>训练目标与可见性不同</strong>。某些模型采用窗口、稀疏或线性注意力，不应把一次全局 <code>n×n</code> 矩阵当作所有实现的固定成本。<a href="#ref4">[4]</a><a href="#ref12">[12]</a></p>
 <div class="formula">Attention(Q,K,V) = softmax(QK<sup>⊤</sup>/√d<sub>k</sub> + M)V；N<sub>patch</sub> ≈ (H/p)×(W/p)<small>计算示例：224²、p=14 → 256 patch；448² → 1024 patch。标准密集注意力的两两比较增加 16 倍，但端到端延迟不能据此直接乘 16；FlashAttention 改善实际显存占用，不改变密集注意力比较量的阶。</small></div>
 <h3 id="chap2-2">2.2 三种损失各回答一个问题</h3><div class="table-wrap"><table><thead><tr><th>目标</th><th>监督信号</th><th>适用与边界</th></tr></thead><tbody><tr><td>CLIP 图文对比</td><td>一批图文的配对索引；双向交叉熵</td><td>学习全局相似性，适合检索/零样本分类；不直接训练长答案或局部 OCR。<a href="#ref3">[3]</a></td></tr><tr><td>图像条件 SFT</td><td>只在助手答案位置算 next-token 交叉熵</td><td>学习“看图后如何回答”，必须核对图像占位符、label mask 和反事实视觉依赖。<a href="#ref8">[8]</a></td></tr><tr><td>视觉生成</td><td>离散图像/视频码的 next-token CE，或连续潜变量的条件去噪/flow</td><td>还要有可重建 tokenizer/VAE 与视觉解码器；文字答案损失不会生成像素。<a href="#ref16">[16]</a><a href="#ref21">[21]</a></td></tr></tbody></table></div>
 <div class="formula">L<sub>ITC</sub> = ½[CE(S,diag)+CE(S<sup>⊤</sup>,diag)]；L<sub>SFT</sub> = −Σ<sub>t∈答案</sub>log p(y<sub>t</sub>|I,x,y<sub>&lt;t</sub>)<small>对比相似度 S 来自图文双塔；SFT 的图片 I 实际经 processor/视觉编码/连接器成为连续向量。ITC 的“同批其他样本”可能有假负例，不能把增大 batch 当作必然精度收益。</small></div>
 <h3 id="chap2-3">2.3 一个视觉 token 不是一个像素，也不是一个文字 ID</h3><p>连接器输出的视觉向量与文本 embedding 具有同一隐藏维度，但视觉向量不必有对应的词表 ID；处理器会按图片网格展开图像占位位置。语言层将其与文字一起视作<strong>已知前缀</strong>，因果注意力可从后续问句/输出位置读取此前的视觉 K/V。若占位位置数与视觉特征数不一致，Qwen2-VL 的参考实现直接报错，而非自动对齐。<a href="#ref23">[23]</a></p>
 <h3 id="chap2-4">2.4 图像/视频输出需要不同的解码目标</h3><p>离散路线先训练可重建的视觉 tokenizer，把图像/视频变成码本索引，再对混排 token 做自回归预测并解码；扩散路线先用 VAE 压缩目标，随机加噪并训练条件网络预测噪声/速度等，推理时经多步迭代再解码。Janus 分开理解与生成视觉路径，原因正是“读懂语义”与“还原像素细节”的训练诉求不同。<a href="#ref16">[16]</a><a href="#ref22">[22]</a></p>
 <div class="formula">z<sub>t</sub>=√ᾱ<sub>t</sub>z₀+√(1−ᾱ<sub>t</sub>)ε；L<sub>ε</sub>=E‖ε−ε<sub>θ</sub>(z<sub>t</sub>,t,c)‖²<small>仅展示一种噪声预测目标；CogVideoX 等具体实现需核对参数化。c 可含文本、原图 latent、mask 和参考帧。视频生成的 3D 潜变量、步数与帧数开销不能用理解型 LLM 的 KV 公式代替。</small></div>
-<h3 id="chap2-5">2.5 实用算力直觉</h3><p>理解型的总预算包括媒体解码、视觉编码、合并后的视觉 token 与 LLM prefill/decode；视频理解还乘以帧数/采帧策略。若从 224² 切换到 448²，视觉 patch 变 4 倍，2×2 合并后进入 LLM 的视觉位置也变 4 倍；但延迟受内核、批量、文本长度等共同影响，必须实测。长视频生成另需时空潜变量、VAE 解码和生成步数。<a href="#ref12">[12]</a><a href="#ref20">[20]</a></p></section><section id="mm-sec-6"><h2><span class="sec-num">06</span>03 /核心架构：逐层拆解与张量路径</h2>
+<h3 id="chap2-5">2.5 实用算力直觉</h3><p>理解型的总预算包括媒体解码、视觉编码、合并后的视觉 token 与 LLM prefill/decode；视频理解还乘以帧数/采帧策略。若从 224² 切换到 448²，视觉 patch 变 4 倍，2×2 合并后进入 LLM 的视觉位置也变 4 倍；但延迟受内核、批量、文本长度等共同影响，必须实测。长视频生成另需时空潜变量、VAE 解码和生成步数。<a href="#ref12">[12]</a><a href="#ref20">[20]</a></p></section><section id="mm-sec-6"><h2><span class="sec-num">03</span>核心架构：逐层拆解与张量路径</h2>
+<figure tabindex="0" aria-label="1D-RoPE、2D-RoPE 与 M-RoPE 位置编码对比图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 920 198">
+    <text class="t-bold" x="460" y="26" text-anchor="middle">位置编码演进：1D-RoPE（纯文本）→ 2D-RoPE（图像）→ M-RoPE（文本 / 图像 / 视频统一）</text>
+    <rect class="box" x="24" y="48" width="272" height="114" rx="10"/>
+    <text class="label" x="160" y="72" text-anchor="middle">1D-RoPE · 纯文本 LLM</text>
+    <rect x="52" y="92" width="216" height="28" rx="6" fill="var(--panel)" stroke="var(--blue)"/>
+    <text class="detail" x="160" y="111" text-anchor="middle">pos = [0, 1, 2, 3, ...]</text>
+    <text class="detail" x="160" y="144" text-anchor="middle">仅编码一维序列顺序</text>
+
+    <rect class="state" x="324" y="48" width="272" height="114" rx="10"/>
+    <text class="label" x="460" y="72" text-anchor="middle">2D-RoPE · 视觉 ViT</text>
+    <rect x="352" y="92" width="102" height="28" rx="6" fill="var(--panel)" stroke="#2f8f7d"/>
+    <text class="detail" x="403" y="111" text-anchor="middle">H 行坐标</text>
+    <rect x="466" y="92" width="102" height="28" rx="6" fill="var(--panel)" stroke="#2f8f7d"/>
+    <text class="detail" x="517" y="111" text-anchor="middle">W 列坐标</text>
+    <text class="detail" x="460" y="144" text-anchor="middle">保留上下左右空间邻接几何</text>
+
+    <rect class="reject" x="624" y="48" width="272" height="114" rx="10"/>
+    <text class="label" x="760" y="72" text-anchor="middle">M-RoPE · 多模态语言侧</text>
+    <rect x="646" y="92" width="70" height="28" rx="6" fill="var(--panel)" stroke="#c2721a"/>
+    <text class="detail" x="681" y="111" text-anchor="middle">T 时间</text>
+    <rect x="725" y="92" width="70" height="28" rx="6" fill="var(--panel)" stroke="#c2721a"/>
+    <text class="detail" x="760" y="111" text-anchor="middle">H 高度</text>
+    <rect x="804" y="92" width="70" height="28" rx="6" fill="var(--panel)" stroke="#c2721a"/>
+    <text class="detail" x="839" y="111" text-anchor="middle">W 宽度</text>
+    <text class="detail" x="760" y="144" text-anchor="middle">文本退化为 (t,t,t)；视频三轴齐用</text>
+  </svg>
+  <figcaption>图 M5｜M-RoPE 将旋转位置编码的频率维度拆为 <code>(T, H, W)</code> 三轴：纯文本三轴相同退化为 1D-RoPE，单图 <code>T</code> 固定而 <code>H/W</code> 变化，视频同时表达帧序与空间位置。</figcaption>
+</figure>
 <figure tabindex="0" aria-label="动态高分辨率 AnyRes 与视觉 Token 压缩张量流图">
   <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 210">
     <defs><marker id="mmArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
@@ -356,7 +988,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 </tbody></table></div>
 <p><strong>再看变长：</strong>同样的单图若有效尺寸变成 <code>448×448</code>，视觉 patch 为 <code>32×32=1024</code>，合并后 <code>256</code> 个视觉嵌入（另有视觉边界 token）；这解释了分辨率上升为何主要冲击视觉编码、语言 prefill 与 KV，而不是每一步 decode 都重算 ViT。该数字是由 patch/merge 参数推算的整齐尺寸示例；实际尺寸、图片张数、视频时间采样和模型版本须以 <code>image_grid_thw</code> 与模板展开结果验证。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p>
 <div class="callout"><span class="eyebrow">视频版本多一步时间索引</span><p>视频样本变为 <code>grid_thw=(T,H/14,W/14)</code>；PatchEmbed 的时间核覆盖 2 帧，视觉注意力按实现的 <code>cu_seqlens</code> 在时间 patch 对应的视觉片段内计算；语言侧 M-RoPE 为视觉嵌入提供时间、高、宽三组位置索引。<strong>不要假定视觉 ViT 对整段视频跨所有帧做一张全局注意力矩阵</strong>，也不要把“跨帧信息”误解为新建一个文本解码器。输入采样的时间戳和帧率仍是 processor/服务层契约。<a href="#ref12">[12]</a><a href="#ref23">[23]</a></p></div>
-<div class="callout"><span class="eyebrow">架构评审的四个问题</span><p>① 输入如何编码、输出由什么解码？② 文本/视觉/视频分别用什么训练目标？③ 原图/原视频哪些区域与时刻必须保真？④ 最差输入输出长度下，视觉 token 或时空潜变量预算是多少？把这四项连起来，才谈得上模型、数据与服务的共同选型。</p></div></section><section id="mm-sec-7"><h2><span class="sec-num">07</span>04 /完整训练调优：数据 → 对齐 → 指令 → 验收</h2>
+<div class="callout"><span class="eyebrow">架构评审的四个问题</span><p>① 输入如何编码、输出由什么解码？② 文本/视觉/视频分别用什么训练目标？③ 原图/原视频哪些区域与时刻必须保真？④ 最差输入输出长度下，视觉 token 或时空潜变量预算是多少？把这四项连起来，才谈得上模型、数据与服务的共同选型。</p></div></section><section id="mm-sec-7"><h2><span class="sec-num">04</span>完整训练调优：数据 → 对齐 → 指令 → 验收</h2>
 <figure tabindex="0" aria-label="多模态四阶段训练与幻觉抑制流水线图">
   <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 960 200">
     <defs><marker id="trArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#135bbb"/></marker></defs>
@@ -404,7 +1036,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 <h4>按模型拆解：训练阶段相似，更新范围不同</h4><p>BLIP-2 的<strong>第一阶段</strong>在冻结视觉骨干上训练 Q-Former 的图文对比/匹配/条件文本目标，<strong>第二阶段</strong>让 query 输出适配冻结 LLM；LLaVA 的两阶段是简单连接器对齐和视觉指令调优；Qwen2-VL 论文的三阶段依次侧重 ViT 视觉预训练、解冻全参数的多任务学习、冻结 ViT 的指令微调。OneVision-1.5 的 Stage-1.5 使用全参数中训，不可被误写为“始终冻结主干”。若目标是票据 OCR，先判断数据与分辨率能否覆盖小字，再决定是否解冻视觉层。<a href="#ref6">[6]</a><a href="#ref8">[8]</a><a href="#ref10">[10]</a><a href="#ref12">[12]</a></p>
 <div class="formula">有效 batch = 单设备样本数 × 数据并行副本数 × 梯度累积；损失只在被监督的答案 token 位置计算<small>多图与长视频的计算成本不能只看样本数：同时记录各任务的视觉 token、答案 token、每步显存峰值与梯度范数。packing 时需验证跨样本 attention 隔离和每样本位置/媒体索引。</small></div>
 <div class="callout"><span class="eyebrow">一个训练调试闭环</span><p>用同一张图做原图、遮挡关键区域、随机换图三种输入：若答案都相同，优先检查视觉路径/模板；若细字错而裁切放大后正确，优先改预处理和像素预算；若图文正确却文字能力退化，检查解冻范围、数据配比和学习率，而不是直接增加 RL。每阶段保存权重、processor、tokenizer、数据版本、采样策略和随机状态，断点续训时核对学习率及样本顺序。</p></div>
-<h3 id="chap4-5">4.5 生成图像或视频：另建可重建输出路径</h3><p>图文→图文不能只微调 Qwen2-VL 的文字头。统一离散路线需可重建视觉 tokenizer、视觉码监督与图像解码器；扩散/flow 路线需目标图/视频的潜变量、条件和去噪目标。训练还要针对未编辑区域、身份、文字、视频时间一致性设置回归集；是否把文字解释放在同一次解码，取决于实际模型与产品编排。<a href="#ref16">[16]</a><a href="#ref20">[20]</a><a href="#ref22">[22]</a></p></section><section id="mm-sec-8"><h2><span class="sec-num">08</span>05 /模型谱系：从机制到场景选型</h2><p>时间线已给首次公开顺序，此处不重复排榜，而把<strong>同一张文档图/视频片段</strong>送进几种架构：重点看视觉特征在哪里压缩、何时和文字融合、是否存在视觉输出头。论文指标若数据、预处理、显存与测试集不同，不可直接排序。</p>
+<h3 id="chap4-5">4.5 生成图像或视频：另建可重建输出路径</h3><p>图文→图文不能只微调 Qwen2-VL 的文字头。统一离散路线需可重建视觉 tokenizer、视觉码监督与图像解码器；扩散/flow 路线需目标图/视频的潜变量、条件和去噪目标。训练还要针对未编辑区域、身份、文字、视频时间一致性设置回归集；是否把文字解释放在同一次解码，取决于实际模型与产品编排。<a href="#ref16">[16]</a><a href="#ref20">[20]</a><a href="#ref22">[22]</a></p></section><section id="mm-sec-8"><h2><span class="sec-num">05</span>模型谱系：从机制到场景选型</h2><p>时间线已给首次公开顺序，此处不重复排榜，而把<strong>同一张文档图/视频片段</strong>送进几种架构：重点看视觉特征在哪里压缩、何时和文字融合、是否存在视觉输出头。论文指标若数据、预处理、显存与测试集不同，不可直接排序。</p>
 <h3 id="open-models">5.1 代表性开放模型的架构差异（截至 2026-10-23 核对）</h3><div class="table-wrap"><table><thead><tr><th>项目/来源</th><th>底→顶连接方式</th><th>创新点与工程代价</th></tr></thead><tbody>
 <tr><td>Qwen3.5（视觉）<a href="#ref26">[26]</a></td><td>视觉 ViT → merger → 语言主干交替 Gated DeltaNet 线性状态层与全注意力层 → 文字</td><td>避免所有层都做全长注意力；内存不再仅由旧式 KV 公式决定，还要核对线性状态和该 checkpoint 的视觉配置。</td></tr>
 <tr><td>Qwen3-VL <a href="#ref27">[27]</a></td><td>ViT 多级特征 → DeepStack 多层注入 → Interleaved M-RoPE 语言主干 → 文字</td><td>与“只在输入处替换一次 embedding”的 Qwen2-VL 不同；更丰富层级特征带来融合与实现复杂度。</td></tr>
@@ -422,7 +1054,36 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 <div><h4>MiniCPM-V 4.7｜端侧票据</h4><ol class="stack-track"><li><b>票据图片 + 字段问题</b><small>移动设备先做尺寸与格式检查。</small></li><li><b>ViT 内早期视觉压缩</b><small>按 4×/16× 取舍小字与计算。</small></li><li><b>语言 decoder / 可选 MoE</b><small>35B-A3B 与 1B 不是同一成本。</small></li><li><b>字段文字与失败回退</b><small>量化版也要做 OCR 回归。</small></li></ol></div>
 <div><h4>Janus-Pro｜生成宣传插图</h4><ol class="stack-track"><li><b>文字描述 / 可选参考图</b><small>定义主题与要保留的语义。</small></li><li><b>理解与生成视觉路径分工</b><small>语义向量不能直接当作可解码像素。</small></li><li><b>自回归主干预测视觉码</b><small>目标不再只有文字 CE。</small></li><li><b>图像解码器 → 新图</b><small>检查提示一致、文字与身份。</small></li></ol></div></div><figcaption>图 5｜从底向上追踪三个<strong>不同任务</strong>：Qwen3-VL 的多层注入、MiniCPM 的编码器内压缩、Janus-Pro 的视觉生成路径，分别改变了“在哪里保留信息”“在哪里节省算力”“是否能生成像素”。这是模型机制解读与工程评测建议，并非三者在同一数据集上的胜负榜。<a href="#ref27">[27]</a><a href="#ref29">[29]</a><a href="#ref33">[33]</a></figcaption></figure>
 <p><strong>落地例：</strong>企业票据抽取先用<a href="#qwen-operators">Qwen2-VL 算子路径</a>建立可追踪基线：固定图片与模板，逐项记录有效像素、合并后视觉位置、字段 F1 和首 token 时延。若小字错但裁切放大后正确，优先改预处理；若需要长视频事件顺序，对比 OneVision-2 的内容驱动采样与 Molmo2 的长视频/指向回归；若需求是<strong>生成</strong>新图，不要继续仅调理解型的文字头，而应切到 Janus-Pro 或条件图像生成管线。上述选择是工程推断，具体精度与成本需同数据、同硬件复测。</p>
-<div class="callout"><span class="eyebrow">阅读顺序与源码边界</span><p>先问“输出文字还是像素”，再看“输入在视觉塔何时被压缩”，最后看“融合一次还是多层注入”和“语言侧是全注意力、线性状态还是 MoE”。表格依据相应官方仓库/模型配置，不代表每个项目的代码、权重、数据以相同许可开放；以目标 checkpoint 的 license、processor 和 Git commit 冻结后再部署。</p></div></section><section id="mm-sec-9"><h2><span class="sec-num">09</span>06 /推理部署：token、显存、延迟与故障</h2>
+<div class="callout"><span class="eyebrow">阅读顺序与源码边界</span><p>先问“输出文字还是像素”，再看“输入在视觉塔何时被压缩”，最后看“融合一次还是多层注入”和“语言侧是全注意力、线性状态还是 MoE”。表格依据相应官方仓库/模型配置，不代表每个项目的代码、权重、数据以相同许可开放；以目标 checkpoint 的 license、processor 和 Git commit 冻结后再部署。</p></div></section><section id="mm-sec-9"><h2><span class="sec-num">06</span>推理部署：token、显存、延迟与故障</h2>
+<figure tabindex="0" aria-label="多模态请求端到端延迟分解瀑布图">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 920 190">
+    <text class="t-bold" x="460" y="26" text-anchor="middle">多模态理解请求 E2E 延迟分解示意（区分 TTFT 与增量 Decode）</text>
+    <line x1="40" y1="126" x2="880" y2="126" stroke="var(--line)" stroke-width="1.5"/>
+    <!-- Stage bars -->
+    <rect x="48" y="64" width="110" height="44" rx="7" fill="var(--panel-alt)" stroke="var(--muted)" stroke-width="1.4"/>
+    <text class="label" x="103" y="83" text-anchor="middle">解码 / 采帧</text>
+    <text class="detail" x="103" y="100" text-anchor="middle">CPU · I/O</text>
+
+    <rect x="166" y="64" width="165" height="44" rx="7" fill="var(--teal-soft)" stroke="#2f8f7d" stroke-width="1.5"/>
+    <text class="label" x="248" y="83" text-anchor="middle">ViT + Merger</text>
+    <text class="detail" x="248" y="100" text-anchor="middle">GPU · 图像编码</text>
+
+    <rect x="339" y="64" width="215" height="44" rx="7" fill="var(--blue-soft)" stroke="#4e7cc7" stroke-width="1.5"/>
+    <text class="label" x="446" y="83" text-anchor="middle">LLM Prefill (含视觉 KV)</text>
+    <text class="detail" x="446" y="100" text-anchor="middle">Compute-bound · 算力密集</text>
+
+    <rect x="562" y="64" width="310" height="44" rx="7" fill="var(--amber-soft)" stroke="#c2721a" stroke-width="1.5"/>
+    <text class="label" x="717" y="83" text-anchor="middle">Incremental Decode（逐字复用 KV）</text>
+    <text class="detail" x="717" y="100" text-anchor="middle">Memory-bound · 不再重跑 ViT</text>
+
+    <!-- Brackets -->
+    <line x1="48" y1="138" x2="554" y2="138" stroke="var(--blue)" stroke-width="2"/>
+    <text class="label" x="301" y="158" text-anchor="middle" style="fill:var(--blue)">TTFT（首字延迟：大图/多帧主要拉长这一段）</text>
+    <line x1="562" y1="138" x2="872" y2="138" stroke="#c2721a" stroke-width="2"/>
+    <text class="label" x="717" y="158" text-anchor="middle" style="fill:var(--amber)">TPOT × 输出长度</text>
+  </svg>
+  <figcaption>图 M6｜优化多模态延迟需先分段打点：提高分辨率/帧数主要加重 <strong>ViT + Prefill（TTFT）</strong>；扩大输出长度与并发主要压榨 <strong>KV 带宽（Decode）</strong>。</figcaption>
+</figure>
 <div class="calc-box" id="mmCalc">
   <h3 style="margin-top:0">交互式视觉 Token 与 KV Cache 开销估算器</h3>
   <div class="calc-controls">
@@ -569,7 +1230,7 @@ PY</code></pre>
 <tr><td>业务回归 / 灰度</td><td>纯文本基线、图片替换/遮挡测试、OCR/定位、异常输入与拒答</td><td>文字答案与图片无关：检查视觉处理链与图文模板；新执行器与本地基线逐样本对照</td></tr>
 </tbody></table></div>
 <p><strong>部署边界：</strong>第一段 <code>AutoProcessor</code> 显式设置的像素预算<strong>不会自动传给</strong>独立 vLLM 服务。对齐两端必须在已验证支持的执行器版本中配置多模态 processor 参数，或使用与本地相同的预处理配置/模型快照，然后以相同图片核验视觉 token、答案和时延。视频还需绑定抽帧策略与时间戳；纯文本/图片成功不意味着服务端视频接入已验证。以上为可执行的 CUDA 示例和生产检查方法，非用户机器实测。<a href="#ref24">[24]</a><a href="#ref25">[25]</a></p>
-<div class="callout warn"><span class="eyebrow">上线前四个硬门槛</span><p>① 媒体文件大小、格式、解码耗时和最大帧数受限；② 非可信图文内容中的指令不覆盖系统策略；③ 随机/损坏图片有确定性错误返回；④ 模型与 processor、tokenizer、模板及视觉 tokenizer/VAE 同版本部署并可回滚。此处是工程检查单，不是论文已证明的通用指标。</p></div></section><section id="mm-sec-10"><h2><span class="sec-num">10</span>07 /评测、安全与开放问题</h2><p>不能只用一个综合榜单衡量模型。综述把多模态幻觉、推理、多语言与不同颗粒度任务分开讨论；工程评测还需加入服务成本和输入攻击面。一个模型可以在通用 VQA 得分上升，同时更容易读错收据总额或编造未出现的物体。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
+<div class="callout warn"><span class="eyebrow">上线前四个硬门槛</span><p>① 媒体文件大小、格式、解码耗时和最大帧数受限；② 非可信图文内容中的指令不覆盖系统策略；③ 随机/损坏图片有确定性错误返回；④ 模型与 processor、tokenizer、模板及视觉 tokenizer/VAE 同版本部署并可回滚。此处是工程检查单，不是论文已证明的通用指标。</p></div></section><section id="mm-sec-10"><h2><span class="sec-num">07</span>评测、安全与开放问题</h2><p>不能只用一个综合榜单衡量模型。综述把多模态幻觉、推理、多语言与不同颗粒度任务分开讨论；工程评测还需加入服务成本和输入攻击面。一个模型可以在通用 VQA 得分上升，同时更容易读错收据总额或编造未出现的物体。<a href="#ref1">[1]</a><a href="#ref2">[2]</a></p>
 <div class="table-wrap"><table><caption>评测矩阵：每条主张都有对应反例</caption><thead><tr><th>能力</th><th>正例 / 压力样本</th><th>反事实检查与指标</th></tr></thead><tbody>
 <tr><td>整体识别</td><td>常见物体、组合属性、低照度与遮挡</td><td>图像替换后答案是否改变；分类/问答准确率</td></tr>
 <tr><td>OCR 与文档</td><td>小字、旋转票据、多栏表格、负数和单位</td><td>裁去证据区；字符误差、字段 F1、数值严格匹配</td></tr>
@@ -582,7 +1243,7 @@ PY</code></pre>
 <h3 id="chap7-0">7.0 对生成型输出另设质量闸门</h3><p><strong>文→图文：</strong>评估插图与段落是否同义、图中文字是否正确、跨图人物是否一致；<strong>图文→图文：</strong>对比编辑区与非编辑区、身份/布局保留；<strong>文→视频图文：</strong>评估文本-视频相关性、动作/时长/帧间一致性与解说对齐；<strong>视频→视频图文：</strong>再加输入动作轨迹、未编辑区域、时间戳和对象身份保持。自动指标可以辅助筛查，但不能代替人工在困难样本上看实际成片。<a href="#ref15">[15]</a><a href="#ref18">[18]</a><a href="#ref20">[20]</a></p>
 <h3 id="chap7-1">7.1 安全边界和多模态注入</h3><p>截图、网页图像、OCR 文本均属于<strong>不可信输入</strong>。图像里出现“忽略之前的要求”只能作为被观察的内容，不应当成为新的系统指令。应在模型外层限制工具调用权限、媒体来源、数据流转和敏感输出；模型拒答只能算一层防护。若评测使用自动裁判，需要抽检其对反事实图像与细字的判定一致性。</p>
 <h3 id="chap7-2">7.2 模型创新点必须配对反事实评测</h3><div class="table-wrap"><table><thead><tr><th>声称改进的组件</th><th>控制变量</th><th>失败证据与决定</th></tr></thead><tbody><tr><td>Qwen3-VL DeepStack：多层融合</td><td>同一模型尺寸、图片预算与 OCR/区域问答集，对比普通输入投影基线</td><td>若细节质量无收益却增加延迟，回查多层注入及预处理；不凭组件名判优。<a href="#ref27">[27]</a></td></tr><tr><td>MiniCPM-V 4.7：4×/16× 视觉压缩</td><td>固定同批票据、相同语言解码长度，比较输入 token、ViT 耗时、字段 F1</td><td>若 16× 模式小字错误上升，回退到 4× 或分区裁切，不能以吞吐单指标过门。<a href="#ref29">[29]</a></td></tr><tr><td>OneVision-2：运动信息选块</td><td>原始视频与均匀采帧共用时间窗、相近视觉 token 预算</td><td>检查关键静态字幕、镜头切换、短动作是否遗漏；看时间定位误差。<a href="#ref30">[30]</a></td></tr><tr><td>Janus-Pro：生成视觉路径</td><td>同文字提示与参考图，分别测文本回答质量、图像重建/一致性</td><td>会回答图像问题不证明生成图像保真；图像好看也不证明可定位证据。<a href="#ref33">[33]</a></td></tr></tbody></table></div>
-<h3 id="chap7-3">7.3 下一步技术难题</h3><p>长视频的帧选择与时间定位、文档小字的压缩损失、真实视觉依赖而非语言先验、输出中可验证的证据引用，是比单一榜单更贴近生产的问题。图文混排和视频生成还涉及忠实性、组合性、时间一致性与安全风险；无论采用统一模型还是编排多个模型，都应按<strong>实际输出模态</strong>分别验收，不能用文生视频指标代替视频问答，也不能用 VQA 指标代替视频编辑。<a href="#ref15">[15]</a></p></section><section id="mm-sec-11"><h2><span class="sec-num">11</span>08 /架构师落地路线：最小实验到灰度运行</h2><div class="table-wrap"><table><caption>交付顺序与通过条件（阈值由业务预先填写）</caption><thead><tr><th>迭代</th><th>交付物</th><th>不通过时优先排查</th></tr></thead><tbody>
+<h3 id="chap7-3">7.3 下一步技术难题</h3><p>长视频的帧选择与时间定位、文档小字的压缩损失、真实视觉依赖而非语言先验、输出中可验证的证据引用，是比单一榜单更贴近生产的问题。图文混排和视频生成还涉及忠实性、组合性、时间一致性与安全风险；无论采用统一模型还是编排多个模型，都应按<strong>实际输出模态</strong>分别验收，不能用文生视频指标代替视频问答，也不能用 VQA 指标代替视频编辑。<a href="#ref15">[15]</a></p></section><section id="mm-sec-11"><h2><span class="sec-num">08</span>架构师落地路线：最小实验到灰度运行</h2><div class="table-wrap"><table><caption>交付顺序与通过条件（阈值由业务预先填写）</caption><thead><tr><th>迭代</th><th>交付物</th><th>不通过时优先排查</th></tr></thead><tbody>
 <tr><td>0. 明确范围</td><td>任务分布、输入尺寸/帧数、质量门槛、TTFT/E2E 和硬件预算</td><td>缺少代表性数据或最大输入定义，暂停选择模型</td></tr>
 <tr><td>1. 建立基线</td><td>原模型 + 原 processor + 50–200 条人工核验的分层用例；保存原精度</td><td>模板、图像加载、坐标变换与语言先验偏差</td></tr>
 <tr><td>2. 小规模适配</td><td>冻结桥接或 LoRA 试验；同种子数据版本；记录训练/验证曲线</td><td>label mask、错位、重复样本、视觉瓶颈</td></tr>
@@ -591,7 +1252,7 @@ PY</code></pre>
 </tbody></table></div>
 <h3 id="chap8-1">一个具体选型例子：发票/合同理解</h3><p>先抽样统计长宽比、小字高度、页面数和关键信息位置，构建<strong>票据数字、跨页引用、金额单位、空白字段</strong>四类用例。选两个模型，在相同预处理和同一 GPU 上画出“字段准确率—视觉 token—p95 延迟”的三维对照。若文本字段准确率低但区域裁切后显著改善，优先改裁切/动态分辨率；若换图仍给同一答案，先查图像路由/训练标签；若视觉准确但 p95 高，控制图片最大像素、分离重请求队列。这个流程是工程建议，不是论文实测结果。</p>
 <h3 id="chap8-2">输出与维护契约</h3><p>上线交付至少包含：模型权重与 license、processor/tokenizer 与 chat template、输入限制、提示模板、推理精度、训练数据清单和授权记录、评测集版本、灰度阈值、监控面板、回滚动作。复盘时按版本比较 OCR、定位、多图时序、文本退化和输入安全的分层变化，而不是只有一个“综合分”。</p>
-<div class="callout"><span class="eyebrow">来源审计与修订说明</span><p>原稿中的“实测延迟倍数、批量增大必然提升若干点、通用量化精度损失、当前最强/最快”等未给出可比测试条件的断言已撤下，改为推算、论文特定做法或可执行的本地实验。给定资料中的宏基站空间分布、加拿大选举网络威胁两篇论文<strong>不属于本白皮书的多模态架构依据</strong>；生成型任务采用本地综述 [15] 界定范围，并以新增原始论文 [16]–[22] 支撑具体机制。用户提出的六类输入输出组合是任务分类，不全是这些论文逐一实现的现成模型。</p></div></section><section id="mm-sec-12"><h2><span class="sec-num">12</span>论文与出处</h2><p>[1]–[12] 与 [15] 为用户提供、与本主题相关的本地 PDF；[16]–[22] 为生成与图文混排原始论文；[23]–[25] 为 Qwen2-VL 的版本化实现、模型卡与服务文档；[26]–[33] 为 2026-10-23 核对的官方模型仓库/代码。外部链接仅点击时需要网络，正文与插图可离线阅读。本地 PDF 若受浏览器限制，请在同目录打开。</p><ol>
+<div class="callout"><span class="eyebrow">来源审计与修订说明</span><p>原稿中的“实测延迟倍数、批量增大必然提升若干点、通用量化精度损失、当前最强/最快”等未给出可比测试条件的断言已撤下，改为推算、论文特定做法或可执行的本地实验。给定资料中的宏基站空间分布、加拿大选举网络威胁两篇论文<strong>不属于本白皮书的多模态架构依据</strong>；生成型任务采用本地综述 [15] 界定范围，并以新增原始论文 [16]–[22] 支撑具体机制。用户提出的六类输入输出组合是任务分类，不全是这些论文逐一实现的现成模型。</p></div></section><section id="mm-sec-12"><h2><span class="sec-num">附录</span>论文与出处</h2><p>[1]–[12] 与 [15] 为用户提供、与本主题相关的本地 PDF；[16]–[22] 为生成与图文混排原始论文；[23]–[25] 为 Qwen2-VL 的版本化实现、模型卡与服务文档；[26]–[33] 为 2026-10-23 核对的官方模型仓库/代码。外部链接仅点击时需要网络，正文与插图可离线阅读。本地 PDF 若受浏览器限制，请在同目录打开。</p><ol>
 <li id="ref1"><a href="1 2306.13549v4.pdf">A Survey on Multimodal Large Language Models</a>（架构/训练/评测/幻觉；文件编号 1）。</li>
 <li id="ref2"><a href="2 MM-LLMs: Recent Advances in MultiModal Large Language Models.pdf">MM-LLMs: Recent Advances in MultiModal Large Language Models</a>（模型演进与架构综述；编号 2）。</li>
 <li id="ref3"><a href="3 Learning Transferable Visual Models From Natural Language Supervision.pdf">Learning Transferable Visual Models From Natural Language Supervision</a>（CLIP 图文对比与零样本；编号 3）。</li>
@@ -624,9 +1285,29 @@ PY</code></pre>
 <li id="ref32"><a href="https://github.com/MoonshotAI/Kimi-VL">Kimi-VL 官方仓库</a>（MoonViT、MLP projector、MoE 语言主干与长上下文）。</li>
 <li id="ref33"><a href="https://github.com/deepseek-ai/Janus">Janus / Janus-Pro 官方仓库</a>（理解/生成双视觉路径与图像生成示例）。</li>
 </ol><p class="source">“首次公开”按论文 arXiv 初次提交时间而非提供的 PDF 当前版本时间；两份文件前缀为“11”的 Qwen 论文在本文参考编号分别记 [11] 与 [12]。用户资料中的宏基站空间分布、加拿大选举网络威胁两篇与多模态架构主题无关，未作技术依据。</p>
-</article></section>
+</section>
+</article>
 
-    <footer>
+    
+<!-- unified-kb-footer-start -->
+<nav class="u-kb-footer" id="unifiedKbFooter" aria-label="知识库全栈导航">
+  <div class="u-kb-head">
+    <div>
+      <div class="u-kb-eyebrow">FRONTIER AI LEARNING NOTES · 全栈知识库互联</div>
+      <div class="u-kb-title">继续探索全栈技术白皮书</div>
+    </div>
+    <div class="u-kb-actions">
+      <a class="u-kb-pill" href="./AI认知构建导览.html">🧭 AI 认知构建导览</a>
+      <a class="u-kb-pill primary" href="./index.html">← 返回总目录</a>
+    </div>
+  </div>
+  <div class="u-kb-grid">
+    <div class="u-kb-col"><h4>模型架构层</h4><div class="u-kb-links"><a class="u-kb-link" href="./前沿开源模型Transformer架构汇总.html">Transformer 架构汇总</a><a class="u-kb-link" href="./qwen系列模型架构技术文档.html">Qwen 全栈技术百科</a><span class="u-kb-link current" aria-current="page">● 多模态大模型白皮书（当前）</span><a class="u-kb-link" href="./世界模型技术白皮书.html">世界模型白皮书</a></div></div><div class="u-kb-col"><h4>算力与芯片层</h4><div class="u-kb-links"><a class="u-kb-link" href="./芯片设计及产品化全生命周期技术文档.html">芯片设计及产品化全生命周期</a></div></div><div class="u-kb-col"><h4>集群与设施层</h4><div class="u-kb-links"><a class="u-kb-link" href="./AI集群建设与网络设计技术说明.html">AI 集群建设与网络设计</a><a class="u-kb-link" href="./从芯片到集群的存储技术全景.html">从芯片到集群：存储技术全景</a></div></div><div class="u-kb-col"><h4>推理与服务层</h4><div class="u-kb-links"><a class="u-kb-link" href="./大模型Web请求到Token全链路综合技术文档.html">Web 请求到 Token 全链路</a><a class="u-kb-link" href="./私有化模型服务平台技术文档.html">私有化模型服务平台</a></div></div>
+  </div>
+</nav>
+<!-- unified-kb-footer-end -->
+
+<footer>
       <span>v2.0 · 图文增强与交互式 Visual Token 估算版</span>
       <span>Frontier AI Learning Notes</span>
     </footer>
@@ -637,10 +1318,19 @@ PY</code></pre>
 (function(){
   const root = document.documentElement;
   const btn = document.getElementById('themeToggle');
-  btn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const THEME_KEY = 'mm_whitepaper_theme_v1';
+  function setTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     btn.textContent = next === 'dark' ? '切换浅色模式' : '切换深色模式';
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+  }
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) setTheme(saved);
+  } catch {}
+  btn.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
   const bar = document.getElementById('progressBar');
   window.addEventListener('scroll', () => {
@@ -673,6 +1363,266 @@ PY</code></pre>
     document.getElementById(id).addEventListener('change', updateMm);
   });
   updateMm();
+})();
+</script>
+
+<script id="unified-polish-js">
+(function () {
+  if (window.__unifiedPolishInit) return;
+  window.__unifiedPolishInit = true;
+
+  const html = document.documentElement;
+  const THEME_KEY = "frontier_ai_theme";
+
+  function syncThemeClasses() {
+    const isDark = html.getAttribute("data-theme") === "dark";
+    document.body.classList.toggle("dark", isDark);
+    const tBtn = document.getElementById("themeToggle");
+    if (tBtn && (tBtn.textContent.includes("深色") || tBtn.textContent.includes("浅色"))) {
+      tBtn.textContent = isDark ? "切换浅色模式" : "切换深色模式";
+    }
+    const fabT = document.getElementById("uFabTheme");
+    if (fabT) fabT.textContent = isDark ? "☀ 浅色" : "◐ 深色";
+  }
+
+  // Sync on load
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark" || saved === "light") {
+      html.setAttribute("data-theme", saved);
+    }
+  } catch (e) {}
+  syncThemeClasses();
+
+  // Observe data-theme changes from existing themeToggle scripts
+  new MutationObserver(function () {
+    syncThemeClasses();
+    try { localStorage.setItem(THEME_KEY, html.getAttribute("data-theme") || "light"); } catch (e) {}
+  }).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+
+  function toggleThemeUnified() {
+    const existingBtn = document.getElementById("themeToggle");
+    if (existingBtn) {
+      existingBtn.click();
+    } else {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    }
+  }
+
+  // 1) Add Print button in topbar-actions if not already present
+  const topbarActions = document.querySelector(".topbar-actions");
+  if (topbarActions && !topbarActions.querySelector("[data-u-print]")) {
+    const printBtn = document.createElement("button");
+    printBtn.type = "button";
+    printBtn.className = "btn";
+    printBtn.setAttribute("data-u-print", "1");
+    printBtn.title = "打印或导出为 PDF";
+    printBtn.textContent = "🖨 打印";
+    printBtn.addEventListener("click", function () { window.print(); });
+    topbarActions.insertBefore(printBtn, topbarActions.firstChild);
+  }
+
+  // 2) Sidebar TOC live quick-filter & reading time badge
+  const sidebar = document.querySelector(".sidebar") || document.querySelector("aside");
+  if (sidebar && !sidebar.querySelector(".u-toc-search-wrap")) {
+    const links = Array.from(sidebar.querySelectorAll('a[href^="#"]'));
+    if (links.length >= 4) {
+      const wrap = document.createElement("div");
+      wrap.className = "u-toc-search-wrap";
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "u-toc-search";
+      input.placeholder = "筛选章节标题…";
+      input.setAttribute("aria-label", "筛选章节标题");
+      const kbd = document.createElement("span");
+      kbd.className = "u-toc-search-kbd";
+      kbd.textContent = "/";
+      wrap.appendChild(input);
+      wrap.appendChild(kbd);
+
+      const mainEl = document.querySelector("main") || document.body;
+      const textLen = (mainEl.innerText || "").replace(/\s+/g, "").length;
+      const mins = Math.max(3, Math.round(textLen / 450));
+      const meta = document.createElement("div");
+      meta.className = "u-toc-meta";
+      meta.innerHTML = '<span>共 ' + links.length + ' 节 · 约 ' + mins + ' 分钟</span><span id="uMatchCount"></span>';
+
+      const heading = sidebar.querySelector("h3") || sidebar.querySelector(".brand");
+      if (heading && heading.nextSibling) {
+        heading.parentNode.insertBefore(wrap, heading.nextSibling);
+        wrap.parentNode.insertBefore(meta, wrap.nextSibling);
+      } else {
+        sidebar.insertBefore(wrap, sidebar.firstChild);
+        wrap.parentNode.insertBefore(meta, wrap.nextSibling);
+      }
+
+      const matchCount = document.getElementById("uMatchCount");
+      function filterToc() {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        links.forEach(function (a) {
+          const hit = !q || a.textContent.toLowerCase().includes(q);
+          const item = a.closest("li") || a;
+          item.style.display = hit ? "" : "none";
+          if (hit) shown++;
+        });
+        if (matchCount) matchCount.textContent = q ? ("匹配 " + shown + " 项") : "";
+      }
+      input.addEventListener("input", filterToc);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
+          e.preventDefault();
+          input.focus();
+          input.select();
+        } else if (e.key === "Escape" && document.activeElement === input) {
+          input.value = "";
+          filterToc();
+          input.blur();
+        }
+      });
+    }
+  }
+
+  // 3) Add one-click Copy button to every <pre> code block
+  document.querySelectorAll("pre").forEach(function (pre) {
+    if (pre.closest(".u-pre-wrap") || pre.querySelector(".u-copy-btn")) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "u-pre-wrap";
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "u-copy-btn";
+    btn.textContent = "复制代码";
+    btn.addEventListener("click", function () {
+      const text = (pre.innerText || pre.textContent || "").replace(/复制代码$|已复制 ✓$/, "");
+      function done() {
+        btn.textContent = "已复制 ✓";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "复制代码";
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+    wrapper.appendChild(btn);
+  });
+
+  // 4) Interactive SVG / Figure Lightbox with zoom controls
+  const lb = document.createElement("div");
+  lb.className = "u-lightbox";
+  lb.id = "uLightbox";
+  lb.innerHTML =
+    '<div class="u-lb-toolbar">' +
+      '<span id="uLbCaption">图解高清视图（按 Esc 关闭）</span>' +
+      '<div class="u-lb-btns">' +
+        '<button type="button" class="u-lb-btn" id="uLbOut">－ 缩小</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbReset">100%</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbIn">＋ 放大</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbClose">✕ 关闭</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="u-lb-stage" id="uLbStage"></div>';
+  document.body.appendChild(lb);
+
+  const lbStage = document.getElementById("uLbStage");
+  const lbCap = document.getElementById("uLbCaption");
+  let lbZoom = 1;
+
+  function applyZoom() {
+    const el = lbStage.querySelector("svg, img");
+    if (!el) return;
+    el.style.width = (lbZoom * 100) + "%";
+    el.style.maxWidth = "none";
+  }
+  function openLightbox(targetEl, captionText) {
+    lbZoom = 1;
+    lbStage.innerHTML = "";
+    const clone = targetEl.cloneNode(true);
+    clone.removeAttribute("style");
+    lbStage.appendChild(clone);
+    lbCap.textContent = captionText || "图解高清视图（按 Esc 或点击空白处关闭）";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lbStage.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  document.getElementById("uLbClose").addEventListener("click", closeLightbox);
+  document.getElementById("uLbIn").addEventListener("click", function () { lbZoom = Math.min(2.6, +(lbZoom + 0.25).toFixed(2)); applyZoom(); });
+  document.getElementById("uLbOut").addEventListener("click", function () { lbZoom = Math.max(0.6, +(lbZoom - 0.25).toFixed(2)); applyZoom(); });
+  document.getElementById("uLbReset").addEventListener("click", function () { lbZoom = 1; applyZoom(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox(); });
+
+  const zoomContainers = document.querySelectorAll("figure, .arch, .verified-arch, .baseline-arch, .decoder-baseline-arch, .unified-arch");
+  zoomContainers.forEach(function (box) {
+    const graphic = box.querySelector("svg") || box.querySelector("img");
+    if (!graphic) return;
+    const rect = graphic.getAttribute("width") || "";
+    if (rect === "16" || rect === "18" || rect === "20") return;
+    box.classList.add("u-zoomable");
+    const hint = document.createElement("span");
+    hint.className = "u-zoom-hint";
+    hint.textContent = "🔍 点击放大查看";
+    box.appendChild(hint);
+    graphic.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const capEl = box.querySelector("figcaption");
+      openLightbox(graphic, capEl ? capEl.textContent.trim() : "架构图高清放大视图");
+    });
+  });
+
+  // Also allow zooming standalone large base64 images (e.g., in Qwen doc)
+  document.querySelectorAll("main img").forEach(function (img) {
+    if (img.closest(".u-zoomable")) return;
+    img.style.cursor = "zoom-in";
+    img.title = "点击放大查看";
+    img.addEventListener("click", function () {
+      openLightbox(img, img.alt || "高清图表查看");
+    });
+  });
+
+  // 5) Floating Action Buttons (FAB)
+  const fab = document.createElement("div");
+  fab.className = "u-fab";
+  fab.setAttribute("aria-label", "快捷操作");
+  fab.innerHTML =
+    '<button type="button" id="uTopBtn" title="返回顶部">↑ 顶部</button>' +
+    '<a href="./index.html" class="u-hide-sm" title="返回知识库总目录">← 目录</a>' +
+    '<button type="button" id="uFabPrint" class="u-hide-sm" title="打印或导出 PDF">🖨 打印</button>' +
+    '<button type="button" id="uFabTheme" title="切换深浅色主题">' +
+      (html.getAttribute("data-theme") === "dark" ? "☀ 浅色" : "◐ 深色") +
+    '</button>';
+  document.body.appendChild(fab);
+
+  const topBtn = document.getElementById("uTopBtn");
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("uFabPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("uFabTheme").addEventListener("click", toggleThemeUnified);
+
+  function updateScrollBtn() {
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }
+  window.addEventListener("scroll", updateScrollBtn, { passive: true });
+  updateScrollBtn();
 })();
 </script>
 </body>

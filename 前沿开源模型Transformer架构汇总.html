@@ -86,6 +86,582 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 }
 @media print{.topbar-new,.sidebar,.progress-bar{display:none}.layout{grid-template-columns:1fr;max-width:none;padding:0}}
 </style>
+
+<style id="unified-polish-css">
+
+/* === Transformer 架构汇总：消除旧暖纸主题冲突，全面统一深浅双色 === */
+:root {
+  --bg: #f3f6fb !important;
+  --paper: #ffffff !important;
+  --panel: #ffffff !important;
+  --panel-alt: #f0f4fa !important;
+  --ink: #122235 !important;
+  --muted: #52657a !important;
+  --line: #d3dee9 !important;
+  --navy: #0e2238 !important;
+  --navy-2: #163d61 !important;
+  --blue: #135bbb !important;
+  --blue-soft: #e7f0fc !important;
+  --teal: #0d9488 !important;
+  --teal-soft: #e6f7f1 !important;
+  --amber: #c26506 !important;
+  --amber-soft: #fff5e6 !important;
+  --red: #dc2626 !important;
+  --red-soft: #feecec !important;
+  --cyan: #0e7490 !important;
+  --green: #059669 !important;
+  --violet: #6d28d9 !important;
+  --code-bg: #0f2136 !important;
+  --code-ink: #eaf2fb !important;
+}
+[data-theme="dark"], body.dark {
+  --bg: #0b121c !important;
+  --paper: #121d2c !important;
+  --panel: #121d2c !important;
+  --panel-alt: #182638 !important;
+  --ink: #e6eef8 !important;
+  --muted: #96abc2 !important;
+  --line: #253850 !important;
+  --navy: #070d16 !important;
+  --navy-2: #0f2540 !important;
+  --blue: #5aa3ff !important;
+  --blue-soft: #162b47 !important;
+  --teal: #2dd4bf !important;
+  --teal-soft: #0e2e24 !important;
+  --amber: #fbbf24 !important;
+  --amber-soft: #2e220d !important;
+  --red: #f87171 !important;
+  --red-soft: #331618 !important;
+  --cyan: #38bdf8 !important;
+  --green: #34d399 !important;
+  --violet: #a78bfa !important;
+  --code-bg: #09111b !important;
+  --code-ink: #dce8f5 !important;
+}
+.mini, .deep-intro, .mechanism, .innovation-focus, .unified-guide, .unified-memory {
+  background: var(--panel-alt) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  border-radius: 12px !important;
+}
+.mini h4, .mechanism h3, .deep-intro h3, .innovation-focus h3 { color: var(--ink) !important; }
+.mini p, .mini ul, .mechanism-boundary { color: var(--muted) !important; }
+.beginner {
+  background: var(--teal-soft) !important;
+  border-left-color: var(--teal) !important;
+  color: var(--ink) !important;
+}
+.beginner b { color: var(--teal) !important; }
+.callout {
+  background: var(--amber-soft) !important;
+  border-left-color: var(--amber) !important;
+  color: var(--ink) !important;
+}
+.source {
+  background: var(--blue-soft) !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+}
+.source a { color: var(--blue) !important; }
+.equation {
+  background: var(--panel-alt) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+.equation .formula-text { color: var(--ink) !important; }
+.badge {
+  background: var(--teal-soft) !important;
+  color: var(--teal) !important;
+  border: 1px solid var(--line) !important;
+}
+header.hero-new .badge {
+  background: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  color: #eef6ff !important;
+}
+code {
+  background: var(--panel-alt) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+pre {
+  background: var(--code-bg) !important;
+  color: var(--code-ink) !important;
+  border: 1px solid var(--line) !important;
+}
+pre code { background: transparent !important; border: none !important; color: inherit !important; }
+.arch, .verified-arch, .baseline-arch, .decoder-baseline-arch, .unified-arch {
+  background: #f8fafd !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+}
+[data-theme="dark"] .arch,
+[data-theme="dark"] .verified-arch,
+[data-theme="dark"] .baseline-arch,
+[data-theme="dark"] .decoder-baseline-arch,
+[data-theme="dark"] .unified-arch {
+  background: #eef3f9 !important;
+  border-color: #37506f !important;
+}
+[data-theme="dark"] .arch text,
+[data-theme="dark"] .verified-arch text,
+[data-theme="dark"] .baseline-arch text,
+[data-theme="dark"] .decoder-baseline-arch text,
+[data-theme="dark"] .unified-arch text {
+  fill: #1b2838 !important;
+}
+[data-theme="dark"] .arch .note,
+[data-theme="dark"] .verified-arch .note { fill: #4a5c70 !important; }
+[data-theme="dark"] .arch .t-bold { fill: #0e2238 !important; }
+[data-theme="dark"] #compare tbody th { color: var(--ink) !important; }
+[data-theme="dark"] #compare tbody tr:hover td,
+[data-theme="dark"] #compare tbody tr:hover th { background: rgba(90,163,255,.08) !important; }
+[data-theme="dark"] th { background: #182638 !important; color: var(--blue) !important; }
+[data-theme="dark"] tbody tr:hover { background: rgba(90,163,255,.06) !important; }
+section { border-radius: 16px !important; }
+.topbar-new {
+  background: rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+[data-theme="dark"] .topbar-new { background: rgba(18,29,44,.9) !important; }
+header.hero-new {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(90,163,255,.18), transparent 48%),
+    radial-gradient(ellipse at 85% 85%, rgba(45,212,191,.14), transparent 50%),
+    linear-gradient(132deg, var(--navy) 0%, var(--navy-2) 62%, #1d4d77 100%) !important;
+}
+header.hero-new::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+header.hero-new > * { position: relative; z-index: 1; }
+.u-kpi-grid { margin-top: 0 !important; margin-bottom: 24px !important; }
+
+
+/* === 统一阅读进度条 === */
+.progress-bar, #progress-bar {
+  height: 3px !important;
+  background: linear-gradient(90deg, var(--blue, #135bbb), var(--teal, #0d9488), #7c3aed) !important;
+  z-index: 9999 !important;
+}
+
+/* === 统一顶部栏按钮 === */
+.topbar-actions .btn, .topbar-actions button {
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  transition: all 0.15s ease !important;
+}
+.topbar-actions .btn:hover, .topbar-actions button:hover {
+  transform: translateY(-1px);
+}
+
+/* === 统一 KPI 指标卡 === */
+.u-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+.u-kpi-card {
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: 0 2px 10px rgba(14,34,56,.05);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.u-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue, #135bbb);
+}
+.u-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted, #52657a);
+  letter-spacing: 0.02em;
+}
+.u-kpi-val {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--blue, #135bbb);
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.u-kpi-desc {
+  font-size: 0.81rem;
+  color: var(--muted, #52657a);
+  line-height: 1.45;
+}
+.kpi-card {
+  border-radius: 14px !important;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue, #135bbb) !important;
+}
+.kpi-card .k-val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 侧栏自定义滚动条 + 章节实时检索 === */
+.sidebar::-webkit-scrollbar, aside::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb, aside::-webkit-scrollbar-thumb {
+  background: var(--line, #d3dee9);
+  border-radius: 999px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover, aside::-webkit-scrollbar-thumb:hover {
+  background: var(--muted, #52657a);
+}
+.u-toc-search-wrap {
+  position: relative;
+  margin: 8px 0 10px;
+}
+.u-toc-search {
+  width: 100%;
+  padding: 7px 28px 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #d3dee9);
+  background: var(--panel-alt, #f0f4fa);
+  color: var(--ink, #122235);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.u-toc-search:focus {
+  border-color: var(--blue, #135bbb);
+  box-shadow: 0 0 0 3px var(--blue-soft, #e7f0fc);
+}
+.u-toc-search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 10px/1 ui-monospace, monospace;
+  color: var(--muted, #52657a);
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 4px;
+  padding: 2px 5px;
+  pointer-events: none;
+}
+.u-toc-meta {
+  font-size: 0.74rem;
+  color: var(--muted, #52657a);
+  margin: -4px 0 8px 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* === 章节卡片与排版细节 === */
+section {
+  scroll-margin-top: 84px !important;
+  border-radius: 16px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+section h2 {
+  letter-spacing: -0.01em;
+}
+.table-wrap, .wrap {
+  border-radius: 12px !important;
+}
+tbody tr {
+  transition: background-color 0.12s ease;
+}
+tbody tr:hover td {
+  background: rgba(19, 91, 187, 0.045);
+}
+[data-theme="dark"] tbody tr:hover td {
+  background: rgba(90, 163, 255, 0.08);
+}
+td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 代码块一键复制 === */
+.u-pre-wrap {
+  position: relative;
+}
+.u-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(15, 33, 54, 0.85);
+  backdrop-filter: blur(6px);
+  color: #e6eef8;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: all 0.15s ease;
+}
+.u-copy-btn:hover { opacity: 1; border-color: #5aa3ff; color: #ffffff; }
+.u-copy-btn.copied { background: #059669; border-color: #34d399; color: #fff; opacity: 1; }
+
+/* === 图表 / SVG 放大查看提示与灯箱 === */
+.u-zoomable {
+  position: relative;
+  cursor: zoom-in !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.u-zoomable:hover {
+  border-color: var(--blue, #135bbb) !important;
+  box-shadow: 0 4px 18px rgba(19, 91, 187, 0.12);
+}
+.u-zoom-hint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue, #135bbb);
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.u-zoomable:hover .u-zoom-hint { opacity: 0.96; }
+
+.u-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(7, 13, 22, 0.86);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.u-lightbox.open { display: flex; }
+.u-lb-toolbar {
+  width: min(1400px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #e6eef8;
+  font-size: 13px;
+}
+.u-lb-btns { display: flex; gap: 8px; }
+.u-lb-btn {
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u-lb-btn:hover { background: rgba(255,255,255,.24); }
+.u-lb-stage {
+  width: min(1400px, 100%);
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  text-align: center;
+}
+.u-lb-stage svg {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 720px;
+  height: auto !important;
+  transform-origin: top left;
+}
+.u-lb-stage img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.u-lb-stage text { fill: #122235 !important; }
+.u-lb-stage .t-sm, .u-lb-stage .note { fill: #4a5c70 !important; }
+
+/* === 底部全栈知识库互联导航 === */
+.u-kb-footer {
+  margin-top: 32px;
+  background: var(--panel, #fff);
+  border: 1px solid var(--line, #d3dee9);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 12px rgba(14,34,56,.05);
+}
+.u-kb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line, #d3dee9);
+}
+.u-kb-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--blue, #135bbb);
+}
+.u-kb-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink, #122235);
+  margin-top: 2px;
+}
+.u-kb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-kb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink, #122235);
+  background: var(--panel-alt, #f0f4fa);
+  border: 1px solid var(--line, #d3dee9);
+  transition: all 0.15s ease;
+}
+.u-kb-pill:hover { border-color: var(--blue, #135bbb); color: var(--blue, #135bbb); text-decoration: none; }
+.u-kb-pill.primary {
+  background: var(--blue, #135bbb);
+  border-color: var(--blue, #135bbb);
+  color: #ffffff;
+}
+.u-kb-pill.primary:hover { opacity: 0.92; color: #fff; }
+.u-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.u-kb-col h4 {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted, #52657a);
+  letter-spacing: 0.04em;
+}
+.u-kb-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.u-kb-link {
+  display: block;
+  font-size: 12.5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink, #122235);
+  background: var(--panel-alt, #f0f4fa);
+  border: 1px solid transparent;
+  transition: all 0.14s ease;
+}
+.u-kb-link:hover {
+  border-color: var(--blue, #135bbb);
+  color: var(--blue, #135bbb);
+  background: var(--blue-soft, #e7f0fc);
+  text-decoration: none;
+}
+.u-kb-link.current {
+  background: var(--blue-soft, #e7f0fc);
+  color: var(--blue, #135bbb);
+  border-color: var(--blue, #135bbb);
+  font-weight: 700;
+}
+
+/* === 右下角悬浮快捷操作按钮组（FAB） === */
+.u-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.u-fab a, .u-fab button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(14, 34, 56, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f0f6fc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font: 600 12.5px/1 system-ui, -apple-system, "PingFang SC", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(7, 13, 22, 0.28);
+  transition: all 0.15s ease;
+}
+.u-fab a:hover, .u-fab button:hover {
+  border-color: #5aa3ff;
+  color: #7bb6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+#uTopBtn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+#uTopBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .u-fab { right: 12px; bottom: 12px; gap: 6px; }
+  .u-fab a, .u-fab button { padding: 7px 10px; font-size: 12px; }
+  .u-fab .u-hide-sm { display: none; }
+}
+@media print {
+  .u-fab, .u-lightbox, .u-toc-search-wrap, .u-toc-meta, .u-copy-btn, .u-zoom-hint, .u-kb-footer {
+    display: none !important;
+  }
+  header.hero, header.hero-new {
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  section {
+    box-shadow: none !important;
+    break-inside: avoid-page;
+  }
+}
+</style>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -117,6 +693,32 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
         <span class="badge">MiniMax M3 · GLM-5.3</span>
       </div>
     </header>
+
+<!-- unified-kpi-start -->
+<div class="u-kpi-grid" aria-label="文档核心概览">
+  <div class="u-kpi-card">
+    <div class="u-kpi-label">剖析章节</div>
+    <div class="u-kpi-val">22 节</div>
+    <div class="u-kpi-desc">从基础五类信息流到逐模型前向算子核查</div>
+  </div>
+  <div class="u-kpi-card">
+    <div class="u-kpi-label">覆盖前沿家族</div>
+    <div class="u-kpi-val">5 大家族</div>
+    <div class="u-kpi-desc">Qwen3/3.8 · DeepSeek-V4 · Kimi K3 · MiniMax M3 · GLM-5.3</div>
+  </div>
+  <div class="u-kpi-card">
+    <div class="u-kpi-label">架构矢量图解</div>
+    <div class="u-kpi-val">15 张 SVG</div>
+    <div class="u-kpi-desc">点击任意架构图可全屏高清缩放读图</div>
+  </div>
+  <div class="u-kpi-card">
+    <div class="u-kpi-label">核心关注维度</div>
+    <div class="u-kpi-val">算子 → 部署</div>
+    <div class="u-kpi-desc">GQA / MLA / 线性混合注意力与细粒度 MoE 传导效应</div>
+  </div>
+</div>
+<!-- unified-kpi-end -->
+
 
     <div class="section-head"><div class="section-no">00 / START HERE</div><div>
     <section id="tf-sec-1"><h2><span class="sec-num">01</span>先把“模型在做什么”想清楚</h2><p class="section-intro">如果你第一次接触大模型，先不要背 Qwen3、CSA、KDA 这些名字。先建立一条可追踪的数据流：文字/图片 → 数字向量 → 多层 Transformer → 下一 token 概率。</p></div></div>
@@ -361,7 +963,26 @@ logits = lm_head(final_norm(hc_head(X)))</code></pre><p class="caption">教学�
 
 <div class="section-head"><div class="section-no">14 / VALIDATION</div><div></section><section id="tf-sec-22"><h2><span class="sec-num">22</span>文档验证状态</h2></div></div><div class="grid3"><div class="mini"><h3>实现静态核查</h3><p>10 款配置和相应主干 forward 已阅读；8 款使用固定 commit 的 GitHub Transformers 实现，V4.1 和 Kimi 使用官方 HF 参考 forward；V4 Flash/Pro 另以官方 inference/model.py 交叉核查。详见核查表，不等于运行一致性测试。</p></div><div class="mini"><h3>图示静态检查</h3><p>共 12 张 SVG：1 张标准 Transformer、1 张现代文本 decoder-only 教学图、10 张独立模型图；家族总览和默写表不再重复绘图。主干箭头均自下向上，SVG title/desc、锚点、marker 与脚本已校验。</p></div><div class="mini"><h3>尚未完成</h3><p>未执行模型权重推理、数值等价性及 GPU 性能测试。浏览器逐图视觉验收单列记录，不用静态源码检查替代截图证据。</p></div></div><div class="callout"><strong>图像检查口径：</strong>2026‑10‑23 将 04A 的速查与深读合并为 11 张完整机制卡；重复的五段式表格改为易读填空说明，十款模型仅在 04 / MATRIX 保留一张总表。公式改用高对比度 HTML 排版，可离线阅读。这里的单图检查不等于浏览器完整页面的响应式、打印或交互验收。图像文件只作临时检查，交付仍为单一离线 HTML。</div><div class="callout"><strong>证据级别：</strong>新增机制深读优先引用原始论文或官方报告；各模型标记只描述已核对的 config / forward 差异，不代表新做了权重数值复现实验。高对比度 HTML 公式可离线阅读，KDA 等伪式是教学抽象，不代替作者实现。</div></section>
 
-    <footer>
+    
+<!-- unified-kb-footer-start -->
+<nav class="u-kb-footer" id="unifiedKbFooter" aria-label="知识库全栈导航">
+  <div class="u-kb-head">
+    <div>
+      <div class="u-kb-eyebrow">FRONTIER AI LEARNING NOTES · 全栈知识库互联</div>
+      <div class="u-kb-title">继续探索全栈技术白皮书</div>
+    </div>
+    <div class="u-kb-actions">
+      <a class="u-kb-pill" href="./AI认知构建导览.html">🧭 AI 认知构建导览</a>
+      <a class="u-kb-pill primary" href="./index.html">← 返回总目录</a>
+    </div>
+  </div>
+  <div class="u-kb-grid">
+    <div class="u-kb-col"><h4>模型架构层</h4><div class="u-kb-links"><span class="u-kb-link current" aria-current="page">● Transformer 架构汇总（当前）</span><a class="u-kb-link" href="./qwen系列模型架构技术文档.html">Qwen 全栈技术百科</a><a class="u-kb-link" href="./多模态大模型深度技术白皮书.html">多模态大模型白皮书</a><a class="u-kb-link" href="./世界模型技术白皮书.html">世界模型白皮书</a></div></div><div class="u-kb-col"><h4>算力与芯片层</h4><div class="u-kb-links"><a class="u-kb-link" href="./芯片设计及产品化全生命周期技术文档.html">芯片设计及产品化全生命周期</a></div></div><div class="u-kb-col"><h4>集群与设施层</h4><div class="u-kb-links"><a class="u-kb-link" href="./AI集群建设与网络设计技术说明.html">AI 集群建设与网络设计</a><a class="u-kb-link" href="./从芯片到集群的存储技术全景.html">从芯片到集群：存储技术全景</a></div></div><div class="u-kb-col"><h4>推理与服务层</h4><div class="u-kb-links"><a class="u-kb-link" href="./大模型Web请求到Token全链路综合技术文档.html">Web 请求到 Token 全链路</a><a class="u-kb-link" href="./私有化模型服务平台技术文档.html">私有化模型服务平台</a></div></div>
+  </div>
+</nav>
+<!-- unified-kb-footer-end -->
+
+<footer>
       <span>v2.0 · 图文增强与目录导航升级版 · 完整保留全部 12 张逐算子前向图与核查记录</span>
       <span>Frontier AI Learning Notes</span>
     </footer>
@@ -391,6 +1012,266 @@ logits = lm_head(final_norm(hc_head(X)))</code></pre><p class="caption">教学�
     });
   }, { rootMargin: '-18% 0px -72% 0px' });
   secs.forEach(s => obs.observe(s));
+})();
+</script>
+
+<script id="unified-polish-js">
+(function () {
+  if (window.__unifiedPolishInit) return;
+  window.__unifiedPolishInit = true;
+
+  const html = document.documentElement;
+  const THEME_KEY = "frontier_ai_theme";
+
+  function syncThemeClasses() {
+    const isDark = html.getAttribute("data-theme") === "dark";
+    document.body.classList.toggle("dark", isDark);
+    const tBtn = document.getElementById("themeToggle");
+    if (tBtn && (tBtn.textContent.includes("深色") || tBtn.textContent.includes("浅色"))) {
+      tBtn.textContent = isDark ? "切换浅色模式" : "切换深色模式";
+    }
+    const fabT = document.getElementById("uFabTheme");
+    if (fabT) fabT.textContent = isDark ? "☀ 浅色" : "◐ 深色";
+  }
+
+  // Sync on load
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark" || saved === "light") {
+      html.setAttribute("data-theme", saved);
+    }
+  } catch (e) {}
+  syncThemeClasses();
+
+  // Observe data-theme changes from existing themeToggle scripts
+  new MutationObserver(function () {
+    syncThemeClasses();
+    try { localStorage.setItem(THEME_KEY, html.getAttribute("data-theme") || "light"); } catch (e) {}
+  }).observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+
+  function toggleThemeUnified() {
+    const existingBtn = document.getElementById("themeToggle");
+    if (existingBtn) {
+      existingBtn.click();
+    } else {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    }
+  }
+
+  // 1) Add Print button in topbar-actions if not already present
+  const topbarActions = document.querySelector(".topbar-actions");
+  if (topbarActions && !topbarActions.querySelector("[data-u-print]")) {
+    const printBtn = document.createElement("button");
+    printBtn.type = "button";
+    printBtn.className = "btn";
+    printBtn.setAttribute("data-u-print", "1");
+    printBtn.title = "打印或导出为 PDF";
+    printBtn.textContent = "🖨 打印";
+    printBtn.addEventListener("click", function () { window.print(); });
+    topbarActions.insertBefore(printBtn, topbarActions.firstChild);
+  }
+
+  // 2) Sidebar TOC live quick-filter & reading time badge
+  const sidebar = document.querySelector(".sidebar") || document.querySelector("aside");
+  if (sidebar && !sidebar.querySelector(".u-toc-search-wrap")) {
+    const links = Array.from(sidebar.querySelectorAll('a[href^="#"]'));
+    if (links.length >= 4) {
+      const wrap = document.createElement("div");
+      wrap.className = "u-toc-search-wrap";
+      const input = document.createElement("input");
+      input.type = "search";
+      input.className = "u-toc-search";
+      input.placeholder = "筛选章节标题…";
+      input.setAttribute("aria-label", "筛选章节标题");
+      const kbd = document.createElement("span");
+      kbd.className = "u-toc-search-kbd";
+      kbd.textContent = "/";
+      wrap.appendChild(input);
+      wrap.appendChild(kbd);
+
+      const mainEl = document.querySelector("main") || document.body;
+      const textLen = (mainEl.innerText || "").replace(/\s+/g, "").length;
+      const mins = Math.max(3, Math.round(textLen / 450));
+      const meta = document.createElement("div");
+      meta.className = "u-toc-meta";
+      meta.innerHTML = '<span>共 ' + links.length + ' 节 · 约 ' + mins + ' 分钟</span><span id="uMatchCount"></span>';
+
+      const heading = sidebar.querySelector("h3") || sidebar.querySelector(".brand");
+      if (heading && heading.nextSibling) {
+        heading.parentNode.insertBefore(wrap, heading.nextSibling);
+        wrap.parentNode.insertBefore(meta, wrap.nextSibling);
+      } else {
+        sidebar.insertBefore(wrap, sidebar.firstChild);
+        wrap.parentNode.insertBefore(meta, wrap.nextSibling);
+      }
+
+      const matchCount = document.getElementById("uMatchCount");
+      function filterToc() {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        links.forEach(function (a) {
+          const hit = !q || a.textContent.toLowerCase().includes(q);
+          const item = a.closest("li") || a;
+          item.style.display = hit ? "" : "none";
+          if (hit) shown++;
+        });
+        if (matchCount) matchCount.textContent = q ? ("匹配 " + shown + " 项") : "";
+      }
+      input.addEventListener("input", filterToc);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
+          e.preventDefault();
+          input.focus();
+          input.select();
+        } else if (e.key === "Escape" && document.activeElement === input) {
+          input.value = "";
+          filterToc();
+          input.blur();
+        }
+      });
+    }
+  }
+
+  // 3) Add one-click Copy button to every <pre> code block
+  document.querySelectorAll("pre").forEach(function (pre) {
+    if (pre.closest(".u-pre-wrap") || pre.querySelector(".u-copy-btn")) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "u-pre-wrap";
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "u-copy-btn";
+    btn.textContent = "复制代码";
+    btn.addEventListener("click", function () {
+      const text = (pre.innerText || pre.textContent || "").replace(/复制代码$|已复制 ✓$/, "");
+      function done() {
+        btn.textContent = "已复制 ✓";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "复制代码";
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+    wrapper.appendChild(btn);
+  });
+
+  // 4) Interactive SVG / Figure Lightbox with zoom controls
+  const lb = document.createElement("div");
+  lb.className = "u-lightbox";
+  lb.id = "uLightbox";
+  lb.innerHTML =
+    '<div class="u-lb-toolbar">' +
+      '<span id="uLbCaption">图解高清视图（按 Esc 关闭）</span>' +
+      '<div class="u-lb-btns">' +
+        '<button type="button" class="u-lb-btn" id="uLbOut">－ 缩小</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbReset">100%</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbIn">＋ 放大</button>' +
+        '<button type="button" class="u-lb-btn" id="uLbClose">✕ 关闭</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="u-lb-stage" id="uLbStage"></div>';
+  document.body.appendChild(lb);
+
+  const lbStage = document.getElementById("uLbStage");
+  const lbCap = document.getElementById("uLbCaption");
+  let lbZoom = 1;
+
+  function applyZoom() {
+    const el = lbStage.querySelector("svg, img");
+    if (!el) return;
+    el.style.width = (lbZoom * 100) + "%";
+    el.style.maxWidth = "none";
+  }
+  function openLightbox(targetEl, captionText) {
+    lbZoom = 1;
+    lbStage.innerHTML = "";
+    const clone = targetEl.cloneNode(true);
+    clone.removeAttribute("style");
+    lbStage.appendChild(clone);
+    lbCap.textContent = captionText || "图解高清视图（按 Esc 或点击空白处关闭）";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lbStage.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  document.getElementById("uLbClose").addEventListener("click", closeLightbox);
+  document.getElementById("uLbIn").addEventListener("click", function () { lbZoom = Math.min(2.6, +(lbZoom + 0.25).toFixed(2)); applyZoom(); });
+  document.getElementById("uLbOut").addEventListener("click", function () { lbZoom = Math.max(0.6, +(lbZoom - 0.25).toFixed(2)); applyZoom(); });
+  document.getElementById("uLbReset").addEventListener("click", function () { lbZoom = 1; applyZoom(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox(); });
+
+  const zoomContainers = document.querySelectorAll("figure, .arch, .verified-arch, .baseline-arch, .decoder-baseline-arch, .unified-arch");
+  zoomContainers.forEach(function (box) {
+    const graphic = box.querySelector("svg") || box.querySelector("img");
+    if (!graphic) return;
+    const rect = graphic.getAttribute("width") || "";
+    if (rect === "16" || rect === "18" || rect === "20") return;
+    box.classList.add("u-zoomable");
+    const hint = document.createElement("span");
+    hint.className = "u-zoom-hint";
+    hint.textContent = "🔍 点击放大查看";
+    box.appendChild(hint);
+    graphic.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const capEl = box.querySelector("figcaption");
+      openLightbox(graphic, capEl ? capEl.textContent.trim() : "架构图高清放大视图");
+    });
+  });
+
+  // Also allow zooming standalone large base64 images (e.g., in Qwen doc)
+  document.querySelectorAll("main img").forEach(function (img) {
+    if (img.closest(".u-zoomable")) return;
+    img.style.cursor = "zoom-in";
+    img.title = "点击放大查看";
+    img.addEventListener("click", function () {
+      openLightbox(img, img.alt || "高清图表查看");
+    });
+  });
+
+  // 5) Floating Action Buttons (FAB)
+  const fab = document.createElement("div");
+  fab.className = "u-fab";
+  fab.setAttribute("aria-label", "快捷操作");
+  fab.innerHTML =
+    '<button type="button" id="uTopBtn" title="返回顶部">↑ 顶部</button>' +
+    '<a href="./index.html" class="u-hide-sm" title="返回知识库总目录">← 目录</a>' +
+    '<button type="button" id="uFabPrint" class="u-hide-sm" title="打印或导出 PDF">🖨 打印</button>' +
+    '<button type="button" id="uFabTheme" title="切换深浅色主题">' +
+      (html.getAttribute("data-theme") === "dark" ? "☀ 浅色" : "◐ 深色") +
+    '</button>';
+  document.body.appendChild(fab);
+
+  const topBtn = document.getElementById("uTopBtn");
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("uFabPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("uFabTheme").addEventListener("click", toggleThemeUnified);
+
+  function updateScrollBtn() {
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }
+  window.addEventListener("scroll", updateScrollBtn, { passive: true });
+  updateScrollBtn();
 })();
 </script>
 </body>
