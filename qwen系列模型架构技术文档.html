@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Qwen（通义千问）全栈技术专家百科（2023–2026.12）</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231e1b4b'/><circle cx='32' cy='32' r='16' fill='none' stroke='%23818cf8' stroke-width='4'/><circle cx='32' cy='32' r='5' fill='%2338bdf8'/></svg>">
 <style>
 :root {
   --bg: #f8fafc;
@@ -245,6 +246,10 @@ input[type="text"], select {
   main { padding: 20px 18px 60px; }
   .kpi-row, .grid-2, .grid-3 { grid-template-columns: 1fr; }
 }
+
+.repo-top-btn{position:fixed;right:20px;bottom:22px;z-index:90;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.12);opacity:.9;transition:transform .15s,opacity .15s}
+.repo-top-btn:hover{opacity:1;transform:translateY(-2px)}
+@media print{#progress-bar,.repo-top-btn,aside,.sidebar,nav{display:none!important}body{background:#fff;color:#111}}
 </style>
 </head>
 <body>
@@ -788,5 +793,7 @@ filterModels();
 updateCalc();
 updateDeploy();
 </script>
+<button type="button" class="repo-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑ 顶部</button>
+<script>(function(){try{var k="qwen_wiki_theme",s=localStorage.getItem(k);if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s);var o=window.toggleTheme;if(typeof o==="function"){window.toggleTheme=function(){o();try{localStorage.setItem(k,document.documentElement.getAttribute("data-theme"));}catch(e){}};}}catch(e){}})();</script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frontier AI 学习笔记｜全栈技术白皮书目录</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230e2238'/><circle cx='32' cy='32' r='16' fill='none' stroke='%2362a8ff' stroke-width='4'/><circle cx='32' cy='32' r='5' fill='%2342c2a8'/></svg>">
 <style>
 :root{
   color-scheme:light;
@@ -72,9 +73,30 @@ svg a:hover rect{filter:brightness(.97)}
 .read-link{color:var(--blue);font-weight:700;text-decoration:none}
 .read-link:hover{text-decoration:underline}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--blue);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+#readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:100;transition:width .08s linear;pointer-events:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.8rem;color:#dce9f6;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 6px}
+.path-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;transition:border-color .15s,transform .15s;text-decoration:none;color:inherit;cursor:pointer;text-align:left}
+.path-card:hover{border-color:var(--blue);transform:translateY(-1px)}
+.path-card .p-badge{font-size:.75rem;font-weight:700;color:var(--blue)}
+.path-card .p-title{font-size:.94rem;font-weight:700;color:var(--ink)}
+.path-card .p-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+.match-meta{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.empty-state{grid-column:1/-1;text-align:center;padding:38px 18px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty-state button{margin-top:10px;border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue);padding:6px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+.card.is-highlighted{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft),var(--shadow)}
+@media print{
+  #readProgress,.toolbar,.paths-grid,.btn,.btn-guide{display:none!important}
+  body{background:#fff;color:#111}
+  .card,.map-card,header.hero{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
+<div id="readProgress" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
@@ -88,7 +110,30 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
       <p>覆盖前沿开源模型架构、多模态与世界模型、芯片设计与 GPU 集群网络存储底座、以及大模型 Web 全链路与企业私有化推理服务平台的系统化工程文档。</p>
       <a class="btn-guide" href="./AI认知构建导览.html">🧭 AI 认知构建导览 →</a>
     </div>
+    <div class="hero-stats">
+      <span class="stat-chip">📚 10 篇互动文档（9 篇核心白皮书 + 1 篇认知导览）</span>
+      <span class="stat-chip">🧭 4 层全栈技术图谱</span>
+      <span class="stat-chip">⌨ 按 / 快速检索 · 支持离线阅读与深浅色</span>
+    </div>
   </header>
+
+  <section class="paths-grid" aria-label="推荐阅读路线">
+    <a class="path-card" href="./AI认知构建导览.html">
+      <span class="p-badge">路线 01 · 新手破冰</span>
+      <span class="p-title">从零建立 AI 全景认知</span>
+      <span class="p-desc">先进入「AI 认知构建导览」互动体验，再看 Web 请求全链路建立直观心智模型。</span>
+    </a>
+    <button class="path-card" type="button" data-quick-cat="model">
+      <span class="p-badge">路线 02 · 算法与模型</span>
+      <span class="p-title">前沿架构与多模态演进</span>
+      <span class="p-desc">聚焦 Transformer 汇总、Qwen 全栈百科、多模态与世界模型 4 篇深度白皮书。</span>
+    </button>
+    <button class="path-card" type="button" data-quick-cat="infra">
+      <span class="p-badge">路线 03 · 算力与系统</span>
+      <span class="p-title">从硅片流片到集群网络存储</span>
+      <span class="p-desc">贯通芯片全生命周期、HBM/CXL/3FS 存储全景与 Rail-Optimized 集群网络设计。</span>
+    </button>
+  </section>
 
   <div class="toolbar">
     <div class="filters" id="filterBar">
@@ -97,8 +142,9 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
       <button class="pill" data-cat="infra" type="button">芯片、集群与存储底座 (3)</button>
       <button class="pill" data-cat="serve" type="button">全链路推理与平台交付 (2)</button>
     </div>
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="搜索关键词（如 Qwen4、GDN、MoE、RoCEv2、HBM、SGLang）...">
+    <div class="search-box" style="display:flex;align-items:center;gap:10px;">
+      <input id="searchInput" type="search" placeholder="搜索关键词（按 / 聚焦，如 Qwen4、HBM、CoWoS、SGLang）...">
+      <span id="matchMeta" class="match-meta">9 / 9</span>
     </div>
   </div>
 
@@ -259,7 +305,10 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
   <footer>
     <span>Frontier AI Learning Notes · 全部文档支持离线独立阅读与深浅色切换</span>
-    <span>GitHub: Micheal-nn/Frontier_AI_learning_notes</span>
+    <span style="display:flex;gap:14px;align-items:center;">
+      <a href="https://github.com/Micheal-nn/Frontier_AI_learning_notes" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+    </span>
   </footer>
 </div>
 
@@ -267,31 +316,79 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 (function(){
   const root = document.documentElement;
   const btn = document.getElementById('themeToggle');
-  btn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const THEME_KEY = 'frontier_ai_index_theme';
+  function setTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     btn.textContent = next === 'dark' ? '切换浅色模式' : '切换深色模式';
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+  }
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) setTheme(saved);
+  } catch {}
+  btn.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
   let curCat = 'all';
+  const grid = document.getElementById('docGrid');
   const cards = Array.from(document.querySelectorAll('#docGrid .card'));
   const pills = Array.from(document.querySelectorAll('#filterBar .pill'));
   const search = document.getElementById('searchInput');
+  const matchMeta = document.getElementById('matchMeta');
+  const prog = document.getElementById('readProgress');
+
+  const emptyEl = document.createElement('div');
+  emptyEl.className = 'empty-state';
+  emptyEl.style.display = 'none';
+  emptyEl.innerHTML = '<div>未找到匹配的文档，试试其他关键词或重置筛选。</div><button type="button" id="resetFilterBtn">重置全部筛选</button>';
+  grid.appendChild(emptyEl);
 
   function applyFilter() {
     const q = search.value.trim().toLowerCase();
+    let shown = 0;
     cards.forEach(c => {
       const catOk = curCat === 'all' || c.dataset.cat === curCat;
-      const textOk = !q || c.textContent.toLowerCase().includes(q) || (c.dataset.kw || '').includes(q);
-      c.style.display = (catOk && textOk) ? '' : 'none';
+      const textOk = !q || c.textContent.toLowerCase().includes(q) || (c.dataset.kw || '').toLowerCase().includes(q);
+      const visible = catOk && textOk;
+      c.style.display = visible ? '' : 'none';
+      if (visible) shown++;
     });
+    matchMeta.textContent = shown + ' / ' + cards.length;
+    emptyEl.style.display = shown === 0 ? '' : 'none';
   }
-  pills.forEach(p => p.addEventListener('click', () => {
-    curCat = p.dataset.cat;
-    pills.forEach(x => x.classList.toggle('active', x === p));
+  function selectCat(cat) {
+    curCat = cat;
+    pills.forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
     applyFilter();
+  }
+  pills.forEach(p => p.addEventListener('click', () => selectCat(p.dataset.cat)));
+  document.querySelectorAll('[data-quick-cat]').forEach(b => b.addEventListener('click', () => {
+    selectCat(b.dataset.quickCat);
+    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+  document.getElementById('resetFilterBtn').addEventListener('click', () => {
+    search.value = '';
+    selectCat('all');
+  });
   search.addEventListener('input', applyFilter);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== search && !['INPUT', 'TEXTAREA'].includes((document.activeElement || {}).tagName)) {
+      e.preventDefault();
+      search.focus();
+    } else if (e.key === 'Escape' && document.activeElement === search) {
+      search.value = '';
+      applyFilter();
+      search.blur();
+    }
+  });
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }, { passive: true });
 })();
 </script>
 </body>

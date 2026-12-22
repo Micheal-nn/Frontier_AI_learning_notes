@@ -1796,9 +1796,14 @@ input[type="range"] {
   transform: translateY(0);
 }
 
-  </style>
+  
+/* === Repo Integration Polish === */
+#repoReadProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#4f46e5,#0891b2);z-index:1001;pointer-events:none;transition:width .08s linear}
+@media print{#repoReadProgress,.home-topbar,.exp-entry-banner{display:none!important}body{background:#fff;color:#111}}
+</style>
 </head>
 <body class="home-page">
+  <div id="repoReadProgress" aria-hidden="true"></div>
   <header class="home-topbar">
     <div class="home-topbar-inner">
       <a href="#/" data-route="home" class="home-brand">
@@ -1811,6 +1816,7 @@ input[type="range"] {
         <span>AI 认知全景图鉴</span>
       </a>
       <nav class="home-nav">
+        <a href="./index.html" title="返回 Frontier AI 知识库目录">← 目录</a>
         <a href="#/01-playground" data-route="01-playground" class="nav-experience">🚀 体验入口</a>
         <a href="#/" data-route="home" class="active">全景架构</a>
         <a href="#/00-infra" data-route="00-infra">00 基础设施</a>
@@ -1833,7 +1839,7 @@ input[type="range"] {
         <div class="exp-entry-left">
           <span class="exp-entry-icon">🚀</span>
           <div>
-            <div class="exp-entry-title">AI 产品体验入口（分类直达 30+ 可用工具）</div>
+            <div class="exp-entry-title">AI 产品体验入口（分类直达 44 个常用工具）</div>
             <div class="exp-entry-sub">对话与搜索 · 办公知识库 · 图像/视频/音乐 · 编程 Agent · 智能体工作流 · 本地开源</div>
           </div>
         </div>
@@ -2348,7 +2354,7 @@ input[type="range"] {
 
     <section class="hero" style="background:linear-gradient(135deg,#312e81,#0284c7);padding:32px 36px;margin-bottom:24px;">
       <div class="hero-tag">模块 01 · 第 4 层上层应用 × 第 3 层应用入口</div>
-      <h1>AI 不止聊天框：24+ 主流产品与 4 大入口</h1>
+      <h1>AI 不止聊天框：44 个常用产品与 4 大使用入口</h1>
       <p>学 AI 最快的方法是亲手用一次。先完成下面 3 个“1 分钟小任务”，再按领域筛选你想探索的工具。</p>
     </section>
 
@@ -2412,51 +2418,68 @@ input[type="range"] {
 
     <!-- Layer 3 Entry Points + Layer 4 Filter Tabs -->
     <section class="card" style="margin-bottom:24px;">
-      <h2 style="font-size:1.15rem;margin-bottom:10px;">🧩 第 3 层：你在哪里打开 AI？（4 大使用入口）</h2>
-      <div class="grid-4" style="margin-bottom:14px;">
-        <div style="padding:12px 14px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;">
-          <div style="font-weight:800;color:#3730a3;font-size:0.92rem;">🌐 Web 网页端</div>
-          <p class="caption" style="font-size:0.82rem;">零门槛打开浏览器即用（ChatGPT / Kimi / NotebookLM）</p>
+      <h2 style="font-size:1.15rem;margin-bottom:6px;">🧩 第 3 层：你在哪里打开 AI？（4 大使用入口 · 怎么用 &amp; 优劣势）</h2>
+      <p class="caption" style="margin-bottom:14px;"><strong>为什么同一个 AI 会有 4 种入口？</strong>因为浏览器出于安全限制不能随便读写你的本地文件、调用全局快捷键或嵌入团队群聊。不同入口解决的是<strong>权限边界、交互方式、隐私与自动化</strong>的不同需求。</p>
+
+      <div class="grid-4" style="margin-bottom:16px;align-items:stretch;">
+        <div style="padding:14px;border-radius:14px;background:#eef2ff;border:1px solid #c7d2fe;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:800;color:#3730a3;font-size:0.95rem;">🌐 Web 网页端</div>
+          <div style="font-size:0.8rem;color:#334155;line-height:1.55;"><strong>怎么用：</strong>打开浏览器访问官网，注册/登录即可直接对话、传文件或生成内容。</div>
+          <div style="font-size:0.79rem;color:#065f46;line-height:1.5;"><strong>✅ 优势：</strong>零安装、跨平台、新功能通常最先上线。</div>
+          <div style="font-size:0.79rem;color:#9f1239;line-height:1.5;"><strong>⚠️ 劣势：</strong>无法直接读写本地文件夹，难做全局快捷键与自动批处理。</div>
+          <div style="font-size:0.76rem;color:#4f46e5;margin-top:auto;font-weight:700;">代表：ChatGPT / Kimi / NotebookLM</div>
         </div>
-        <div style="padding:12px 14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;">
-          <div style="font-weight:800;color:#155e75;font-size:0.92rem;">📱 桌面 / 手机 App</div>
-          <p class="caption" style="font-size:0.82rem;">语音通话、拍照识图、全局快捷键唤起（豆包 / 智谱清言）</p>
+
+        <div style="padding:14px;border-radius:14px;background:#ecfeff;border:1px solid #a5f3fc;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:800;color:#155e75;font-size:0.95rem;">📱 桌面 / 手机 App</div>
+          <div style="font-size:0.8rem;color:#334155;line-height:1.55;"><strong>怎么用：</strong>① 商店或官网下载安装；② 开启麦克风/相机权限；③ 桌面端记个全局快捷键（如 Option/Alt+Space）随时唤起浮窗或划词总结。</div>
+          <div style="font-size:0.79rem;color:#065f46;line-height:1.5;"><strong>✅ 优势：</strong>实时语音通话、拍照识图、系统级快捷键与消息推送体验最好。</div>
+          <div style="font-size:0.79rem;color:#9f1239;line-height:1.5;"><strong>⚠️ 劣势：</strong>需下载更新、占设备资源；不同操作系统功能可能略有差异。</div>
+          <div style="font-size:0.76rem;color:#0891b2;margin-top:auto;font-weight:700;">代表：豆包 / 智谱清言 / 元宝</div>
         </div>
-        <div style="padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;">
-          <div style="font-weight:800;color:#065f46;font-size:0.92rem;">⌨️ CLI 命令行 &amp; IDE</div>
-          <p class="caption" style="font-size:0.82rem;">读写本地文件、自动改代码（Cursor / Claude Code）</p>
+
+        <div style="padding:14px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:800;color:#065f46;font-size:0.95rem;">⌨️ CLI 命令行 &amp; IDE</div>
+          <div style="font-size:0.8rem;color:#334155;line-height:1.55;"><strong>怎么用：</strong>① <strong>AI IDE</strong>：下载安装后打开本地项目文件夹，在侧边栏提需求；② <strong>CLI</strong>：装好运行环境后，在项目目录里启动终端智能体让它读代码、改文件、跑测试。</div>
+          <div style="font-size:0.79rem;color:#065f46;line-height:1.5;"><strong>✅ 优势：</strong>能直接读写本地整个项目、运行命令并自动修报错，生产力最强。</div>
+          <div style="font-size:0.79rem;color:#9f1239;line-height:1.5;"><strong>⚠️ 劣势：</strong>有轻度配置门槛；拥有本地修改权限，删除/提交需人工把关。</div>
+          <div style="font-size:0.76rem;color:#059669;margin-top:auto;font-weight:700;">代表：Cursor / Trae / Claude Code</div>
         </div>
-        <div style="padding:12px 14px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;">
-          <div style="font-weight:800;color:#92400e;font-size:0.92rem;">🔌 API 聚合 &amp; IM 机器人</div>
-          <p class="caption" style="font-size:0.82rem;">自由切换模型、嵌入微信飞书（Cherry Studio / 飞书 AI）</p>
+
+        <div style="padding:14px;border-radius:14px;background:#fffbeb;border:1px solid #fde68a;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-weight:800;color:#92400e;font-size:0.95rem;">🔌 API 聚合 &amp; IM 机器人</div>
+          <div style="font-size:0.8rem;color:#334155;line-height:1.55;"><strong>怎么用：</strong>① <strong>API 聚合</strong>：去平台申请 API Key，填进客户端即可自由切换多家模型并按量计费；② <strong>IM 机器人</strong>：在飞书/企微群聊或文档里直接 @机器人 或点侧边栏触发。</div>
+          <div style="font-size:0.79rem;color:#065f46;line-height:1.5;"><strong>✅ 优势：</strong>不被单一厂商绑定、成本可控、无缝融入团队协作与工作流。</div>
+          <div style="font-size:0.79rem;color:#9f1239;line-height:1.5;"><strong>⚠️ 劣势：</strong>首次需几分钟配置，且要妥善保管 API Key 防止额度泄露。</div>
+          <div style="font-size:0.76rem;color:#b45309;margin-top:auto;font-weight:700;">代表：Cherry Studio / OpenRouter / 飞书 AI</div>
         </div>
       </div>
 
       <div class="control-bar" id="filter-bar" style="margin-top:0;">
         <span style="font-weight:700;font-size:0.88rem;">筛选领域：</span>
-        <button class="active" data-cat="all">全部分类 (24)</button>
-        <button data-cat="chat">💬 对话与搜索 (8)</button>
-        <button data-cat="office">📑 办公知识库 (3)</button>
-        <button data-cat="visual">🎨 图像/视频/音乐 (6)</button>
-        <button data-cat="coding">💻 编程 Agent (3)</button>
-        <button data-cat="workflow">🤖 工作流/智能体 (2)</button>
-        <button data-cat="local">🔌 聚合与本地开源 (2)</button>
+        <button class="active" data-cat="all">全部分类 (44)</button>
+        <button data-cat="chat">💬 对话与搜索 (12)</button>
+        <button data-cat="office">📑 办公知识库 (4)</button>
+        <button data-cat="visual">🎨 图像/视频/音乐 (9)</button>
+        <button data-cat="coding">💻 编程 Agent (7)</button>
+        <button data-cat="workflow">🤖 工作流/智能体 (5)</button>
+        <button data-cat="local">🔌 聚合与本地开源 (7)</button>
       </div>
     </section>
 
-    <!-- Categorized Product Matrix -->
+    <!-- Categorized Product Matrix (44 Entries) -->
     <div id="product-grid">
       <!-- 1. 对话与搜索 -->
       <section class="playground-cat-section" data-cat-section="chat">
         <div class="playground-cat-head">
           <h3>💬 对话与搜索</h3>
-          <span class="badge badge-indigo">8 组入口 · 零门槛问答与联网查资料</span>
+          <span class="badge badge-indigo">12 个入口 · 日常问答、长文阅读与联网查证</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="chat">
             <div>
-              <div class="product-top"><span class="product-name">ChatGPT</span><span class="badge badge-indigo">网页 / App</span></div>
-              <p class="caption" style="margin-top:8px;">全能对话标杆：文字、实时语音通话、拍照识图、数据分析与画图一体。</p>
+              <div class="product-top"><span class="product-name">ChatGPT</span><span class="badge badge-indigo">全能标杆</span></div>
+              <p class="caption" style="margin-top:8px;">文字、实时语音通话、拍照识图、数据分析与画图一体，综合生态最成熟。</p>
             </div>
             <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 ChatGPT ↗</a>
           </div>
@@ -2464,7 +2487,7 @@ input[type="range"] {
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">Claude</span><span class="badge badge-indigo">写作 / 编程</span></div>
-              <p class="caption" style="margin-top:8px;">文笔自然、逻辑严谨，自带 Artifacts 实时预览生成的网页与图表。</p>
+              <p class="caption" style="margin-top:8px;">文笔自然、逻辑严谨，自带 Artifacts 实时预览生成的网页、图表与小工具。</p>
             </div>
             <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Claude ↗</a>
           </div>
@@ -2472,7 +2495,7 @@ input[type="range"] {
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">Google Gemini</span><span class="badge badge-indigo">原生多模态</span></div>
-              <p class="caption" style="margin-top:8px;">原生理解长视频、音频与超长文档，深度打通 Google 全家桶。</p>
+              <p class="caption" style="margin-top:8px;">原生理解长视频、音频与超长文档，深度打通 Google 搜索与办公全家桶。</p>
             </div>
             <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Gemini ↗</a>
           </div>
@@ -2480,7 +2503,7 @@ input[type="range"] {
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">DeepSeek</span><span class="badge badge-indigo">开源 / 推理</span></div>
-              <p class="caption" style="margin-top:8px;">国产开源大模型标杆，R1 深度思考模式展示完整自言自语草稿纸。</p>
+              <p class="caption" style="margin-top:8px;">国产开源大模型标杆，深度思考模式透明展示草稿纸推理过程，逻辑与性价比极高。</p>
             </div>
             <a href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 DeepSeek ↗</a>
           </div>
@@ -2488,27 +2511,55 @@ input[type="range"] {
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">Kimi</span><span class="badge badge-indigo">中文长文本</span></div>
-              <p class="caption" style="margin-top:8px;">擅长处理几十万字超长小说、财报与网页链接，中文总结清晰。</p>
+              <p class="caption" style="margin-top:8px;">擅长一次吞下几十万字小说、财报与网页链接，中文总结提炼清晰直白。</p>
             </div>
             <a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Kimi ↗</a>
           </div>
 
           <div class="product-card" data-cat="chat">
             <div>
-              <div class="product-top"><span class="product-name">豆包 / 通义千问 Qwen</span><span class="badge badge-indigo">中文全能</span></div>
-              <p class="caption" style="margin-top:8px;">豆包语音对话极自然；通义千问 Qwen 系列是全球最受欢迎开源家族之一。</p>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <a href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">豆包 ↗</a>
-                <a href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Qwen ↗</a>
-              </div>
+              <div class="product-top"><span class="product-name">豆包</span><span class="badge badge-indigo">语音 / 综合</span></div>
+              <p class="caption" style="margin-top:8px;">字节主力 AI 助手，语音通话拟真自然，日常百科、写作与移动端体验极顺手。</p>
             </div>
-            <a href="https://chatglm.cn" target="_blank" rel="noopener noreferrer" class="try-link">智谱清言 (GLM) ↗</a>
+            <a href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer" class="try-link">打开豆包 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">通义千问 Qwen</span><span class="badge badge-indigo">开源家族</span></div>
+              <p class="caption" style="margin-top:8px;">阿里出品，全球最受欢迎的开源模型家族之一，多语言与代码能力均衡扎实。</p>
+            </div>
+            <a href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开通义千问 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">智谱清言 (GLM)</span><span class="badge badge-indigo">国产全能</span></div>
+              <p class="caption" style="margin-top:8px;">清华系大模型，支持长文档分析、智能体市场与多模态视频通话交互。</p>
+            </div>
+            <a href="https://chatglm.cn" target="_blank" rel="noopener noreferrer" class="try-link">打开智谱清言 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">腾讯元宝</span><span class="badge badge-indigo">微信生态</span></div>
+              <p class="caption" style="margin-top:8px;">背靠混元与微信搜索生态，查公众号资讯与中文问答覆盖面广、上手快。</p>
+            </div>
+            <a href="https://yuanbao.tencent.com" target="_blank" rel="noopener noreferrer" class="try-link">打开腾讯元宝 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="chat">
+            <div>
+              <div class="product-top"><span class="product-name">文心一言</span><span class="badge badge-indigo">中文知识</span></div>
+              <p class="caption" style="margin-top:8px;">依托百度搜索与中文知识积累，适合国内百科查询、公文写作与日常问答。</p>
+            </div>
+            <a href="https://wenxin.baidu.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开文心一言 ↗</a>
           </div>
 
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">Perplexity</span><span class="badge badge-cyan">AI 搜索引擎</span></div>
-              <p class="caption" style="margin-top:8px;">先帮你读完十几个网页，再整理出带编号信源引用的答案，告别广告。</p>
+              <p class="caption" style="margin-top:8px;">先帮你读完十几个网页再汇总出带编号信源引用的答案，查资料告别广告。</p>
             </div>
             <a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Perplexity ↗</a>
           </div>
@@ -2516,7 +2567,7 @@ input[type="range"] {
           <div class="product-card" data-cat="chat">
             <div>
               <div class="product-top"><span class="product-name">秘塔 AI 搜索</span><span class="badge badge-cyan">中文 AI 搜索</span></div>
-              <p class="caption" style="margin-top:8px;">输入问题直接生成带思维导图、时间线与学术出处的结构化报告。</p>
+              <p class="caption" style="margin-top:8px;">输入问题直接生成带思维导图、时间线与学术出处的结构化研究报告。</p>
             </div>
             <a href="https://metaso.cn" target="_blank" rel="noopener noreferrer" class="try-link">打开秘塔 AI 搜索 ↗</a>
           </div>
@@ -2527,13 +2578,13 @@ input[type="range"] {
       <section class="playground-cat-section" data-cat-section="office">
         <div class="playground-cat-head">
           <h3>📑 办公与知识库</h3>
-          <span class="badge badge-indigo">3 组入口 · 读文档、记纪要、建私人知识库</span>
+          <span class="badge badge-indigo">4 个入口 · 读文档、做笔记、画信息图与建知识库</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="office">
             <div>
               <div class="product-top"><span class="product-name">NotebookLM</span><span class="badge badge-indigo">知识库 / 播客</span></div>
-              <p class="caption" style="margin-top:8px;">上传几十份 PDF 或网页，严格依据你的资料回答，还能一键生成双人播客！</p>
+              <p class="caption" style="margin-top:8px;">上传 PDF 或网页严格依据原文回答，大幅减少幻觉，还能一键生成双人播客。</p>
             </div>
             <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 NotebookLM ↗</a>
           </div>
@@ -2541,7 +2592,7 @@ input[type="range"] {
           <div class="product-card" data-cat="office">
             <div>
               <div class="product-top"><span class="product-name">Notion AI</span><span class="badge badge-indigo">笔记与文档</span></div>
-              <p class="caption" style="margin-top:8px;">长在笔记软件里的 AI：一键整理会议纪要、检索团队文档与自动填表。</p>
+              <p class="caption" style="margin-top:8px;">长在笔记软件里的 AI，一键整理会议纪要、检索团队文档与自动填充表格。</p>
             </div>
             <a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" class="try-link">了解 Notion AI ↗</a>
           </div>
@@ -2549,9 +2600,17 @@ input[type="range"] {
           <div class="product-card" data-cat="office">
             <div>
               <div class="product-top"><span class="product-name">飞书 AI</span><span class="badge badge-indigo">IM 办公集成</span></div>
-              <p class="caption" style="margin-top:8px;">嵌入群聊与多维表格：自动总结未读消息、写周报、提炼会议待办。</p>
+              <p class="caption" style="margin-top:8px;">嵌入群聊与多维表格，自动总结未读消息、写周报与提炼会议待办。</p>
             </div>
             <a href="https://www.feishu.cn/product/feishuai" target="_blank" rel="noopener noreferrer" class="try-link">了解飞书 AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="office">
+            <div>
+              <div class="product-top"><span class="product-name">Napkin AI</span><span class="badge badge-indigo">文字变图表</span></div>
+              <p class="caption" style="margin-top:8px;">粘贴一段文字即可一键生成清晰的流程图、架构图与配图，做 PPT 神器。</p>
+            </div>
+            <a href="https://www.napkin.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Napkin AI ↗</a>
           </div>
         </div>
       </section>
@@ -2560,13 +2619,13 @@ input[type="range"] {
       <section class="playground-cat-section" data-cat-section="visual">
         <div class="playground-cat-head">
           <h3>🎨 图像 / 视频 / 音乐创作</h3>
-          <span class="badge badge-rose">6 组入口 · 生图、生视频、写歌与拟真配音</span>
+          <span class="badge badge-rose">9 个入口 · 生图、矢量设计、生视频、写歌与配音</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="visual">
             <div>
-              <div class="product-top"><span class="product-name">Midjourney</span><span class="badge badge-rose">图像生成天花板</span></div>
-              <p class="caption" style="margin-top:8px;">光影与艺术质感极佳，输入一句话描述即可生成商业摄影与插画。</p>
+              <div class="product-top"><span class="product-name">Midjourney</span><span class="badge badge-rose">图像质感标杆</span></div>
+              <p class="caption" style="margin-top:8px;">光影与艺术审美极佳，一句话就能生成商业摄影、概念设计与插画作品。</p>
             </div>
             <a href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Midjourney ↗</a>
           </div>
@@ -2574,9 +2633,17 @@ input[type="range"] {
           <div class="product-card" data-cat="visual">
             <div>
               <div class="product-top"><span class="product-name">即梦 AI (Dreamina)</span><span class="badge badge-rose">中文生图 / 海报</span></div>
-              <p class="caption" style="margin-top:8px;">中文提示词与汉字海报排版极强，支持局部重绘、扩图与图生视频。</p>
+              <p class="caption" style="margin-top:8px;">中文提示词与汉字海报排版极强，支持局部重绘、扩图与图生视频一体。</p>
             </div>
             <a href="https://jimeng.jianying.com" target="_blank" rel="noopener noreferrer" class="try-link">打开即梦 AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Recraft</span><span class="badge badge-rose">矢量 / 品牌设计</span></div>
+              <p class="caption" style="margin-top:8px;">少见支持直接导出可编辑 SVG 矢量的工具，适合图标、品牌物料与风格统一插画。</p>
+            </div>
+            <a href="https://www.recraft.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Recraft ↗</a>
           </div>
 
           <div class="product-card" data-cat="visual">
@@ -2589,16 +2656,32 @@ input[type="range"] {
 
           <div class="product-card" data-cat="visual">
             <div>
-              <div class="product-top"><span class="product-name">Runway</span><span class="badge badge-rose">影视级视频</span></div>
-              <p class="caption" style="margin-top:8px;">一句话生成电影镜头、分镜续写与视频风格迁移，专业创作者常用。（注：原 OpenAI Sora 产品已于 2026 年停用）</p>
+              <div class="product-top"><span class="product-name">海螺 AI (MiniMax)</span><span class="badge badge-rose">视频生成</span></div>
+              <p class="caption" style="margin-top:8px;">人物表情自然、镜头运镜流畅，短视频与创意剧情片段成片率很高。</p>
             </div>
-            <a href="https://runway.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Runway 体验 ↗</a>
+            <a href="https://hailuoai.video" target="_blank" rel="noopener noreferrer" class="try-link">打开海螺 AI ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Vidu</span><span class="badge badge-rose">一致性视频</span></div>
+              <p class="caption" style="margin-top:8px;">国产视频生成代表，擅长多主体参考与角色一致性控制，适合动漫与故事短片。</p>
+            </div>
+            <a href="https://www.vidu.cn/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Vidu ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="visual">
+            <div>
+              <div class="product-top"><span class="product-name">Runway</span><span class="badge badge-rose">影视级视频</span></div>
+              <p class="caption" style="margin-top:8px;">电影镜头、分镜续写与视频风格迁移专业工具（注：原 OpenAI Sora 已于 2026 年停用）。</p>
+            </div>
+            <a href="https://runway.com/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Runway ↗</a>
           </div>
 
           <div class="product-card" data-cat="visual">
             <div>
               <div class="product-top"><span class="product-name">Suno</span><span class="badge badge-violet">AI 音乐创作</span></div>
-              <p class="caption" style="margin-top:8px;">写几句主题或歌词并选曲风，30 秒生成带人声与编曲的完整歌曲。</p>
+              <p class="caption" style="margin-top:8px;">写几句主题或歌词并选曲风，30 秒生成带自然人声与完整编曲的原创歌曲。</p>
             </div>
             <a href="https://suno.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Suno 写歌 ↗</a>
           </div>
@@ -2606,7 +2689,7 @@ input[type="range"] {
           <div class="product-card" data-cat="visual">
             <div>
               <div class="product-top"><span class="product-name">ElevenLabs</span><span class="badge badge-violet">拟真配音 / 语音</span></div>
-              <p class="caption" style="margin-top:8px;">极度逼真的多语种情感朗读、声音克隆与有声书/视频旁白生成。</p>
+              <p class="caption" style="margin-top:8px;">极度逼真的多语种情感朗读、声音克隆与有声书/视频旁白配音工具。</p>
             </div>
             <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" class="try-link">打开 ElevenLabs ↗</a>
           </div>
@@ -2617,31 +2700,63 @@ input[type="range"] {
       <section class="playground-cat-section" data-cat-section="coding">
         <div class="playground-cat-head">
           <h3>💻 AI 编程与开发 Agent</h3>
-          <span class="badge badge-emerald">3 组入口 · 零代码建站、AI IDE 与终端 Agent</span>
+          <span class="badge badge-emerald">7 个入口 · 零代码建站、AI IDE 与终端 Agent</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="coding">
             <div>
-              <div class="product-top"><span class="product-name">Bolt.new / Lovable</span><span class="badge badge-emerald">零代码建站</span></div>
-              <p class="caption" style="margin-top:8px;">浏览器里用中文对话直接做出可运行网站并一键上线，无需安装环境。</p>
+              <div class="product-top"><span class="product-name">Bolt.new</span><span class="badge badge-emerald">零代码建站</span></div>
+              <p class="caption" style="margin-top:8px;">浏览器里用对话直接做出可运行的全栈网页并一键上线，完全免装环境。</p>
             </div>
             <a href="https://bolt.new" target="_blank" rel="noopener noreferrer" class="try-link">打开 Bolt.new ↗</a>
           </div>
 
           <div class="product-card" data-cat="coding">
             <div>
+              <div class="product-top"><span class="product-name">v0 (Vercel)</span><span class="badge badge-emerald">界面原型生成</span></div>
+              <p class="caption" style="margin-top:8px;">一句话生成高颜值前端 UI 组件与完整页面，设计感出众、可快速预览导出。</p>
+            </div>
+            <a href="https://v0.app/" target="_blank" rel="noopener noreferrer" class="try-link">打开 v0 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
               <div class="product-top"><span class="product-name">Cursor</span><span class="badge badge-emerald">AI 编程 IDE</span></div>
-              <p class="caption" style="margin-top:8px;">深度理解整个项目代码库，自动跨文件修改、补全与修复报错。</p>
+              <p class="caption" style="margin-top:8px;">行业标杆 AI 编辑器，深度理解整个项目代码库，自动跨文件修改与排错。</p>
             </div>
             <a href="https://cursor.com/" target="_blank" rel="noopener noreferrer" class="try-link">了解 Cursor ↗</a>
           </div>
 
           <div class="product-card" data-cat="coding">
             <div>
-              <div class="product-top"><span class="product-name">Claude Code</span><span class="badge badge-emerald">CLI 命令行 Agent</span></div>
+              <div class="product-top"><span class="product-name">Trae</span><span class="badge badge-emerald">中文 AI IDE</span></div>
+              <p class="caption" style="margin-top:8px;">字节出品的 AI 原生编辑器，中文友好、门槛低，内置 Builder 模式一键搭建项目。</p>
+            </div>
+            <a href="https://www.trae.ai" target="_blank" rel="noopener noreferrer" class="try-link">了解 Trae ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">GitHub Copilot</span><span class="badge badge-emerald">IDE 插件</span></div>
+              <p class="caption" style="margin-top:8px;">直接装进现有 VS Code / JetBrains，行内补全成熟稳定，企业代码生态兼容度高。</p>
+            </div>
+            <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer" class="try-link">了解 Copilot ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">Claude Code</span><span class="badge badge-emerald">CLI 终端 Agent</span></div>
               <p class="caption" style="margin-top:8px;">在终端命令行里自主读代码、改文件、跑测试与提交 Git 的开发智能体。</p>
             </div>
             <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="try-link">了解 Claude Code ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="coding">
+            <div>
+              <div class="product-top"><span class="product-name">Devin Desktop</span><span class="badge badge-emerald">AI 编程桌面</span></div>
+              <p class="caption" style="margin-top:8px;">原 Windsurf 演进形态，主打自主编程与多步工程任务协作。</p>
+            </div>
+            <a href="https://devin.ai/desktop" target="_blank" rel="noopener noreferrer" class="try-link">了解 Devin Desktop ↗</a>
           </div>
         </div>
       </section>
@@ -2650,31 +2765,47 @@ input[type="range"] {
       <section class="playground-cat-section" data-cat-section="workflow">
         <div class="playground-cat-head">
           <h3>🤖 智能体与工作流</h3>
-          <span class="badge badge-amber">2 组入口 · 可视化编排与通用自动执行</span>
+          <span class="badge badge-amber">5 个入口 · 拖拽编排与端到端自动执行</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="workflow">
             <div>
-              <div class="product-top"><span class="product-name">扣子 Coze / Dify</span><span class="badge badge-amber">可视化 Agent 搭建</span></div>
-              <p class="caption" style="margin-top:8px;">像搭乐高一样编排“大模型 + 知识库 + 插件”，零代码打造专属智能体。</p>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <a href="https://www.coze.cn" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">扣子 Coze ↗</a>
-                <a href="https://dify.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Dify ↗</a>
-              </div>
+              <div class="product-top"><span class="product-name">扣子 Coze</span><span class="badge badge-amber">零代码 Agent</span></div>
+              <p class="caption" style="margin-top:8px;">中文生态丰富，拖拽编排插件、知识库与工作流，还能一键发布到飞书/豆包等渠道。</p>
             </div>
             <a href="https://www.coze.cn" target="_blank" rel="noopener noreferrer" class="try-link">打开扣子 Coze ↗</a>
           </div>
 
           <div class="product-card" data-cat="workflow">
             <div>
-              <div class="product-top"><span class="product-name">n8n / Manus</span><span class="badge badge-amber">自动化与通用 Agent</span></div>
-              <p class="caption" style="margin-top:8px;">n8n 把 AI 串进日常软件流水线；Manus 自主操作云端电脑交付完整报告。</p>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">n8n ↗</a>
-                <a href="https://manus.im" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Manus ↗</a>
-              </div>
+              <div class="product-top"><span class="product-name">Dify</span><span class="badge badge-amber">开源 LLMOps</span></div>
+              <p class="caption" style="margin-top:8px;">支持私有部署的开源工作流与 RAG 平台，适合企业快速搭出可控 AI 应用。</p>
+            </div>
+            <a href="https://dify.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 Dify ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="workflow">
+            <div>
+              <div class="product-top"><span class="product-name">n8n</span><span class="badge badge-amber">自动化流水线</span></div>
+              <p class="caption" style="margin-top:8px;">开源自动化神器，把 AI 节点和邮箱、表格、Webhook 等上百种软件无缝串联。</p>
             </div>
             <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" class="try-link">了解 n8n ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="workflow">
+            <div>
+              <div class="product-top"><span class="product-name">Make</span><span class="badge badge-amber">可视化集成</span></div>
+              <p class="caption" style="margin-top:8px;">免部署云端自动化画布，非技术人员也能轻松搭建跨软件 AI 定时任务。</p>
+            </div>
+            <a href="https://www.make.com" target="_blank" rel="noopener noreferrer" class="try-link">了解 Make ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="workflow">
+            <div>
+              <div class="product-top"><span class="product-name">Manus</span><span class="badge badge-amber">通用智能体</span></div>
+              <p class="caption" style="margin-top:8px;">在云端自主操作浏览器与工具，拆解复杂任务并直接交付报告、网页或数据结果。</p>
+            </div>
+            <a href="https://manus.im" target="_blank" rel="noopener noreferrer" class="try-link">了解 Manus ↗</a>
           </div>
         </div>
       </section>
@@ -2683,31 +2814,63 @@ input[type="range"] {
       <section class="playground-cat-section" data-cat-section="local">
         <div class="playground-cat-head">
           <h3>🔌 聚合客户端与本地开源</h3>
-          <span class="badge badge-amber">2 组入口 · 一个界面换模型 &amp; 断网本地跑</span>
+          <span class="badge badge-amber">7 个入口 · 统一换模型、API 托管与断网本地跑</span>
         </div>
         <div class="grid-3">
           <div class="product-card" data-cat="local">
             <div>
-              <div class="product-top"><span class="product-name">Cherry Studio / OpenRouter</span><span class="badge badge-amber">API 聚合入口</span></div>
-              <p class="caption" style="margin-top:8px;">一个桌面外壳或一个 API 密钥，随时自由切换 GPT、Claude、DeepSeek、Qwen。</p>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <a href="https://www.cherryai.com.cn/" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">Cherry ↗</a>
-                <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">OpenRouter ↗</a>
-              </div>
+              <div class="product-top"><span class="product-name">Cherry Studio</span><span class="badge badge-amber">桌面聚合客户端</span></div>
+              <p class="caption" style="margin-top:8px;">颜值高、开源免费，一个桌面壳子同时接入多家云端 API 与本地知识库。</p>
             </div>
-            <a href="https://immersivetranslate.com/en/" target="_blank" rel="noopener noreferrer" class="try-link">浏览器插件：沉浸式翻译 ↗</a>
+            <a href="https://www.cherryai.com.cn/" target="_blank" rel="noopener noreferrer" class="try-link">打开 Cherry Studio ↗</a>
           </div>
 
           <div class="product-card" data-cat="local">
             <div>
-              <div class="product-top"><span class="product-name">Ollama / LM Studio / Hugging Face</span><span class="badge badge-amber">本地离线运行</span></div>
-              <p class="caption" style="margin-top:8px;">Hugging Face 找开源模型；Ollama / LM Studio 在自己电脑断网离线运行。</p>
-              <div style="display:flex;gap:8px;margin-top:10px;">
-                <a href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">LM Studio ↗</a>
-                <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer" class="media-chip" style="flex:1;justify-content:center;">HF Spaces ↗</a>
-              </div>
+              <div class="product-top"><span class="product-name">OpenRouter</span><span class="badge badge-amber">全球 API 聚合</span></div>
+              <p class="caption" style="margin-top:8px;">一个 API Key 统一调用全球上百款主流开源与闭源模型，方便对比价格与效果。</p>
+            </div>
+            <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 OpenRouter ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">硅基流动 SiliconFlow</span><span class="badge badge-amber">国内 API 加速</span></div>
+              <p class="caption" style="margin-top:8px;">国内直连顺畅的开源模型 API 平台，一键获取 DeepSeek / Qwen 等高速推理接口。</p>
+            </div>
+            <a href="https://www.siliconflow.cn/" target="_blank" rel="noopener noreferrer" class="try-link">打开硅基流动 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">沉浸式翻译</span><span class="badge badge-amber">浏览器插件</span></div>
+              <p class="caption" style="margin-top:8px;">双语对照翻译外文网页、PDF 与视频字幕，把 AI 直接嵌进日常阅读流。</p>
+            </div>
+            <a href="https://immersivetranslate.com/en/" target="_blank" rel="noopener noreferrer" class="try-link">了解沉浸式翻译 ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">Ollama</span><span class="badge badge-amber">本地命令行运行</span></div>
+              <p class="caption" style="margin-top:8px;">一行命令就在自己电脑下载并断网运行开源模型，开发者本地部署首选。</p>
             </div>
             <a href="https://ollama.com" target="_blank" rel="noopener noreferrer" class="try-link">打开 Ollama ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">LM Studio</span><span class="badge badge-amber">本地可视化运行</span></div>
+              <p class="caption" style="margin-top:8px;">带图形界面的本地模型运行器，零命令行也能搜索、下载并离线对话。</p>
+            </div>
+            <a href="https://lmstudio.ai" target="_blank" rel="noopener noreferrer" class="try-link">打开 LM Studio ↗</a>
+          </div>
+
+          <div class="product-card" data-cat="local">
+            <div>
+              <div class="product-top"><span class="product-name">Hugging Face Spaces</span><span class="badge badge-amber">开源模型广场</span></div>
+              <p class="caption" style="margin-top:8px;">全球最大的开源 AI 社区，浏览器里免费试玩各种最新论文模型 Demo。</p>
+            </div>
+            <a href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer" class="try-link">浏览 HF Spaces ↗</a>
           </div>
         </div>
       </section>
@@ -4406,5 +4569,6 @@ try {
 })();
 } catch (err) { console.error("Module init error (07-frontier-safety):", err); }
   </script>
+<script>(function(){var b=document.getElementById("repoReadProgress");if(!b)return;window.addEventListener("scroll",function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m)*100:0)+"%";},{passive:true});})();</script>
 </body>
 </html>

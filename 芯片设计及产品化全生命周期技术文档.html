@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>芯片设计及产品化全生命周期技术文档｜从 0 到 AI/GPU 集群落地</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232d2010'/><circle cx='32' cy='32' r='16' fill='none' stroke='%23fbbf24' stroke-width='4'/><circle cx='32' cy='32' r='5' fill='%2360a5fa'/></svg>">
   <style>
     /* ===================== 自包含主题变量（零外部依赖） ===================== */
     :root {
@@ -910,9 +911,12 @@
       body { background: #fff; color: #111; }
       .card, .hero { box-shadow: none; break-inside: avoid; }
     }
+      #repoReadProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--chart-2));z-index:1001;pointer-events:none;transition:width .08s linear}
+    @media print{#repoReadProgress{display:none!important}}
   </style>
 </head>
 <body>
+  <div id="repoReadProgress" aria-hidden="true"></div>
   <div class="container">
 
     <!-- 顶部 Hero 与核心指标 -->
@@ -2800,5 +2804,6 @@
     renderGlossary();
     updateGlobalProgress();
   </script>
+  <script>(function(){var b=document.getElementById("repoReadProgress");if(!b)return;window.addEventListener("scroll",function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m)*100:0)+"%";},{passive:true});})();</script>
 </body>
 </html>
